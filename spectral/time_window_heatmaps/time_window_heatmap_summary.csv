@@ -1,0 +1,6 @@
+window,label,hours,trips,pickup_zones,dropoff_zones,max_pickups,max_dropoffs
+morning_commute,Morning commute,"[6, 7, 8, 9]",436789,254,257,27658,31521
+midday,Midday / daytime,"[10, 11, 12, 13, 14, 15]",1085951,255,256,67585,64039
+evening_commute,Evening commute,"[16, 17, 18, 19]",959575,249,258,60767,46065
+nightlife,Nightlife,"[20, 21, 22, 23, 0, 1, 2, 3]",950327,256,259,48666,35653
+late_night,Late night,"[0, 1, 2, 3, 4]",250355,249,258,22668,12180

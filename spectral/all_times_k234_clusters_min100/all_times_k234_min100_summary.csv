@@ -1,0 +1,4 @@
+k,trips,valid_interzone_trips,active_zones,filtered_zones,ari_vs_borough_active_zones,nmi_vs_borough_active_zones,active_zone_borough_counts,cluster_zone_counts
+2,3475226,3271549,230,33,0.34323435640706185,0.5374440595526929,"{'Bronx': 39, 'Brooklyn': 60, 'EWR': 1, 'Manhattan': 66, 'Queens': 63, 'Staten Island': 1}","{0: 64, 1: 166}"
+3,3475226,3271549,230,33,0.6414593309101346,0.778659246048539,"{'Bronx': 39, 'Brooklyn': 60, 'EWR': 1, 'Manhattan': 66, 'Queens': 63, 'Staten Island': 1}","{0: 66, 1: 123, 2: 41}"
+4,3475226,3271549,230,33,0.8164016243735815,0.7952290600280045,"{'Bronx': 39, 'Brooklyn': 60, 'EWR': 1, 'Manhattan': 66, 'Queens': 63, 'Staten Island': 1}","{0: 68, 1: 63, 2: 42, 3: 57}"
