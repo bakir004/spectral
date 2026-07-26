@@ -1,32 +1,18 @@
-"""Generate Table: nightlife k=7 non-airport inter-cluster flow matrix.
-
-Input: time_window_k7_clusters_min100/nightlife_k7_cluster_movement_matrix.csv
-Output:
-  - tables/outputs/table_nightlife_k7_flow_matrix.csv
-  - tables/outputs/table_nightlife_k7_flow_matrix.tex
-
-The upstream movement matrix is generated with airport zones excluded from the
-validation counts while preserving the original k=7 cluster labels.
-"""
+"""Generate the nightlife k=7 non-airport inter-cluster flow matrix table."""
 
 from pathlib import Path
 
 import pandas as pd
 
-
 BASE_DIR = Path(__file__).resolve().parents[2]
 INPUT = BASE_DIR / "time_window_k7_clusters_min100" / "nightlife_k7_cluster_movement_matrix.csv"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_CSV = OUTPUT_DIR / "table_nightlife_k7_flow_matrix.csv"
-OUTPUT_TEX = OUTPUT_DIR / "table_nightlife_k7_flow_matrix.tex"
+OUTPUT_TEX = OUTPUT_DIR / "tab_nightlife_k7_flow_matrix.tex"
 
 
-def dataframe_to_latex(df: pd.DataFrame) -> str:
-    header = " & ".join([df.index.name or ""] + list(map(str, df.columns))) + r" \\"
-    rows = []
-    for idx, row in df.iterrows():
-        rows.append(" & ".join([str(idx)] + [str(v) for v in row.to_list()]) + r" \\")
-    return "\\begin{tabular}{" + "l" * (len(df.columns) + 1) + "}\n\\toprule\n" + header + "\n\\midrule\n" + "\n".join(rows) + "\n\\botrule\n\\end{tabular}\n"
+def fmt_int(x) -> str:
+    return f"{int(x):,}"
 
 
 def main() -> None:
@@ -35,11 +21,27 @@ def main() -> None:
     matrix.index = [f"C{int(i)}" for i in matrix.index]
     matrix.columns = [f"C{int(c)}" for c in matrix.columns]
     matrix.index.name = "Origin"
-
     matrix.to_csv(OUTPUT_CSV)
-    printable = matrix.map(lambda x: f"{int(x):,}")
-    OUTPUT_TEX.write_text(dataframe_to_latex(printable))
-    print(printable.to_string())
+
+    rows = "\n".join(
+        f"{idx} & " + " & ".join(fmt_int(v) for v in row) + r" \\"
+        for idx, row in matrix.iterrows()
+    )
+    tex = f"""\\begin{{table}}[h]
+\\caption{{Nightlife $k=7$ non-airport inter-cluster taxi movements. Rows are origin clusters and columns are destination clusters. The values are ride counts during 20:00--03:00, excluding trips to or from airport taxi zones.}}\\label{{tab:nightlife-k7-flow-matrix}}%
+\\centering
+\\scriptsize
+\\begin{{tabular}}{{@{{}}lrrrrrrr@{{}}}}
+\\toprule
+Origin & C0 & C1 & C2 & C3 & C4 & C5 & C6 \\\\
+\\midrule
+{rows}
+\\botrule
+\\end{{tabular}}
+\\end{{table}}
+"""
+    OUTPUT_TEX.write_text(tex)
+    print(matrix.map(fmt_int).to_string())
     print(f"Saved: {OUTPUT_CSV}")
     print(f"Saved: {OUTPUT_TEX}")
 
