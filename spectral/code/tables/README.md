@@ -1,23 +1,30 @@
 # Paper table generators
 
-This folder contains one Python script per paper table. Each script reads the corresponding analysis output CSV, formats the table used in the paper, and writes both CSV and LaTeX versions to `outputs/`.
+This folder contains one Python script per reproducible paper table.
 
-Run all tables from the repository root with:
+Each script reads analysis-output CSV files from the relevant `spectral/` analysis folders, formats the table used in the paper, and writes both CSV and LaTeX versions to:
 
-```bash
-for f in naucni/spectral/code/tables/table_*.py; do .venv/bin/python "$f"; done
+```text
+spectral/code/tables/outputs/
 ```
 
-Scripts:
+The `outputs/` folder is gitignored. The table files actually imported by the paper live in:
 
-- `table_ari_nmi_boroughs.py`  
-  Generates the borough-agreement ARI/NMI table.
+```text
+spectral/overleaf/tables/
+```
 
-- `table_nightlife_k7_flow_matrix.py`  
-  Generates the non-airport nightlife `k=7` inter-cluster flow matrix.
+## Run all table scripts
 
-- `table_nightlife_k7_core_exchange.py`  
-  Generates the table showing that clusters 2, 3, 5, and 6 mostly exchange traffic with each other.
+From the repository root:
 
-- `table_nightlife_k7_liquor_validation.py`  
-  Generates the nightlife-license validation table for the `k=7` nighttime clusters.
+```bash
+for f in spectral/code/tables/table_*.py; do .venv/bin/python "$f"; done
+```
+
+## Scripts
+
+- `table_ari_nmi_boroughs.py` — borough-agreement ARI/NMI table.
+- `table_nightlife_k7_flow_matrix.py` — non-airport nightlife `k=7` inter-cluster flow matrix.
+- `table_nightlife_k7_core_exchange.py` — exchange among the main nightlife clusters 2, 3, 5, and 6.
+- `table_nightlife_k7_liquor_validation.py` — nightlife-license validation table for the `k=7` nighttime clusters.

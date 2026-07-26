@@ -1,16 +1,51 @@
-# Scientific paper repository
+# Spectral clustering paper repository
 
-This repository contains the spectral-clustering paper and the supporting code used to generate its figures and tables.
+This repository contains the paper, Overleaf-ready LaTeX source, and reproducibility code for the NYC taxi-flow spectral clustering analysis.
 
-## Data folder setup
+## Quick orientation
 
-The analysis scripts expect the input datasets to be placed in:
+- `spectral/paper.pdf` — compiled PDF of the current paper draft.
+- `spectral/overleaf/` — Overleaf-ready LaTeX project.
+- `spectral/code/` — Python scripts used to generate figures, tables, and validation outputs.
+- `spectral/data/` — local input data folder. This folder is kept in git with `.gitkeep`, but the actual data files are ignored because they are large.
+
+## Overleaf project
+
+The folder below can be uploaded directly to Overleaf:
+
+```text
+spectral/overleaf/
+```
+
+It is organized as:
+
+```text
+spectral/overleaf/
+  sn-article.tex
+  sn-jnl.cls
+  sn-*.bst
+  sn-bibliography.bib
+  images/
+  tables/
+```
+
+The paper imports tables from `tables/` and images from `images/`, so coauthors should edit `sn-article.tex` inside this folder.
+
+## Data setup for reproducing results
+
+The data folder can be downloaded from Google Drive:
+
+```text
+https://drive.google.com/drive/folders/1j7f6mE_eB-ofWsE8Pb69IJc0hbwjHt7B?usp=sharing
+```
+
+After downloading, place/copy the contents into:
 
 ```text
 spectral/data/
 ```
 
-This folder is intentionally ignored by git because it contains large local data files. To reproduce the analysis, create or copy the folder with the following structure:
+Expected structure:
 
 ```text
 spectral/data/
@@ -29,28 +64,14 @@ spectral/data/
   Current_Liquor_Authority_Active_Licenses_20260721.csv
 ```
 
-Optional PLUTO geodatabase files can also be kept in:
+The data sources are public:
 
-```text
-spectral/data/nyc_mappluto_26v1_fgdb/
-```
-
-## Data sources
-
-The expected files come from public NYC/New York State datasets:
-
-- NYC TLC yellow taxi trip records: `yellow_tripdata_2025-01.parquet`
+- NYC TLC yellow taxi trip records
 - NYC TLC taxi zone shapefile and lookup table
-- NYC Department of City Planning PLUTO / MapPLUTO data
+- NYC Department of City Planning PLUTO / MapPLUTO
 - New York State Liquor Authority active license records
 
-## Running code
-
-Figure and analysis scripts are in:
-
-```text
-spectral/code/images/
-```
+## Reproducing tables
 
 Table-generation scripts are in:
 
@@ -58,14 +79,20 @@ Table-generation scripts are in:
 spectral/code/tables/
 ```
 
-For example, to regenerate paper table outputs:
+Run all table scripts from the repository root with:
 
 ```bash
 for f in spectral/code/tables/table_*.py; do .venv/bin/python "$f"; done
 ```
 
-The Overleaf-ready paper files are in:
+Generated table CSV/TeX files are written to `spectral/code/tables/outputs/` and are intentionally gitignored.
+
+## Reproducing images and analysis outputs
+
+Figure and analysis scripts are in:
 
 ```text
-spectral/overleaf/
+spectral/code/images/
 ```
+
+Most scripts write outputs to analysis folders under `spectral/`. Those generated output folders are gitignored unless the final image is used in the Overleaf paper.

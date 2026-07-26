@@ -28,6 +28,7 @@
 
 # Generated PDFs are build artifacts unless explicitly needed as source.
 *.pdf
+!/spectral/paper.pdf
 
 # Ignore generated images by default.
 *.png
