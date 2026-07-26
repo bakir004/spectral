@@ -1,2 +1,0 @@
-window,label,hours,k,min_activity,trips,valid_interzone_trips,active_zones,filtered_zones,ari_vs_borough_active_zones,nmi_vs_borough_active_zones,cluster_zone_counts
-morning_commute,Morning commute,"[6, 7, 8, 9]",7,100,436789,412250,208,55,0.6537854111144014,0.8036101712511238,"{0: 17, 1: 40, 2: 35, 3: 40, 4: 28, 5: 25, 6: 23}"

@@ -1,5 +1,0 @@
-Combined k-selection over k=4..10
-Score = z(modularity) + z(silhouette) + z(eigengap) - z(normalized_cut)
-
-Best k for hourly comparison: k=4 (score=7.1209)
-Best k for all-day graph: k=7 (score=3.1647)

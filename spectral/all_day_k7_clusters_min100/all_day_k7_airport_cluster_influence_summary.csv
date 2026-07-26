@@ -1,3 +1,0 @@
-cluster,n_zones,n_zones_with_airport_trips,total_JFK,total_LGA,total_airport_related,median_jfk_share,mean_jfk_share,matching_zones,jfk_share_of_cluster_airport_trips,lga_share_of_cluster_airport_trips,matching_zone_share,cluster_airport_identity
-1,33,33,18597,2958,21555,0.8718535469107551,0.831088080381854,33,0.8627696590118302,0.1372303409881698,1.0,JFK cluster
-4,28,28,11840,7590,19430,0.550453409826964,0.5854542848192088,10,0.6093669583118888,0.3906330416881112,0.35714285714285715,LGA cluster

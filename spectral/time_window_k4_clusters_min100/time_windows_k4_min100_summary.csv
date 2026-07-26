@@ -1,6 +1,0 @@
-window,label,hours,k,trips,valid_interzone_trips,active_zones,filtered_zones,ari_vs_borough_active_zones,nmi_vs_borough_active_zones,active_zone_borough_counts,cluster_zone_counts
-morning_commute,Morning commute,"[6, 7, 8, 9]",4,436789,412250,208,55,0.7962451301756865,0.8025367606699579,"{'Bronx': 35, 'Brooklyn': 57, 'EWR': 1, 'Manhattan': 62, 'Queens': 53}","{0: 39, 1: 60, 2: 62, 3: 47}"
-midday,Midday / daytime,"[10, 11, 12, 13, 14, 15]",4,1085951,1013258,218,45,0.7186750975609666,0.7290521559189079,"{'Bronx': 34, 'Brooklyn': 60, 'EWR': 1, 'Manhattan': 63, 'Queens': 60}","{0: 61, 1: 53, 2: 56, 3: 48}"
-evening_commute,Evening commute,"[16, 17, 18, 19]",4,959575,903639,200,63,0.8216992606907715,0.8137787132136225,"{'Bronx': 26, 'Brooklyn': 56, 'EWR': 1, 'Manhattan': 62, 'Queens': 55}","{0: 55, 1: 33, 2: 53, 3: 59}"
-nightlife,Nightlife,"[20, 21, 22, 23, 0, 1, 2, 3]",4,950327,902728,218,45,0.6960086141782722,0.7736791592894573,"{'Bronx': 35, 'Brooklyn': 59, 'EWR': 1, 'Manhattan': 62, 'Queens': 61}","{0: 87, 1: 32, 2: 64, 3: 35}"
-late_night,Late night,"[0, 1, 2, 3, 4]",4,250355,235223,165,98,0.9387408712219443,0.920258618416306,"{'Bronx': 14, 'Brooklyn': 43, 'EWR': 1, 'Manhattan': 61, 'Queens': 46}","{0: 45, 1: 43, 2: 14, 3: 63}"

@@ -1,0 +1,511 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\PassOptionsToPackage{final}{graphicx}% show image boxes instead of rendering images
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{float}% keep figures near the text where they are discussed
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Exposing functional clusters with spectral graph theory]{Exposing functional clusters with spectral graph theory}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author*[1]{\fnm{Bakir} \sur{\v{C}injarevi\'c}}
+
+\affil*[1]{\orgdiv{Department of Computing and Informatics}, \orgname{Faculty of Electrical Engineering, University of Sarajevo}, \orgaddress{\city{Sarajevo}, \country{Bosnia and Herzegovina}}}
+
+\received{21 July 2026}
+\revised{21 July 2026}
+\accepted{21 July 2026}
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. Authors are advised to check the author instructions for the journal they are submitting to for word limits and if structural elements like subheadings, citations, or equations are permitted.}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{spectral graph theory, graph Laplacian, spectral clustering, functional clusters, image segmentation, mobility data}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+Urban mobility systems can be represented as networks: spatial units are vertices and observed trips define weighted connections between them. In this setting, a cluster should not be understood only as a geometrically compact region on a map. It may instead describe a functional area, i.e. a set of zones that are strongly related by mobility flows and therefore play a similar role in the city. Spectral graph theory provides a natural language for this task because it converts the global structure of a weighted graph into eigenvalues and eigenvectors of matrices associated with the graph \citep{fiedler1973algebraic,luxburg2007tutorial}.
+
+This paper uses spectral clustering to identify such functional clusters in taxi mobility data. The following section briefly recalls the spectral graph theory concepts needed for the method: weighted graphs, adjacency and degree matrices, graph Laplacians, the meaning of small Laplacian eigenvalues, and the spectral embedding used before the final clustering step.
+
+\section{Spectral graph theory background}\label{sec:background}
+
+Let $G=(V,E)$ be a weighted undirected graph with $n$ vertices. In the taxi application, a vertex represents a taxi zone, while an edge weight $w_{ij}\geq 0$ measures the strength of interaction between zones $i$ and $j$, for example the number or normalized intensity of trips between them. These weights form the adjacency, or similarity, matrix $W=[w_{ij}]$. The weighted degree of vertex $i$ is
+\begin{equation}
+    d_i=\sum_{j=1}^{n} w_{ij},
+\end{equation}
+and the degree matrix is the diagonal matrix $D=\operatorname{diag}(d_1,\ldots,d_n)$.
+
+The central object is the graph Laplacian. The unnormalized Laplacian is
+\begin{equation}
+    L=D-W,
+\end{equation}
+while common normalized versions are
+\begin{equation}
+    L_{\mathrm{sym}}=I-D^{-1/2}WD^{-1/2},
+    \qquad
+    L_{\mathrm{rw}}=I-D^{-1}W.
+\end{equation}
+The Laplacian measures variation of a function on the graph. If $f:V\to\mathbb{R}$ assigns a value to every zone, then
+\begin{equation}
+    f^T L f = \frac{1}{2}\sum_{i,j=1}^{n} w_{ij}\bigl(f(i)-f(j)\bigr)^2.
+\end{equation}
+Thus this quantity is small when strongly connected zones receive similar values. This is the key intuition behind spectral clustering: eigenvectors associated with the smallest nonzero eigenvalues vary slowly across strong connections and change mainly across weak connections. They therefore reveal low-conductance cuts and coherent groups in the graph.
+
+The smallest eigenvalue of $L$ is $0$, with the constant vector as an eigenvector. The multiplicity of the eigenvalue $0$ equals the number of connected components of the graph. When the graph is connected but contains almost separated groups, the next eigenvectors approximate indicator functions of these groups. In particular, the second smallest eigenvector, often called the Fiedler vector, describes the most important relaxed bipartition of the graph. For more than two clusters, the first $k$ informative eigenvectors are used together.
+
+Spectral clustering applies this idea algorithmically \citep{shi2000normalized,ng2002spectral,luxburg2007tutorial}. First, a similarity graph is constructed from the data. Second, a Laplacian, typically a normalized Laplacian for graphs with heterogeneous vertex degrees, is formed. Third, the eigenvectors corresponding to the $k$ smallest eigenvalues are stacked as columns of a matrix $U\in\mathbb{R}^{n\times k}$. The $i$-th row of $U$ becomes a new representation of taxi zone $i$ in a low-dimensional spectral space. Finally, a standard clustering method such as $k$-means is applied to these rows.
+
+In the taxi setting, the resulting clusters group zones that are close in the spectral representation, meaning that they are connected by similar mobility-flow patterns rather than merely by Euclidean distance. Consequently, the clusters can be interpreted as functional urban areas: airport gateways, central business and entertainment cores, residential commuting regions, or other zones with similar roles in the daily movement network.
+
+\section{Taxi-zone clustering results}\label{sec:taxi-results}
+
+The experiment was performed on New York City yellow taxi trips from January 2025, aggregated over the full day, using public trip-record and taxi-zone data from the New York City Taxi and Limousine Commission \citep{nyctlc2025triprecords,nyctlc2025taxizones}. Each official taxi zone is treated as one vertex. For every pair of zones, the directed trip counts are first collected in a flow matrix $F$, then symmetrized as $A=F+F^T$. To reduce the dominance of zones with very large absolute traffic volume, the similarity matrix is normalized by total zone activity,
+\begin{equation}
+    W_{ij}=\frac{A_{ij}}{\sqrt{a_i a_j}},
+\end{equation}
+where $a_i$ is the sum of pickups and dropoffs in zone $i$. Zones with fewer than 100 total trips were excluded from clustering and are shown in gray. This threshold is important for the interpretation of Staten Island: most of its taxi zones fall below the threshold, so the comparison with borough labels should be read as a comparison on active zones only, not as a complete administrative evaluation of all five boroughs.
+
+Figure~\ref{fig:taxi-k23} first shows the coarser all-day spectral clusterings for $k=2$ and $k=3$. For $k=2$, the dominant split separates Manhattan from most of the remaining city, which reflects the very strong internal mobility structure of Manhattan. For $k=3$, the non-Manhattan part is further separated, and the clustering begins to distinguish large outer-borough flow patterns. Figure~\ref{fig:taxi-k4-boroughs} then compares the all-day spectral clustering for $k=4$ with the administrative borough partition. The clustering becomes visually close to the borough structure, especially for Manhattan, Brooklyn, Queens, and the Bronx, but it still does not reproduce the administrative map exactly. This is expected: the graph was built from taxi flows, not from political boundaries. The purpose is not to recover boroughs, but to identify mobility-based functional regions.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_times_k2_min100.png}
+        \\ Spectral clustering, $k=2$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_times_k3_min100.png}
+        \\ Spectral clustering, $k=3$
+    \end{minipage}
+    \caption{Coarse all-day spectral clusterings of NYC taxi zones for $k=2$ and $k=3$, using all January 2025 trips and a minimum activity threshold of 100 trips per zone. Gray zones are below the activity threshold and are not included in the clustering.}
+    \label{fig:taxi-k23}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_times_k4_min100.png}
+        \\ Spectral clustering, $k=4$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/nyc_boroughs_rose_pine.png}
+        \\ Administrative boroughs
+    \end{minipage}
+    \caption{Comparison between mobility-based spectral clustering and the administrative borough split. The two maps are similar at a coarse scale, but they are not identical. This difference is central to the paper's argument: taxi-flow clustering is not meant to reproduce predefined boroughs, but to expose functional regions induced by observed movement.}
+    \label{fig:taxi-k4-boroughs}
+\end{figure}
+
+To quantify how closely these mobility-based clusters match the administrative borough labels, Table~\ref{tab:ari-nmi-boroughs} reports Adjusted Rand Index (ARI) and Normalized Mutual Information (NMI). The scores are computed only on zones passing the activity threshold. Among active zones, the borough counts are: Bronx 39, Brooklyn 60, EWR 1, Manhattan 66, Queens 63, and Staten Island 1. Staten Island is therefore almost absent from the evaluation after filtering, which again limits the meaning of a direct five-borough comparison.
+
+\input{tables/tab_ari_nmi_boroughs.tex}
+
+The increasing ARI and NMI values show that the clusters become more similar to boroughs as $k$ increases from 2 to 4. However, the match is not perfect, and this should not be viewed as a failure of the method. The purpose of the spectral construction is not to recover administrative boundaries. Its purpose is to expose functional areas induced by mobility. A zone belongs to a cluster because its taxi-flow relationships are similar to those of other zones in the same cluster. Therefore, deviations from borough boundaries are often the most informative part of the result: they indicate places where the functional structure of urban movement differs from the official administrative partition.
+
+\subsection{Choice of $k$}\label{subsec:choice-of-k}
+
+The number of clusters $k$ is not known in advance, because there is no ground-truth number of functional taxi-flow regions in New York City. We therefore treat $k$ as a modelling parameter and select it using both spectral information and partition-quality measures. A raw eigengap heuristic on the all-day Laplacian identifies the strongest coarse split of the graph, but this split is too low-dimensional for the functional interpretation developed in this paper. It mainly captures a broad separation between the Manhattan-dominated core and the rest of the city.
+
+For the main all-day functional clustering, we therefore evaluate the interpretable range $k=4,\ldots,10$. For each value of $k$, we compute a combined score using modularity, silhouette score in the spectral embedding, the eigengap after $k$, and the normalized cut value:
+\begin{equation}
+    S(k)=z(Q_k)+z(\operatorname{Sil}_k)+z(\Delta\lambda_k)-z(\operatorname{Ncut}_k),
+\end{equation}
+where $Q_k$ is weighted modularity, $\operatorname{Sil}_k$ is the silhouette score, $\Delta\lambda_k=\lambda_{k+1}-\lambda_k$ is the eigengap, and $z(\cdot)$ denotes standardization across the tested values of $k$. The normalized cut term is subtracted because lower normalized cut is better. Under this criterion, the best all-day choice is $k=7$, with the highest combined score among the tested values. This value is used for the main all-day functional interpretation, because it balances graph-quality criteria with an interpretable level of urban detail.
+
+
+\subsection{Nightlife validation with liquor-license data}\label{subsec:nightlife-liquor}
+
+To test whether the mobility clusters correspond to an interpretable urban function, we focus on the nighttime taxi-flow network and compare it with an independent nightlife proxy. The nightlife window is defined as pickups from 20:00 to 03:00. We use the same interpretable resolution as the main all-day analysis, $k=7$, with a minimum activity threshold of 100 trips per zone. The cluster assignment is kept fixed, but airport taxi zones are excluded from the validation statistics so that airport passenger flows do not dominate the nightlife interpretation. The resulting nighttime spectral partition is shown in Figure~\ref{fig:nightlife-k7}. The partition separates several distinct nighttime mobility regions, including a Manhattan nightlife core, a Manhattan destination cluster, Brooklyn nightlife and exchange areas, and outer-borough source or destination regions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/taxi_flow_clusters_nightlife_k7_min100.png}
+    \caption{Nightlife-period spectral clustering of NYC taxi zones for $k=7$, using trips from 20:00 to 03:00 and a minimum activity threshold of 100 trips per zone.}
+    \label{fig:nightlife-k7}
+\end{figure}
+
+Table~\ref{tab:nightlife-k7-flow-matrix} reports the non-airport inter-cluster taxi movements during the nightlife window. The strongest structure is concentrated in clusters 2 and 6. Cluster 2 has 306,542 internal trips, indicating a highly self-contained nightlife activity cluster. Cluster 6 has 189,807 internal trips and the largest external inflow, with 152,447 trips arriving from other clusters and a net external inflow of 27,270 trips. The largest external movements are also between these two clusters: 148,025 trips from cluster 2 to cluster 6 and 111,477 trips from cluster 6 to cluster 2. Thus, even after removing airport flows, the nighttime graph is dominated by a Manhattan nightlife mobility system rather than by borough-level administrative boundaries.
+
+\input{tables/tab_nightlife_k7_flow_matrix.tex}
+
+The four clusters with the largest nightlife-license activity are clusters 2, 3, 5, and 6. Their taxi-flow relationships show that these are not isolated high-activity areas. Instead, they form a tightly connected nighttime exchange system. Table~\ref{tab:nightlife-k7-core-exchange} reports, for each of these clusters, the share of external outbound trips that go to one of the other three clusters in the same set. Every one of the four clusters sends most of its external traffic to the other high-nightlife clusters. Taken together, 308,953 of 316,095 external trips leaving clusters 2, 3, 5, and 6 go to another cluster in the same group, or 97.7\%. This supports the interpretation that the dominant nighttime traffic is concentrated within an interconnected nightlife system rather than being distributed uniformly across all clusters.
+
+\input{tables/tab_nightlife_k7_core_exchange.tex}
+
+As an external validation, we use active liquor-license records from the New York State Liquor Authority, spatially assigned to NYC taxi zones \citep{nysla2026licenses}. Figure~\ref{fig:liquor-licenses} shows the linear, non-logarithmic distribution of liquor-license counts by taxi zone. The strongest concentrations occur in the same broad Manhattan and Brooklyn areas suggested by the nighttime flow clusters.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/liquor_license_heatmap_by_taxi_zone.png}
+    \caption{Active liquor-license counts by NYC taxi zone, based on New York State Liquor Authority records. Counts are shown on a linear scale.}
+    \label{fig:liquor-licenses}
+\end{figure}
+
+Table~\ref{tab:nightlife-k7-liquor} aggregates nightlife-proxy liquor licenses by the $k=7$ nighttime clusters, again excluding airport zones from the validation statistics. Cluster 2 contains the largest nightlife-license concentration: 4,700 nightlife-proxy licenses, or 34.1\% of all such licenses in active non-airport zones, with 142.42 nightlife licenses per zone. This agrees with its high internal nighttime movement and identifies it as a self-contained nightlife activity cluster. Cluster 6 contains 2,813 nightlife-proxy licenses, or 20.4\% of the total, and is the main external nighttime attractor. Cluster 5 contains a further 2,741 nightlife-proxy licenses and represents a mixed nightlife/exchange region. Together, these results show that the clusters with the dominant nighttime taxi traffic are also the clusters with the strongest independent nightlife signal.
+
+\input{tables/tab_nightlife_k7_liquor.tex}
+
+At the cluster level, the validation is also consistent quantitatively. Because there are only seven clusters, these correlations should be interpreted cautiously, but the association remains strong after excluding airports: internal nighttime movement has Pearson correlation 0.854 with nightlife-license count, and total nighttime taxi activity has Pearson correlation 0.856 with nightlife-license count. The purpose of this comparison is not to claim that liquor licenses fully define nightlife. Rather, the liquor-license data provide an independent check that the high-traffic nighttime clusters correspond to recognizable nightlife-oriented urban functions.
+
+
+\subsection{Morning commute validation with business land-use data}\label{subsec:business-commute}
+
+A second validation uses the morning commute period, defined as 06:00--09:00. This time window is most relevant for detecting work-oriented mobility, because many taxi trips during these hours are directed toward employment and commercial centers. We again use $k=7$ and a minimum activity threshold of 100 trips per zone, so that the morning analysis is comparable to the main clustering scale used elsewhere in the paper. The resulting morning-commute spectral partition is shown in Figure~\ref{fig:morning-k7}. The clusters do not simply reproduce boroughs. Instead, they separate a high-inflow business-oriented cluster from residential source regions and mixed exchange regions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/taxi_flow_clusters_morning_commute_k7_min100.png}
+    \caption{Morning-commute spectral clustering of NYC taxi zones for $k=7$, using trips from 06:00 to 09:00 and a minimum activity threshold of 100 trips per zone.}
+    \label{fig:morning-k7}
+\end{figure}
+
+Table~\ref{tab:morning-k7-flow-matrix} reports the directed inter-cluster movements during the morning commute. The dominant destination is cluster 3: it receives 89,670 external incoming trips and has a net external inflow of 48,732 trips. Cluster 6 is the largest net source, with 78,202 external outgoing trips and a net external outflow of 37,438 trips. The largest directed movement is from cluster 6 to cluster 3, with 75,117 trips. This directed asymmetry is the expected signature of commuting: trips are not merely distributed across the city, but move systematically toward a small number of employment-oriented clusters.
+
+\input{tables/tab_morning_k7_flow_matrix.tex}
+
+To validate the interpretation of this morning destination structure, we compare the clusters with NYC PLUTO land-use data aggregated to taxi zones \citep{nycpluto2026}. Figure~\ref{fig:business-area} shows the business share of functional land-use area by taxi zone. Figure~\ref{fig:tax-lot-dominance} shows the dominant PLUTO tax-lot function by taxi zone without applying taxi-demand weights. Together, these maps provide an external land-use reference for identifying business-oriented areas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/business_share_heatmap.png}
+    \caption{Business share of functional area by NYC taxi zone, computed from NYC PLUTO land-use data aggregated to taxi zones.}
+    \label{fig:business-area}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/tax_lot_dominance_rose_pine.png}
+    \caption{Dominant PLUTO tax-lot function by NYC taxi zone. The classification is unweighted: each zone is assigned the function with the largest PLUTO area proxy.}
+    \label{fig:tax-lot-dominance}
+\end{figure}
+
+Table~\ref{tab:morning-k7-business-validation} aggregates the same PLUTO variables by the morning $k=7$ clusters. Cluster 3 is both the strongest morning destination and the most business-oriented cluster. It has the largest external inflow, the largest positive net inflow, and the highest business share of functional area, 0.564. Its business-to-nonbusiness ratio is 1.291, meaning that business/commercial area exceeds all non-business functional area combined inside the cluster. By contrast, clusters with negative morning flow balance have substantially lower business shares. The correlation between external morning influx and business share of functional area is 0.921 across the seven clusters. Although this is a small cluster-level sample, it provides a consistent validation: the cluster that attracts morning taxi flows is also the cluster most strongly characterized by business land use.
+
+\input{tables/tab_morning_k7_business_validation.tex}
+
+This provides a second example, alongside nightlife, that taxi-flow spectral clusters can be interpreted as functional urban areas when compared with independent land-use and flow-direction data. In the morning commute case, the evidence is directional: the clusters reveal both the business-oriented destination area and the flow of trips toward it.
+
+
+\subsection{Airport gateway structure in all-day mobility}\label{subsec:airport-gateway}
+
+A third functional pattern appears around airports. Airports are not administrative regions, but they behave as gateway nodes in the taxi-flow network: they connect strongly to business districts, visitor destinations, and residential catchment areas. For this reason, the airport case is useful for testing whether the clusters represent mobility function rather than borough membership. In this section we use the all-day taxi-flow graph, because airport trips occur throughout the day and are not tied to a single commuting peak.
+
+Figure~\ref{fig:allday-k7-airport} shows the main all-day $k=7$ clustering. This is the same resolution selected for the principal functional interpretation of the paper. The all-day $k=7$ map separates several fine-grained mobility regions, including distinct airport-related structures. This is useful for detailed interpretation, but the extra split also makes the boundaries around airport influence less visually direct.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/taxi_flow_clusters_all_day_k7_min100.png}
+    \caption{All-day spectral clustering of NYC taxi zones for $k=7$, using all January 2025 trips and a minimum activity threshold of 100 trips per zone.}
+    \label{fig:allday-k7-airport}
+\end{figure}
+
+For the airport zone-of-influence interpretation, Figure~\ref{fig:allday-k6-airport} shows the same all-day graph clustered with $k=6$. This value is not used to replace the main $k=7$ result. Rather, it is used as a diagnostic view of the same mobility structure. With one fewer cluster, the algorithm is not forced to split the airport-related region as finely, so the resulting map gives clearer visual boundaries for the airport catchment pattern. In this $k=6$ partition, JFK, LaGuardia, and Newark are assigned to separate clusters, which makes the airport influence structure easier to see.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.78\textwidth]{images/taxi_flow_clusters_all_day_k6_min100.png}
+    \caption{All-day spectral clustering of NYC taxi zones for $k=6$. This coarser diagnostic partition gives clearer visual boundaries for airport zones of influence, because the graph is split into fewer functional regions than in the main $k=7$ map.}
+    \label{fig:allday-k6-airport}
+\end{figure}
+
+We compare this visual cluster structure with independent airport-influence maps derived directly from airport-related trips. Figure~\ref{fig:airport-shares} shows, for each taxi zone, the share of its airport-related rides associated with JFK and with LaGuardia. These maps are not spectral clustering results; they are computed from direct airport-trip ratios. The agreement between the coarser $k=6$ spectral partition and the airport-share patterns supports the interpretation that the airport clusters are not arbitrary. They reflect zones of influence in the taxi-flow network.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{images/all_day_jfk_share_of_airport_rides_by_zone.png}
+    \includegraphics[width=0.48\textwidth]{images/all_day_lga_share_of_airport_rides_by_zone.png}
+    \caption{Direct airport influence by taxi zone, computed from all-day airport-related taxi trips. Left: JFK share of airport-related rides. Right: LaGuardia share of airport-related rides. These validation maps are independent of the spectral clustering and are used to compare against the airport boundaries visible in the $k=6$ all-day partition.}
+    \label{fig:airport-shares}
+\end{figure}
+
+This airport example reinforces the main argument of the paper. A borough map would place JFK and LaGuardia simply inside Queens, and Newark outside New York City. The spectral clustering instead shows how airports function in the mobility network: airport-related regions emerge from observed trip relationships and can be compared against direct airport-flow share maps.
+
+
+\backmatter
+
+\bmhead{Acknowledgements}
+
+The authors acknowledge the use of publicly available NYC taxi-zone, taxi-trip, PLUTO land-use, and liquor-license data.
+
+\section*{Declarations}
+
+\noindent\textbf{Funding} Not applicable.
+
+\noindent\textbf{Conflict of interest} The authors declare no competing interests.
+
+\noindent\textbf{Data availability} The analysis uses publicly available NYC taxi, taxi-zone, PLUTO, and liquor-license datasets.
+
+\noindent\textbf{Code availability} Analysis code is available in the accompanying project repository.
+
+% References are included directly so they appear in Overleaf without requiring a separate BibTeX run.
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{8}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Fiedler}{1973}]{fiedler1973algebraic}
+\begin{barticle}
+\bauthor{\bsnm{Fiedler}, \binits{M.}}:
+\batitle{Algebraic connectivity of graphs}.
+\bjtitle{Czechoslovak Mathematical Journal}
+\bvolume{23}(\bissue{2}),
+\bfpage{298}--\blpage{305}
+(\byear{1973})
+\end{barticle}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{von Luxburg}{2007}]{luxburg2007tutorial}
+\begin{barticle}
+\bauthor{\bsnm{Luxburg}, \binits{U.}}:
+\batitle{A tutorial on spectral clustering}.
+\bjtitle{Statistics and Computing}
+\bvolume{17}(\bissue{4}),
+\bfpage{395}--\blpage{416}
+(\byear{2007})
+\doiurl{10.1007/s11222-007-9033-z}
+\end{barticle}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Shi and Malik}{2000}]{shi2000normalized}
+\begin{barticle}
+\bauthor{\bsnm{Shi}, \binits{J.}},
+\bauthor{\bsnm{Malik}, \binits{J.}}:
+\batitle{Normalized cuts and image segmentation}.
+\bjtitle{IEEE Transactions on Pattern Analysis and Machine Intelligence}
+\bvolume{22}(\bissue{8}),
+\bfpage{888}--\blpage{905}
+(\byear{2000})
+\doiurl{10.1109/34.868688}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Ng et~al.}{2002}]{ng2002spectral}
+\begin{bchapter}
+\bauthor{\bsnm{Ng}, \binits{A.Y.}},
+\bauthor{\bsnm{Jordan}, \binits{M.I.}},
+\bauthor{\bsnm{Weiss}, \binits{Y.}}:
+\bctitle{On spectral clustering: Analysis and an algorithm}.
+In: \bbtitle{Advances in Neural Information Processing Systems},
+vol. \bseriesno{14},
+pp. \bfpage{849}--\blpage{856}
+(\byear{2002})
+\end{bchapter}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{{New York City Taxi and Limousine
+  Commission}}{2025a}]{nyctlc2025triprecords}
+\begin{botherref}
+\oauthor{\bsnm{{New York City Taxi and Limousine Commission}}}:
+TLC Trip Record Data.
+Accessed 2026-07-21
+(2025).
+\url{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{{New York City Taxi and Limousine
+  Commission}}{2025b}]{nyctlc2025taxizones}
+\begin{botherref}
+\oauthor{\bsnm{{New York City Taxi and Limousine Commission}}}:
+Taxi Zone Maps and Lookup Tables.
+Accessed 2026-07-21
+(2025).
+\url{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}
+\end{botherref}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{{New York State Liquor
+  Authority}}{2026}]{nysla2026licenses}
+\begin{botherref}
+\oauthor{\bsnm{{New York State Liquor Authority}}}:
+Current Liquor Authority Active Licenses.
+Accessed 2026-07-21
+(2026).
+\url{https://data.ny.gov/Economic-Development/Current-Liquor-Authority-Active-Licenses/hrvs-fxs2}
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{{New York City Department of City
+  Planning}}{2026}]{nycpluto2026}
+\begin{botherref}
+\oauthor{\bsnm{{New York City Department of City Planning}}}:
+{PLUTO} and {MapPLUTO}.
+Accessed 2026-07-21
+(2026).
+\url{https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page}
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}
+
+
+\end{document}
