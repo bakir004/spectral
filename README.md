@@ -4,7 +4,7 @@ This repository contains the paper, Overleaf-ready LaTeX source, and reproducibi
 
 ## Quick orientation
 
-- `spectral/paper.pdf` — compiled PDF of the current paper draft.
+- `spectral/overleaf/sn-article.pdf` — compiled PDF of the current paper draft.
 - `spectral/overleaf/` — Overleaf-ready LaTeX project.
 - `spectral/code/` — Python scripts used to generate figures, tables, and validation outputs.
 - `spectral/data/` — local input data folder. This folder is kept in git with `.gitkeep`, but the actual data files are ignored because they are large.
@@ -95,4 +95,4 @@ Figure and analysis scripts are in:
 spectral/code/images/
 ```
 
-Most scripts write outputs to analysis folders under `spectral/`. Those generated output folders are gitignored unless the final image is used in the Overleaf paper.
+Most scripts write outputs to generated-results folders under `spectral/code/results/`. Final paper images used by the Overleaf project are stored in `spectral/overleaf/images/`.

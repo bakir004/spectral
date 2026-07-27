@@ -28,7 +28,7 @@
 
 # Generated PDFs are build artifacts unless explicitly needed as source.
 *.pdf
-!/spectral/paper.pdf
+!/spectral/overleaf/sn-article.pdf
 
 # Ignore generated images by default.
 *.png
@@ -39,19 +39,19 @@
 *.eps
 
 # Keep only paper images used by spectral/overleaf/sn-article.tex.
-!/spectral/overleaf/images/taxi_flow_clusters_all_times_k2_min100.png
-!/spectral/overleaf/images/taxi_flow_clusters_all_times_k3_min100.png
-!/spectral/overleaf/images/taxi_flow_clusters_all_times_k4_min100.png
-!/spectral/overleaf/images/nyc_boroughs_rose_pine.png
-!/spectral/overleaf/images/taxi_flow_clusters_nightlife_k7_min100.png
-!/spectral/overleaf/images/liquor_license_heatmap_by_taxi_zone.png
-!/spectral/overleaf/images/taxi_flow_clusters_morning_commute_k7_min100.png
-!/spectral/overleaf/images/business_share_heatmap.png
-!/spectral/overleaf/images/tax_lot_dominance_rose_pine.png
-!/spectral/overleaf/images/taxi_flow_clusters_all_day_k7_min100.png
-!/spectral/overleaf/images/taxi_flow_clusters_all_day_k6_min100.png
 !/spectral/overleaf/images/all_day_jfk_share_of_airport_rides_by_zone.png
 !/spectral/overleaf/images/all_day_lga_share_of_airport_rides_by_zone.png
+!/spectral/overleaf/images/business_share_heatmap.png
+!/spectral/overleaf/images/nyc_boroughs_rose_pine.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k2_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k5_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k6_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k7_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k8_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k9_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k10_min100.png
+!/spectral/overleaf/images/taxi_pickup_dropoff_activity_log_heatmap.png
 
 # Generated analysis output folders (paper-ready sources live in spectral/overleaf/).
 /spectral/airport_jfk_lga_heatmaps/
