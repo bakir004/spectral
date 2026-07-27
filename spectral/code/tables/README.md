@@ -1,14 +1,20 @@
 # Paper table generators
 
-This folder contains one Python script per reproducible paper table.
+This folder contains one Python script per reproducible paper table or numeric paragraph support item.
 
-Each script reads analysis-output CSV files from the relevant `spectral/` analysis folders, formats the table used in the paper, and writes both CSV and LaTeX versions to:
+Each script reads source data from `spectral/data/` and generated analysis results from:
+
+```text
+spectral/code/results/
+```
+
+Each table script writes CSV and LaTeX versions to:
 
 ```text
 spectral/code/tables/outputs/
 ```
 
-The `outputs/` folder is gitignored. The table files actually imported by the paper live in:
+The table files actually imported by the paper live in:
 
 ```text
 spectral/overleaf/tables/
@@ -19,12 +25,14 @@ spectral/overleaf/tables/
 From the repository root:
 
 ```bash
-for f in spectral/code/tables/table_*.py; do .venv/bin/python "$f"; done
+for f in code/tables/table_*.py; do .venv/bin/python "$f"; done
+.venv/bin/python code/tables/calculate_all_day_k4_borough_ari_nmi.py
 ```
 
 ## Scripts
 
-- `table_ari_nmi_boroughs.py` — borough-agreement ARI/NMI table.
-- `table_nightlife_k7_flow_matrix.py` — non-airport nightlife `k=7` inter-cluster flow matrix.
-- `table_nightlife_k7_core_exchange.py` — exchange among the main nightlife clusters 2, 3, 5, and 6.
-- `table_nightlife_k7_liquor_validation.py` — nightlife-license validation table for the `k=7` nighttime clusters.
+- `table_all_day_k2_cluster_traffic.py` — outgoing, incoming, and intracluster movement for the all-day `k=2` split.
+- `calculate_all_day_k4_borough_ari_nmi.py` — all-day `k=4` ARI/NMI against borough labels, with undefined borough labels assigned to Staten Island.
+- `table_all_day_k5_business_cluster_support.py` — PLUTO business-share support for the all-day `k=5` business-oriented Manhattan cluster.
+- `table_all_day_k6_airport_cluster_shares.py` — airport-related ride share by all-day `k=6` cluster.
+- `table_all_day_k7_south_brooklyn_support.py` — residential-share and movement support for the all-day `k=7` southern Brooklyn cluster.

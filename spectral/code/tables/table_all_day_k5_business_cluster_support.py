@@ -3,8 +3,8 @@ from pathlib import Path
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-LABELS = BASE_DIR / "all_day_k5_clusters_min100" / "taxi_flow_clusters_all_day_k5_min100_labels.csv"
-LANDUSE = BASE_DIR / "pluto_landuse_analysis" / "pluto_landuse_by_taxi_zone.csv"
+LABELS = BASE_DIR / "code" / "results" / "all_day_k5_clusters_min100" / "taxi_flow_clusters_all_day_k5_min100_labels.csv"
+LANDUSE = BASE_DIR / "code" / "results" / "pluto_landuse_analysis" / "pluto_landuse_by_taxi_zone.csv"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_TEX = OUTPUT_DIR / "tab_all_day_k5_business_cluster_support.tex"
 OUTPUT_CSV = OUTPUT_DIR / "table_all_day_k5_business_cluster_support.csv"

@@ -4,9 +4,9 @@ import pandas as pd
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-METRICS_CSV = BASE_DIR / "k_selection" / "k_selection_metrics.csv"
-OUTPUT_CSV = BASE_DIR / "k_selection" / "all_day_k_scores.csv"
-SUMMARY_TXT = BASE_DIR / "k_selection" / "all_day_k_choice.txt"
+METRICS_CSV = BASE_DIR / "code" / "results" / "k_selection" / "k_selection_metrics.csv"
+OUTPUT_CSV = BASE_DIR / "code" / "results" / "k_selection" / "all_day_k_scores.csv"
+SUMMARY_TXT = BASE_DIR / "code" / "results" / "k_selection" / "all_day_k_choice.txt"
 
 # We use the interpretable functional-cluster range rather than the very coarse
 # k=2 split selected by a raw eigengap. In this range the all-day graph chooses k=7.

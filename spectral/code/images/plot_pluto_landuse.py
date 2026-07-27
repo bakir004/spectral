@@ -11,7 +11,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
 PLUTO_CSV = DATA_DIR / "nyc_pluto_26v1_csv" / "pluto_26v1.csv"
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
-OUTPUT_DIR = BASE_DIR / "pluto_landuse_analysis"
+OUTPUT_DIR = BASE_DIR / "code" / "results" / "pluto_landuse_analysis"
 
 # PLUTO landuse codes, simplified.
 LANDUSE_LABELS = {

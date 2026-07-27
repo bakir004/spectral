@@ -13,7 +13,7 @@ import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 TRIPS = BASE_DIR / "data" / "yellow_tripdata_2025-01.parquet"
-LABELS = BASE_DIR / "all_day_k6_clusters_min100" / "taxi_flow_clusters_all_day_k6_min100_labels.csv"
+LABELS = BASE_DIR / "code" / "results" / "all_day_k6_clusters_min100" / "taxi_flow_clusters_all_day_k6_min100_labels.csv"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_CSV = OUTPUT_DIR / "table_all_day_k6_airport_cluster_shares.csv"
 OUTPUT_TEX = OUTPUT_DIR / "tab_all_day_k6_airport_cluster_shares.tex"

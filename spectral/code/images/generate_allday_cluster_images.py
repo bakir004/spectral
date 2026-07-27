@@ -139,7 +139,7 @@ def plot_clusters(zones: gpd.GeoDataFrame, output: Path, n_clusters: int):
 
 
 def generate_for_k(n_clusters: int, zones_base: gpd.GeoDataFrame, location_ids: list[int], W, valid, activity, active_mask, trip_count: int):
-    output_dir = BASE_DIR / f"all_day_k{n_clusters}_clusters_min100"
+    output_dir = BASE_DIR / "code" / "results" / f"all_day_k{n_clusters}_clusters_min100"
     output_dir.mkdir(parents=True, exist_ok=True)
 
     labels = np.full(len(location_ids), -1, dtype=int)

@@ -11,7 +11,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
 TRIPS_PARQUET = DATA_DIR / "yellow_tripdata_2025-01.parquet"
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
-OUTPUT_DIR = BASE_DIR / "taxi_activity_analysis"
+OUTPUT_DIR = BASE_DIR / "code" / "results" / "taxi_activity_analysis"
 OUTPUT = OUTPUT_DIR / "taxi_pickup_dropoff_activity_log_heatmap.png"
 OVERLEAF_OUTPUT = BASE_DIR / "overleaf" / "images" / OUTPUT.name
 

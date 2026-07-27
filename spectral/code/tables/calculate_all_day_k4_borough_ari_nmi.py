@@ -11,7 +11,7 @@ import pandas as pd
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-LABELS = BASE_DIR / "all_day_k4_clusters_min100" / "taxi_flow_clusters_all_day_k4_min100_labels.csv"
+LABELS = BASE_DIR / "code" / "results" / "all_day_k4_clusters_min100" / "taxi_flow_clusters_all_day_k4_min100_labels.csv"
 ZONES = BASE_DIR / "data" / "taxi_zone_lookup.csv"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_CSV = OUTPUT_DIR / "all_day_k4_borough_ari_nmi.csv"

@@ -20,8 +20,8 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
-INPUT_CSV = BASE_DIR / "all_day_k7_clusters_min100" / "all_day_k7_airport_ratios_all_zones.csv"
-OUTPUT_DIR = BASE_DIR / "all_day_k7_clusters_min100"
+INPUT_CSV = BASE_DIR / "code" / "results" / "all_day_k7_clusters_min100" / "all_day_k7_airport_ratios_all_zones.csv"
+OUTPUT_DIR = BASE_DIR / "code" / "results" / "all_day_k7_clusters_min100"
 
 JFK_ID = 132
 LGA_ID = 138

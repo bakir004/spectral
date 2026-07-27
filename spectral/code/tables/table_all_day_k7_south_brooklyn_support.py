@@ -4,9 +4,9 @@ import pandas as pd
 
 BASE_DIR=Path(__file__).resolve().parents[2]
 TRIPS=BASE_DIR/"data"/"yellow_tripdata_2025-01.parquet"
-LABELS=BASE_DIR/"all_day_k7_clusters_min100"/"taxi_flow_clusters_all_day_k7_min100_labels.csv"
+LABELS=BASE_DIR/"code"/"results"/"all_day_k7_clusters_min100"/"taxi_flow_clusters_all_day_k7_min100_labels.csv"
 ZONES=BASE_DIR/"data"/"taxi_zone_lookup.csv"
-LANDUSE=BASE_DIR/"pluto_landuse_analysis"/"pluto_landuse_by_taxi_zone.csv"
+LANDUSE=BASE_DIR/"code"/"results"/"pluto_landuse_analysis"/"pluto_landuse_by_taxi_zone.csv"
 OUTDIR=Path(__file__).resolve().parent/"outputs"
 OUTCSV=OUTDIR/"table_all_day_k7_south_brooklyn_support.csv"
 OUTTEX=OUTDIR/"tab_all_day_k7_south_brooklyn_support.tex"
