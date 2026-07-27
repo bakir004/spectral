@@ -52,7 +52,6 @@ def save_map(zones, column, output, title, legend_label, cmap="magma", vmin=None
         legend_kwds={"label": legend_label, "shrink": 0.65},
     )
     add_airport_boundaries(ax, zones)
-    ax.set_title(title, fontsize=14)
     ax.set_axis_off()
     plt.tight_layout()
     plt.savefig(output, dpi=300, bbox_inches="tight")
@@ -153,7 +152,7 @@ def main():
         lga_share_out,
         "LaGuardia share of airport rides by taxi zone, all day",
         "LGA rides / (JFK rides + LGA rides)",
-        cmap="viridis",
+        cmap="magma",
         vmin=0,
         vmax=1,
         missing_label=f"< {MIN_AIRPORT_RIDES_FOR_DOMINANCE} airport rides",

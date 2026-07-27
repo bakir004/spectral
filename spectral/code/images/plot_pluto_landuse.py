@@ -66,7 +66,6 @@ def plot_share(zones, column, title, legend_label, output, cmap="viridis"):
         legend=True,
         legend_kwds={"label": legend_label, "shrink": 0.65},
     )
-    ax.set_title(title, fontsize=14)
     ax.set_axis_off()
     plt.tight_layout()
     plt.savefig(output, dpi=300, bbox_inches="tight")

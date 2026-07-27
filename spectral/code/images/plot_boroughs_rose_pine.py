@@ -42,7 +42,18 @@ def main():
         Patch(facecolor=color, edgecolor="#444444", label=borough)
         for borough, color in BOROUGH_COLORS.items()
     ]
-    ax.legend(handles=handles, loc="lower left", frameon=True, fontsize=9)
+    ax.legend(
+        handles=handles,
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.02),
+        ncol=3,
+        frameon=True,
+        handlelength=2.0,
+        handleheight=1.6,
+        fontsize=18,
+        title="Borough",
+        title_fontsize=20,
+    )
     ax.set_axis_off()
     plt.tight_layout()
     plt.savefig(OUTPUT, dpi=300, bbox_inches="tight", pad_inches=0.02)
