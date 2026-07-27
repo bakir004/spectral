@@ -33,6 +33,28 @@ def fmt_pct(x) -> str:
     return f"{100 * float(x):.2f}"
 
 
+def make_tex(table: pd.DataFrame) -> str:
+    tex_rows = "\n".join(
+        f"{r['Cluster']} & {r['Zones']} & {fmt_int(r['Trips touching cluster'])} & "
+        f"{fmt_int(r['Airport-related rides'])} & {fmt_pct(r['Airport-related share'])} & "
+        f"{fmt_pct(r['JFK share'])} & {fmt_pct(r['LGA share'])} & {r['Contains airport zone']} \\\\" 
+        for _, r in table.iterrows()
+    )
+    return f"""\\begin{{table}}[h]
+\\caption{{Airport-related ride share by all-day $k=6$ cluster. A ride is counted for a cluster if either endpoint is in that cluster, and it is airport-related if either endpoint is EWR, JFK, or LaGuardia. Shares are percentages of rides touching the cluster.}}\\label{{tab:all-day-k6-airport-cluster-shares}}%
+\\centering
+\\scriptsize
+\\begin{{tabular}}{{@{{}}lrrrrrrl@{{}}}}
+\\toprule
+Cluster & Zones & Trips & Airport rides & Airport \\% & JFK \\% & LGA \\% & Airport zone \\\\
+\\midrule
+{tex_rows}
+\\botrule
+\\end{{tabular}}
+\\end{{table}}
+"""
+
+
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -72,26 +94,7 @@ def main() -> None:
     table = pd.DataFrame(records).sort_values("Airport-related share", ascending=False)
     table.to_csv(OUTPUT_CSV, index=False)
 
-    tex_rows = "\n".join(
-        f"{r['Cluster']} & {r['Zones']} & {fmt_int(r['Trips touching cluster'])} & "
-        f"{fmt_int(r['Airport-related rides'])} & {fmt_pct(r['Airport-related share'])} & "
-        f"{fmt_pct(r['JFK share'])} & {fmt_pct(r['LGA share'])} & {r['Contains airport zone']} \\\\" 
-        for _, r in table.iterrows()
-    )
-    tex = f"""\\begin{{table}}[h]
-\\caption{{Airport-related ride share by all-day $k=6$ cluster. A ride is counted for a cluster if either endpoint is in that cluster, and it is airport-related if either endpoint is EWR, JFK, or LaGuardia. Shares are percentages of rides touching the cluster.}}\\label{{tab:all-day-k6-airport-cluster-shares}}%
-\\centering
-\\scriptsize
-\\begin{{tabular}}{{@{{}}lrrrrrrl@{{}}}}
-\\toprule
-Cluster & Zones & Trips & Airport rides & Airport \\% & JFK \\% & LGA \\% & Airport zone \\\\
-\\midrule
-{tex_rows}
-\\botrule
-\\end{{tabular}}
-\\end{{table}}
-"""
-    OUTPUT_TEX.write_text(tex)
+    OUTPUT_TEX.write_text(make_tex(table))
 
     printable = table.copy()
     for col in ["Trips touching cluster", "Airport-related rides"]:

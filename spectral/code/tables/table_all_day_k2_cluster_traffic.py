@@ -22,6 +22,29 @@ def fmt_int(x) -> str:
     return f"{int(x):,}"
 
 
+def make_tex(table: pd.DataFrame) -> str:
+    rows = "\n".join(
+        f"{r['Cluster']} & {r['Zones']} & {fmt_int(r['Outgoing to other cluster'])} & "
+        f"{fmt_int(r['Incoming from other cluster'])} & {fmt_int(r['Intracluster movement'])} & "
+        f"{fmt_int(r['Total reported movement'])} \\\\" 
+        for _, r in table.iterrows()
+    )
+
+    return f"""\\begin{{table}}[h]
+\\caption{{All-day $k=2$ cluster traffic summary. Outgoing and incoming movements count trips between the given cluster and the other active cluster; intracluster movement counts trips whose pickup and dropoff are both inside the same cluster. Only zones passing the 100-trip activity threshold are included.}}\\label{{tab:all-day-k2-cluster-traffic}}%
+\\centering
+\\small
+\\begin{{tabular}}{{@{{}}lrrrrr@{{}}}}
+\\toprule
+Cluster & Zones & Outgoing & Incoming & Intracluster & Total \\\\
+\\midrule
+{rows}
+\\botrule
+\\end{{tabular}}
+\\end{{table}}
+"""
+
+
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -62,27 +85,7 @@ def main() -> None:
     table = pd.DataFrame(records)
     table.to_csv(OUTPUT_CSV, index=False)
 
-    rows = "\n".join(
-        f"{r['Cluster']} & {r['Zones']} & {fmt_int(r['Outgoing to other cluster'])} & "
-        f"{fmt_int(r['Incoming from other cluster'])} & {fmt_int(r['Intracluster movement'])} & "
-        f"{fmt_int(r['Total reported movement'])} \\\\" 
-        for _, r in table.iterrows()
-    )
-
-    tex = f"""\\begin{{table}}[h]
-\\caption{{All-day $k=2$ cluster traffic summary. Outgoing and incoming movements count trips between the given cluster and the other active cluster; intracluster movement counts trips whose pickup and dropoff are both inside the same cluster. Only zones passing the 100-trip activity threshold are included.}}\\label{{tab:all-day-k2-cluster-traffic}}%
-\\centering
-\\small
-\\begin{{tabular}}{{@{{}}lrrrrr@{{}}}}
-\\toprule
-Cluster & Zones & Outgoing & Incoming & Intracluster & Total \\\\
-\\midrule
-{rows}
-\\botrule
-\\end{{tabular}}
-\\end{{table}}
-"""
-    OUTPUT_TEX.write_text(tex)
+    OUTPUT_TEX.write_text(make_tex(table))
 
     printable = table.copy()
     for col in printable.columns[2:]:
