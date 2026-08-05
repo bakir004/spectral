@@ -30,7 +30,7 @@
  
 %%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
 %%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
-\PassOptionsToPackage{final}{graphicx}% show image boxes instead of rendering images
+\PassOptionsToPackage{draft}{graphicx}% show image boxes instead of rendering images
 \documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
 %%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
 %%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
@@ -178,6 +178,8 @@ The experiment was performed on New York City yellow taxi trips from January 202
 \end{equation}
 where $a_i$ is the sum of pickups and dropoffs in zone $i$. Zones with fewer than 100 total trips were excluded from clustering and are shown in gray. This threshold is important for the interpretation of Staten Island: most of its taxi zones fall below the threshold, so the comparison with borough labels should be read as a comparison on active zones only, not as a complete administrative evaluation of all five boroughs.
 
+The main results keep the data window, graph construction, and clustering pipeline fixed so that changes in the maps can be attributed to the chosen resolution $k$. Specifically, all main partitions use the same January 2025 all-day yellow-taxi dataset, the same taxi-zone vertices, the same exclusion of within-zone trips from the similarity graph, the same symmetrized flow matrix $A=F+F^T$, the same activity-normalized similarity $W_{ij}=A_{ij}/\sqrt{a_i a_j}$, the same 100-trip activity threshold, the same normalized graph Laplacian, and the same row-normalized spectral embedding. The final clustering step is $k$-means with 50 initializations and random state 42. These quantities are fixed because the purpose of this section is not to compare alternative graph definitions or preprocessing choices, but to examine how one consistent mobility-flow representation reveals structure at different spatial resolutions. The parameter that is intentionally varied is the number of clusters $k$: increasing $k$ asks the same graph for a finer partition, allowing coarse borough-like structure, business-oriented areas, airport-oriented areas, and smaller functional regions to appear at different levels of detail. Later, the robustness section varies the $k$-means random seed and the minimum activity threshold to check whether the reported patterns depend strongly on those choices.
+
 Figure~\ref{fig:taxi-activity-k2} shows the coarser all-day $k=2$ split next to total taxi activity. Figure~\ref{fig:taxi-k4-boroughs} then compares the all-day spectral clustering for $k=4$ with the administrative borough partition. The clustering coarsely resembles the borough structure, especially for Manhattan, Brooklyn, Queens, and the Bronx, but it still does not reproduce the administrative map exactly. This is expected: the graph was built from taxi flows, not from political boundaries. The purpose is not to recover boroughs, but to identify mobility-based functional regions.
 
 \begin{figure}[H]
@@ -310,6 +312,57 @@ Figure~\ref{fig:allday-k9-k10} shows the still finer $k=9$ and $k=10$ partitions
     \caption{Very high-resolution all-day spectral clusterings for $k=9$ and $k=10$.}
     \label{fig:allday-k9-k10}
 \end{figure}
+
+\section{Robustness}\label{sec:robustness}
+
+The spectral embedding is deterministic once the taxi-flow graph and the value of $k$ are fixed, but the final $k$-means step depends on random initialization. To check whether the reported partitions are artifacts of a particular initialization, the all-day clustering was repeated 100 times for each value of $k$, using random seeds 0--99. The graph construction, activity threshold, normalized Laplacian, eigenvectors, and number of clusters were kept fixed; only the random seed used by $k$-means was changed.
+
+Robustness was measured by comparing every pair of runs using Adjusted Rand Index (ARI) and Normalized Mutual Information (NMI). These measures are appropriate because cluster labels are arbitrary: the same partition can receive different numeric labels in different runs. With 100 seeds, each value of $k$ produces 4,950 pairwise comparisons. Table~\ref{tab:all-day-random-seed-robustness} reports the mean and minimum pairwise agreement scores.
+
+\input{tables/tab_all_day_random_seed_robustness.tex}
+
+The results show that the all-day partitions are highly stable with respect to random initialization. For $k=7$, both the mean and minimum pairwise ARI and NMI are equal to 1.0000, meaning that all 100 random seeds produced the same partition up to relabelling of cluster numbers. The $k=4$, $k=5$, $k=8$, and $k=9$ partitions are also identical across seeds, while $k=6$ and $k=10$ show only very small variation. This indicates that the reported clustering results are not driven by an arbitrary $k$-means random state.
+
+A second robustness check varies the activity threshold used to decide which taxi zones are included in the clustering. Figures~\ref{fig:min-activity-k4}--\ref{fig:min-activity-k6} show the resulting partitions for thresholds of 20, 50, 100, 200, and 500 rides for $k=4$, $k=5$, and $k=6$. Table~\ref{tab:all-day-min-activity-robustness} compares each threshold with the reference threshold of 100 rides, using only the zones active under both thresholds.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k4_min20_sensitivity.png}\\ {\scriptsize min 20}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k4_min50_sensitivity.png}\\ {\scriptsize min 50}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k4_min100_sensitivity.png}\\ {\scriptsize min 100}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k4_min200_sensitivity.png}\\ {\scriptsize min 200}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k4_min500_sensitivity.png}\\ {\scriptsize min 500}\end{minipage}
+    \caption{Minimum-activity sensitivity for all-day spectral clustering with $k=4$.}
+    \label{fig:min-activity-k4}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k5_min20_sensitivity.png}\\ {\scriptsize min 20}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k5_min50_sensitivity.png}\\ {\scriptsize min 50}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k5_min100_sensitivity.png}\\ {\scriptsize min 100}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k5_min200_sensitivity.png}\\ {\scriptsize min 200}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k5_min500_sensitivity.png}\\ {\scriptsize min 500}\end{minipage}
+    \caption{Minimum-activity sensitivity for all-day spectral clustering with $k=5$.}
+    \label{fig:min-activity-k5}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k6_min20_sensitivity.png}\\ {\scriptsize min 20}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k6_min50_sensitivity.png}\\ {\scriptsize min 50}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k6_min100_sensitivity.png}\\ {\scriptsize min 100}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k6_min200_sensitivity.png}\\ {\scriptsize min 200}\end{minipage}\hfill
+    \begin{minipage}{0.19\textwidth}\centering\includegraphics[width=\textwidth]{images/taxi_flow_clusters_all_day_k6_min500_sensitivity.png}\\ {\scriptsize min 500}\end{minipage}
+    \caption{Minimum-activity sensitivity for all-day spectral clustering with $k=6$.}
+    \label{fig:min-activity-k6}
+\end{figure}
+
+\input{tables/tab_all_day_min_activity_robustness.tex}
+
+The lower matched-zone values for the smallest thresholds should be interpreted in this context. When many low-activity zones are added to the graph, they change the spectral geometry of the embedding rather than merely adding a few peripheral observations. In particular, for some low-threshold runs the Manhattan refinement that appears at the reference threshold does not separate in the same way. Another visible example is the $k=6$, 50-ride threshold case, where the Queens airport-oriented split is not recovered in the same form. These changes affect the best cluster correspondences and produce larger apparent drift in the ARI, NMI, and matched-zone scores.
+
+The threshold-sensitivity results show that increasing the threshold above 100 leaves the main partitions largely unchanged on the common active zones, especially for $k=4$ and $k=5$. Lower thresholds introduce additional low-activity zones and therefore produce more variation, most visibly for $k=6$. This suggests that the chosen threshold removes sparse zones that can otherwise make finer partitions less stable.
 
 \section{Limitations}\label{sec:limitations}
 
