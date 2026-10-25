@@ -30,7 +30,7 @@ def make_tex(table: pd.DataFrame) -> str:
         for _, r in table.iterrows()
     )
 
-    return f"""\\begin{{table}}[h]
+    return f"""\\begin{{table}}[!htbp]
 \\caption{{All-day $k=2$ cluster traffic summary. Outgoing and incoming movements count trips between the given cluster and the other active cluster; intracluster movement counts trips whose pickup and dropoff are both inside the same cluster. Only zones passing the 100-trip activity threshold are included.}}\\label{{tab:all-day-k2-cluster-traffic}}%
 \\centering
 \\small

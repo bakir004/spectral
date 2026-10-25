@@ -16,8 +16,8 @@ def make_tex(table: pd.DataFrame) -> str:
         f"{100*r['Median business share']:.1f} & {int(r['Total business area']):,} \\\\"
         for _, r in table.iterrows()
     )
-    return f"""\\begin{{table}}[h]
-\\caption{{Business land-use support for the all-day $k=5$ partition. Business share is computed from PLUTO building-area attributes by taxi zone.}}\\label{{tab:all-day-k5-business-support}}%
+    return f"""\\begin{{table}}[!htbp]
+\\caption{{Business land-use support for the all-day $k=5$ partition. Business share is the commercial floor area of a taxi zone divided by its lot area, capped at 100\\% (see Section~\\ref{{sec:data}}); business area is total commercial floor area in square feet.}}\\label{{tab:all-day-k5-business-support}}%
 \\centering
 \\small
 \\begin{{tabular}}{{@{{}}lrrrr@{{}}}}

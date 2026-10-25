@@ -40,7 +40,7 @@ def make_tex(table: pd.DataFrame) -> str:
         f"{fmt_pct(r['JFK share'])} & {fmt_pct(r['LGA share'])} & {r['Contains airport zone']} \\\\" 
         for _, r in table.iterrows()
     )
-    return f"""\\begin{{table}}[h]
+    return f"""\\begin{{table}}[!htbp]
 \\caption{{Airport-related ride share by all-day $k=6$ cluster. A ride is counted for a cluster if either endpoint is in that cluster, and it is airport-related if either endpoint is EWR, JFK, or LaGuardia. Shares are percentages of rides touching the cluster.}}\\label{{tab:all-day-k6-airport-cluster-shares}}%
 \\centering
 \\scriptsize

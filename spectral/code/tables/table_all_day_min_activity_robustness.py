@@ -73,7 +73,7 @@ def best_cluster_matches(reference_labels: np.ndarray, test_labels: np.ndarray) 
 
 def write_latex_table(results: pd.DataFrame) -> None:
     lines = [
-        r"\begin{table}[h]",
+        r"\begin{table}[!htbp]",
         r"\caption{Sensitivity of all-day clustering to the minimum-activity threshold. Each threshold is compared with the reference threshold of 100 rides on zones active under both thresholds.}\label{tab:all-day-min-activity-robustness}%",
         r"\centering",
         r"\small",

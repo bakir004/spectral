@@ -36,3 +36,7 @@ for f in code/tables/table_*.py; do .venv/bin/python "$f"; done
 - `table_all_day_k5_business_cluster_support.py` — PLUTO business-share support for the all-day `k=5` business-oriented Manhattan cluster.
 - `table_all_day_k6_airport_cluster_shares.py` — airport-related ride share by all-day `k=6` cluster.
 - `table_all_day_k7_south_brooklyn_support.py` — residential-share and movement support for the all-day `k=7` southern Brooklyn cluster.
+- `table_all_day_method_comparison.py` — modularity, normalized cut, and ARI/NMI of the spectral partition and three baselines (requires `networkx`).
+- `table_all_day_distance_corrected.py` — agreement between the original and distance-deflated spectral partitions.
+
+The k-selection and temporal/seasonal tables are written by `code/images/plot_k_selection.py` and `code/images/generate_temporal_seasonal_clusters.py`, which also produce the corresponding figures.

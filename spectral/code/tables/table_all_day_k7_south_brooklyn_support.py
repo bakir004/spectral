@@ -19,7 +19,7 @@ def tex_escape(s): return str(s).replace('%', r'\%')
 
 def make_tex(rows: pd.DataFrame, top_zones: str) -> str:
     texrows = "\n".join(f"{tex_escape(r.Measure)} & {tex_escape(r.Value)} \\\\" for _,r in rows.iterrows())
-    return f"""\\begin{{table}}[h]
+    return f"""\\begin{{table}}[!htbp]
 \\caption{{Quantitative profile of the all-day $k=7$ southern Brooklyn cluster. The cluster contains zones such as {top_zones}.}}\\label{{tab:all-day-k7-south-brooklyn-support}}%
 \\centering
 \\small
@@ -56,7 +56,7 @@ def main():
     res_mean=g.residential_area_share.mean()
     rows=pd.DataFrame([
         {"Measure":"Zones in southern Brooklyn cluster","Value":len(g)},
-        {"Measure":"Mean residential building-area share","Value":f"{pct(res_mean)}%"},
+        {"Measure":"Mean residential share","Value":f"{pct(res_mean)}%"},
         {"Measure":"Trips touching cluster","Value":f"{n:,}"},
         {"Measure":"Intracluster trips","Value":f"{intra:,} ({pct(intra/n)}%)"},
         {"Measure":"Trips linked to Manhattan","Value":f"{man:,} ({pct(man/n)}%)"},

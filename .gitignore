@@ -52,6 +52,28 @@
 !/spectral/overleaf/images/taxi_flow_clusters_all_day_k9_min100.png
 !/spectral/overleaf/images/taxi_flow_clusters_all_day_k10_min100.png
 !/spectral/overleaf/images/taxi_pickup_dropoff_activity_log_heatmap.png
+!/spectral/overleaf/images/all_day_k_selection.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_distance_corrected.png
+!/spectral/overleaf/images/taxi_flow_clusters_weekday_morning_k5_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_weekday_evening_k5_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_night_k5_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_weekend_k5_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_july_all_day_k5_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min20_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min50_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min100_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min200_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min500_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k5_min20_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k5_min50_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k5_min100_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k5_min200_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k5_min500_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k6_min20_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k6_min50_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k6_min100_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k6_min200_sensitivity.png
+!/spectral/overleaf/images/taxi_flow_clusters_all_day_k6_min500_sensitivity.png
 
 # Generated analysis output folders (paper-ready sources live in spectral/overleaf/).
 /spectral/airport_jfk_lga_heatmaps/

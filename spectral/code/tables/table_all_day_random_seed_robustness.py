@@ -117,7 +117,7 @@ def summarize_pairwise_scores(labels_by_seed: dict[int, np.ndarray]) -> dict[str
 
 def write_latex_table(results: pd.DataFrame) -> None:
     lines = [
-        r"\begin{table}[h]",
+        r"\begin{table}[!htbp]",
         r"\caption{Random-seed robustness of all-day spectral clustering. The taxi-flow graph, activity threshold, Laplacian eigenvectors, and $k$ are fixed; only the random seed of the final $k$-means step is varied.}\label{tab:all-day-random-seed-robustness}%",
         r"\centering",
         r"\small",
