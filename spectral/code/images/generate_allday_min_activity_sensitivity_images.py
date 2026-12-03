@@ -3,6 +3,8 @@
 Uses the same normalized shared-flow spectral clustering pipeline as
 code/images/generate_allday_cluster_images.py, but varies MIN_ACTIVITY.
 Default outputs cover k=4..6 and min_activity in 20, 50, 100, 200, 500.
+The maps have no legend: the paper shows them as small panels with one shared
+legend per figure, and colors are aligned to the 100-ride reference partition.
 """
 
 from argparse import ArgumentParser
@@ -11,7 +13,6 @@ from pathlib import Path
 import geopandas as gpd
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
@@ -77,7 +78,7 @@ def spectral_cluster_from_affinity(W_active: np.ndarray, n_clusters: int) -> np.
     return KMeans(n_clusters=n_clusters, random_state=RANDOM_STATE, n_init=KMEANS_N_INIT).fit_predict(embedding)
 
 
-def plot_clusters(zones: gpd.GeoDataFrame, output: Path, n_clusters: int, min_activity: int):
+def plot_clusters(zones: gpd.GeoDataFrame, output: Path, n_clusters: int):
     fig, ax = plt.subplots(figsize=(12, 12))
     low_activity = zones[zones["cluster"] < 0]
     clustered = zones[zones["cluster"] >= 0]
@@ -98,17 +99,6 @@ def plot_clusters(zones: gpd.GeoDataFrame, output: Path, n_clusters: int, min_ac
         legend=False,
     )
 
-    handles = [Patch(facecolor=COLORS[i], edgecolor="#444444", label=str(i)) for i in range(n_clusters)]
-    ax.legend(
-        handles=handles,
-        title=f"Spectral cluster\nmin activity {min_activity}",
-        loc="lower center",
-        bbox_to_anchor=(0.5, -0.02),
-        ncol=min(n_clusters, 5),
-        frameon=True,
-        fontsize=22,
-        title_fontsize=23,
-    )
     ax.set_axis_off()
     plt.tight_layout()
     plt.savefig(output, dpi=300, bbox_inches="tight")
@@ -161,7 +151,7 @@ def save_one(n_clusters, min_activity, labels, active_mask, zones_base, location
 
     zones = zones_base.merge(label_df, on="LocationID", how="left")
     image_path = output_dir / f"taxi_flow_clusters_all_day_k{n_clusters}_min{min_activity}.png"
-    plot_clusters(zones, image_path, n_clusters, min_activity)
+    plot_clusters(zones, image_path, n_clusters)
 
     print(f"k={n_clusters}, min_activity={min_activity}: active={int(active_mask.sum())}; saved {image_path}")
 

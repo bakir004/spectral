@@ -30,6 +30,7 @@
 *.pdf
 !/spectral/overleaf/sn-article.pdf
 !/spectral/overleaf/sn-article-diff.pdf
+!/spectral/overleaf/sn-article-diff-revision.pdf
 
 # Ignore generated images by default.
 *.png
@@ -60,6 +61,7 @@
 !/spectral/overleaf/images/taxi_flow_clusters_night_k5_min100.png
 !/spectral/overleaf/images/taxi_flow_clusters_weekend_k5_min100.png
 !/spectral/overleaf/images/taxi_flow_clusters_july_all_day_k5_min100.png
+!/spectral/overleaf/images/taxi_flow_clusters_january_2024_k7_min100.png
 !/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min20_sensitivity.png
 !/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min50_sensitivity.png
 !/spectral/overleaf/images/taxi_flow_clusters_all_day_k4_min100_sensitivity.png

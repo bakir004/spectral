@@ -26,21 +26,33 @@ OUTPUT_PNG = OUTPUT_DIR / "all_day_k_selection.png"
 OUTPUT_CSV = OUTPUT_DIR / "all_day_k_selection_metrics.csv"
 OUTPUT_TEX = p.TABLES_OUTPUT_DIR / "tab_all_day_k_selection.tex"
 
-INK = "#1f2933"
-MUTED = "#6b7280"
-SERIES = "#3e6fb0"
-HIGHLIGHT = "#d9e3f1"
+INK = "black"
+MUTED = "black"
+SERIES = "black"
+HIGHLIGHT = "#e6e6e6"
+# Fixed y-ranges so each panel shows the informative range with round ticks.
+Y_LIMITS = {
+    "eigenvalues": (0.0, 0.9, 0.1),
+    "modularity": (0.30, 0.45, 0.03),
+    "silhouette": (0.45, 0.85, 0.1),
+}
 
 
 def style(ax, title, xlabel):
-    ax.set_title(title, fontsize=10, color=INK, loc="left")
-    ax.set_xlabel(xlabel, fontsize=9, color=MUTED)
-    ax.tick_params(labelsize=8, colors=MUTED)
-    ax.grid(axis="y", color="#e5e7eb", linewidth=0.6)
+    ax.set_title(title, fontsize=13, color=INK, loc="left")
+    ax.set_xlabel(xlabel, fontsize=12, color=MUTED)
+    ax.tick_params(labelsize=11, colors=MUTED)
+    ax.grid(axis="y", color="#d0d0d0", linewidth=0.6)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     for side in ("left", "bottom"):
-        ax.spines[side].set_color("#9ca3af")
+        ax.spines[side].set_color("black")
+
+
+def set_y_range(ax, key):
+    low, high, step = Y_LIMITS[key]
+    ax.set_ylim(low, high)
+    ax.set_yticks(np.round(np.arange(low, high + step / 2, step), 2))
 
 
 def main():
@@ -69,14 +81,15 @@ def main():
     print(table.to_string(index=False))
     print("First eigenvalues:", np.round(eigenvalues[:N_EIGENVALUES], 4))
 
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.1))
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
     ax = axes[0]
     idx = np.arange(1, N_EIGENVALUES + 1)
     ax.axvspan(3.5, 6.5, color=HIGHLIGHT, zorder=0)
     ax.plot(idx, eigenvalues[:N_EIGENVALUES], color=SERIES, linewidth=2, marker="o", markersize=4)
     ax.set_xticks(idx[::2])
     style(ax, "(a) Smallest eigenvalues of $L_{\\mathrm{sym}}$", "index $i$")
-    ax.set_ylabel("$\\lambda_i$", fontsize=9, color=MUTED)
+    ax.set_ylabel("$\\lambda_i$", fontsize=12, color=MUTED)
+    set_y_range(ax, "eigenvalues")
 
     for ax, column, title in [
         (axes[1], "modularity", "(b) Modularity $Q$ of the partition"),
@@ -86,6 +99,7 @@ def main():
         ax.plot(table["k"], table[column], color=SERIES, linewidth=2, marker="o", markersize=4)
         ax.set_xticks(K_VALUES[::2])
         style(ax, title, "number of clusters $k$")
+        set_y_range(ax, column)
 
     fig.tight_layout()
     fig.savefig(OUTPUT_PNG, dpi=300, bbox_inches="tight")

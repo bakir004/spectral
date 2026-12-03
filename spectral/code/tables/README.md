@@ -38,5 +38,6 @@ for f in code/tables/table_*.py; do .venv/bin/python "$f"; done
 - `table_all_day_k7_south_brooklyn_support.py` — residential-share and movement support for the all-day `k=7` southern Brooklyn cluster.
 - `table_all_day_method_comparison.py` — modularity, normalized cut, and ARI/NMI of the spectral partition and three baselines (requires `networkx`).
 - `table_all_day_distance_corrected.py` — agreement between the original and distance-deflated spectral partitions.
+- `table_congestion_pricing_comparison.py` — agreement between January 2024 (before congestion pricing) and January 2025 partitions.
 
 The k-selection and temporal/seasonal tables are written by `code/images/plot_k_selection.py` and `code/images/generate_temporal_seasonal_clusters.py`, which also produce the corresponding figures.

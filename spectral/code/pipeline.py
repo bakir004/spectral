@@ -24,6 +24,8 @@ TABLES_OUTPUT_DIR = BASE_DIR / "code" / "tables" / "outputs"
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
 ZONE_LOOKUP = DATA_DIR / "taxi_zone_lookup.csv"
 
+NYC_BOROUGHS = ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"]
+
 MIN_ACTIVITY = 100
 RANDOM_STATE = 42
 KMEANS_N_INIT = 50
@@ -129,15 +131,14 @@ def normalized_cut(W: np.ndarray, labels: np.ndarray) -> float:
 
 
 def borough_labels(location_ids: list[int]) -> np.ndarray:
-    """Borough per zone, with Unknown/N/A/EWR handled as in the k=4 ARI script."""
+    """Borough per zone from the TLC lookup ("EWR" for Newark Airport, "" if undefined)."""
     lookup = pd.read_csv(ZONE_LOOKUP).set_index("LocationID")["Borough"]
+    return np.array([str(lookup.get(loc_id, "")) if pd.notna(lookup.get(loc_id)) else "" for loc_id in location_ids])
 
-    def normalized(value):
-        if pd.isna(value) or value in {"Unknown", "N/A"}:
-            return "Staten Island"
-        return str(value)
 
-    return np.array([normalized(lookup.get(loc_id)) for loc_id in location_ids])
+def in_nyc_borough(boroughs: np.ndarray) -> np.ndarray:
+    """Zones that belong to one of the five boroughs; borough agreement is evaluated on these only."""
+    return np.isin(boroughs, NYC_BOROUGHS)
 
 
 def align_labels_to_reference(labels: np.ndarray, reference_labels: np.ndarray) -> np.ndarray:

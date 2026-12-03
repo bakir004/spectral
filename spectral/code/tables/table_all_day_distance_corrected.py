@@ -62,6 +62,7 @@ def main():
     np.fill_diagonal(W_dist, 0.0)
 
     boroughs = p.borough_labels(location_ids)[active]
+    in_nyc = p.in_nyc_borough(boroughs)
     rows = []
     for k in K_VALUES:
         original = p.spectral_cluster(W_act, k)
@@ -72,8 +73,8 @@ def main():
             "ari_vs_original": adjusted_rand_score(original, corrected),
             "nmi_vs_original": normalized_mutual_info_score(original, corrected),
             "matched_share": float((original == corrected).mean()),
-            "ari_borough_original": adjusted_rand_score(boroughs, original),
-            "ari_borough_corrected": adjusted_rand_score(boroughs, corrected),
+            "ari_borough_original": adjusted_rand_score(boroughs[in_nyc], original[in_nyc]),
+            "ari_borough_corrected": adjusted_rand_score(boroughs[in_nyc], corrected[in_nyc]),
         })
         pd.DataFrame({"LocationID": ids, "cluster": corrected}).to_csv(OUTPUT_DIR / f"distance_corrected_k{k}_labels.csv", index=False)
         if k == MAP_K:
@@ -90,7 +91,7 @@ def main():
         OUTPUT_TEX,
         f"Spectral partitions on the distance-deflated affinity $W'$ compared with the original partitions on $W$ "
         f"(fitted distance-decay exponent $\\gamma={gamma:.2f}$). The last two columns give ARI against borough labels "
-        "for the original and the distance-deflated partition.",
+        "for the original and the distance-deflated partition, on the zones within the five boroughs.",
         "tab:all-day-distance-corrected",
         "rrrrrr",
         "$k$ & ARI vs.\\ $W$ & NMI vs.\\ $W$ & Matched & ARI$_\\text{bor}$ ($W$) & ARI$_\\text{bor}$ ($W'$)",

@@ -94,7 +94,7 @@ def main():
         OUTPUT_TEX,
         "Temporal and seasonal stability of the spectral partitions. Each subset of trips is clustered with the unchanged pipeline "
         "(100-trip activity threshold within the subset) and compared with the January 2025 all-day partition for the same $k$ on zones active in both. "
-        "Matched zones is the share of zones assigned to the corresponding reference cluster after optimal label matching.",
+        "Matched zones is defined as in Table~\\ref{tab:all-day-min-activity-robustness}.",
         "tab:temporal-seasonal-stability",
         "lrrrrrr",
         "Trip subset & Trips & Active & $k$ & ARI & NMI & Matched",

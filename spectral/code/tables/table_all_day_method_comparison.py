@@ -46,13 +46,14 @@ def louvain_with_k(W: np.ndarray, k: int):
 
 
 def score(name, k, labels, W, boroughs, reference):
+    in_nyc = p.in_nyc_borough(boroughs)
     return {
         "Method": name,
         "k": k,
         "modularity": p.modularity(W, labels),
         "normalized_cut": p.normalized_cut(W, labels),
-        "ari_borough": adjusted_rand_score(boroughs, labels),
-        "nmi_borough": normalized_mutual_info_score(boroughs, labels),
+        "ari_borough": adjusted_rand_score(boroughs[in_nyc], labels[in_nyc]),
+        "nmi_borough": normalized_mutual_info_score(boroughs[in_nyc], labels[in_nyc]),
         "ari_spectral": adjusted_rand_score(reference, labels),
     }
 
@@ -100,7 +101,7 @@ def main():
         OUTPUT_TEX,
         "Comparison of the spectral partition with baseline partitions of the same 230 active zones. "
         "$Q$ is weighted modularity and Ncut the normalized cut, both evaluated on $W$ (higher $Q$ and lower Ncut are better). "
-        "ARI and NMI are measured against borough labels; the last column is ARI against the spectral partition with the same $k$. "
+        "ARI and NMI are measured against borough labels on the 229 zones that lie within the five boroughs (Newark Airport excluded); the last column is ARI against the spectral partition with the same $k$. "
         "For Louvain, the resolution parameter was tuned to return exactly $k$ communities; the last row uses the default resolution.",
         "tab:all-day-method-comparison",
         "lrrrrrr",

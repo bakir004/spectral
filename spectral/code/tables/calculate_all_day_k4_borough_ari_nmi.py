@@ -1,8 +1,11 @@
 """Calculate all-day k=4 agreement with borough labels.
 
-Undefined taxi-zone borough labels (Unknown/N/A) are assigned to Staten Island
-before evaluation, as requested. The script prints the result for use in the
-paper paragraph and saves a small CSV record for reproducibility.
+Agreement is evaluated on active zones that belong to one of the five boroughs.
+Newark Airport (borough "EWR") lies outside New York City and is excluded. The
+lookup rows with undefined boroughs (264 "Unknown", 265 "Outside of NYC") have
+no polygon in the taxi-zone shapefile, so they never enter the graph. The
+script prints the result for use in the paper paragraph and saves a small CSV
+record for reproducibility.
 """
 
 from pathlib import Path
@@ -15,12 +18,7 @@ LABELS = BASE_DIR / "code" / "results" / "all_day_k4_clusters_min100" / "taxi_fl
 ZONES = BASE_DIR / "data" / "taxi_zone_lookup.csv"
 OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
 OUTPUT_CSV = OUTPUT_DIR / "all_day_k4_borough_ari_nmi.csv"
-
-
-def normalized_borough(value: str) -> str:
-    if pd.isna(value) or value in {"Unknown", "N/A"}:
-        return "Staten Island"
-    return str(value)
+NYC_BOROUGHS = {"Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"}
 
 
 def main() -> None:
@@ -28,20 +26,22 @@ def main() -> None:
 
     labels = pd.read_csv(LABELS)
     zones = pd.read_csv(ZONES)
-    zones["borough_for_eval"] = zones["Borough"].map(normalized_borough)
 
     active = labels.loc[labels["cluster"] >= 0, ["LocationID", "cluster", "activity"]]
-    merged = active.merge(zones[["LocationID", "borough_for_eval"]], on="LocationID", how="left")
-    merged["borough_for_eval"] = merged["borough_for_eval"].map(normalized_borough)
+    merged = active.merge(zones[["LocationID", "Borough", "Zone"]], on="LocationID", how="left")
+    excluded = merged[~merged["Borough"].isin(NYC_BOROUGHS)]
+    merged = merged[merged["Borough"].isin(NYC_BOROUGHS)]
 
-    ari = adjusted_rand_score(merged["borough_for_eval"], merged["cluster"])
-    nmi = normalized_mutual_info_score(merged["borough_for_eval"], merged["cluster"])
-    counts = merged["borough_for_eval"].value_counts().sort_index()
+    ari = adjusted_rand_score(merged["Borough"], merged["cluster"])
+    nmi = normalized_mutual_info_score(merged["Borough"], merged["cluster"])
+    counts = merged["Borough"].value_counts().sort_index()
 
     result = pd.DataFrame(
         [{
             "k": 4,
-            "active_zones": len(merged),
+            "active_zones": len(active),
+            "evaluated_zones": len(merged),
+            "excluded_zones": list(excluded["Zone"]),
             "ari": ari,
             "nmi": nmi,
             "borough_counts": dict(counts),
@@ -50,8 +50,7 @@ def main() -> None:
     result.to_csv(OUTPUT_CSV, index=False)
 
     print("All-day k=4 agreement with borough labels")
-    print(f"Active zones evaluated: {len(merged)}")
-    print("Borough counts after assigning Unknown/N/A to Staten Island:")
+    print(f"Active zones: {len(active)}; evaluated: {len(merged)}; excluded: {list(excluded['Zone'])}")
     for borough, count in counts.items():
         print(f"  {borough}: {count}")
     print(f"ARI: {ari:.4f}")
