@@ -6,6 +6,8 @@ from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
+from map_style import COLORBAR_KWDS, style_colorbar
+
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
@@ -64,8 +66,9 @@ def plot_share(zones, column, title, legend_label, output, cmap="viridis"):
         edgecolor="#444444",
         missing_kwds={"color": "#dddddd", "edgecolor": "#777777", "label": "No relevant built area"},
         legend=True,
-        legend_kwds={"label": legend_label, "shrink": 0.65},
+        legend_kwds=COLORBAR_KWDS,
     )
+    style_colorbar(fig, legend_label)
     ax.set_axis_off()
     plt.tight_layout()
     plt.savefig(output, dpi=300, bbox_inches="tight")
@@ -129,6 +132,15 @@ def main():
 
     print("Loading taxi zones...")
     zones = gpd.read_file(ZONES_SHP).to_crs(epsg=4326)
+
+    output_csv = OUTPUT_DIR / "pluto_landuse_by_taxi_zone.csv"
+    if not PLUTO_CSV.exists() and output_csv.exists():
+        # Redraw the paper's business-share map from the saved per-zone aggregates.
+        print(f"{PLUTO_CSV} not found; plotting the business share from {output_csv}")
+        saved = pd.read_csv(output_csv, usecols=["LocationID", "business_area_share"])
+        zone_landuse = zones.merge(saved, on="LocationID", how="left")
+        plot_share(zone_landuse, "business_area_share", "", "Business share", OUTPUT_DIR / "business_share_heatmap.png", "magma")
+        return
 
     cols = [
         "landuse", "lotarea", "bldgarea", "comarea", "resarea", "officearea",
@@ -214,7 +226,6 @@ def main():
     agg.loc[function_values.sum(axis=1) == 0, "dominant_function"] = "Unknown"
 
     zone_landuse = zones.merge(agg, on="LocationID", how="left")
-    output_csv = OUTPUT_DIR / "pluto_landuse_by_taxi_zone.csv"
     zone_landuse.drop(columns="geometry").to_csv(output_csv, index=False)
 
     # Absolute intensity maps.
@@ -228,7 +239,7 @@ def main():
 
     # Share maps.
     plot_share(zone_landuse, "residential_area_share", "Residential area share by taxi zone", "residential area / lot area", OUTPUT_DIR / "residential_share_heatmap.png", "YlGn")
-    plot_share(zone_landuse, "business_area_share", "Business/commercial area share by taxi zone", "business area / lot area", OUTPUT_DIR / "business_share_heatmap.png", "magma")
+    plot_share(zone_landuse, "business_area_share", "Business/commercial area share by taxi zone", "Business share", OUTPUT_DIR / "business_share_heatmap.png", "magma")
     plot_share(zone_landuse, "transportation_lotarea_share", "Transportation/utility land-use share by taxi zone", "transportation lot area / lot area", OUTPUT_DIR / "transportation_share_heatmap.png", "OrRd")
 
     # More interpretable comparison maps: dominance/ratios instead of raw log intensity.

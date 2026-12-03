@@ -6,6 +6,8 @@ import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from map_style import COLORBAR_KWDS, style_colorbar
+
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
@@ -50,8 +52,9 @@ def main():
         linewidth=0.20,
         edgecolor="#4a3f55",
         legend=True,
-        legend_kwds={"label": "Pickup + dropoff activity (log scale)", "shrink": 0.65},
+        legend_kwds=COLORBAR_KWDS,
     )
+    style_colorbar(fig, "Pickups + dropoffs (log scale)")
 
     ax.set_axis_off()
     plt.tight_layout()

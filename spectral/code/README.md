@@ -71,3 +71,4 @@ Generated data products that were previously at repository root now live under `
 ## Paper diff
 
 - `paper_diff/make_diff.sh` — builds `overleaf/sn-article-diff-revision.pdf`, the paper marked up against the reviewed version `a6b1eaf` (new text blue, deleted text red, replaced text blue only). Pass another git ref as the first argument to compare against a different version. Requires `latexdiff` and `latexmk`.
+- `paper_diff/match_float_order.py` — used by `make_diff.sh`: puts figures and tables back at their positions in the base version before diffing, so that moved floats do not show up as deleted and re-added text.

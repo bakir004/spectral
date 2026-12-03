@@ -17,6 +17,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+from map_style import COLORBAR_KWDS, style_colorbar
+
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
@@ -49,8 +51,9 @@ def save_map(zones, column, output, title, legend_label, cmap="magma", vmin=None
         edgecolor="#444444",
         missing_kwds={"color": "#dddddd", "edgecolor": "#777777", "label": missing_label},
         legend=True,
-        legend_kwds={"label": legend_label, "shrink": 0.65},
+        legend_kwds=COLORBAR_KWDS,
     )
+    style_colorbar(fig, legend_label)
     add_airport_boundaries(ax, zones)
     ax.set_axis_off()
     plt.tight_layout()
@@ -140,7 +143,7 @@ def main():
         "jfk_share_filtered",
         jfk_share_out,
         "JFK share of airport rides by taxi zone, all day",
-        "JFK rides / (JFK rides + LGA rides)",
+        "JFK share of airport rides",
         cmap="magma",
         vmin=0,
         vmax=1,
@@ -151,7 +154,7 @@ def main():
         "lga_share_filtered",
         lga_share_out,
         "LaGuardia share of airport rides by taxi zone, all day",
-        "LGA rides / (JFK rides + LGA rides)",
+        "LaGuardia share of airport rides",
         cmap="magma",
         vmin=0,
         vmax=1,

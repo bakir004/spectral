@@ -194,14 +194,18 @@ def plot_clusters(zones: gpd.GeoDataFrame, labels: np.ndarray, location_ids: lis
         bbox_to_anchor=(0.5, -0.02),
         ncol=min(len(used), 5),
         frameon=True,
-        fontsize=22,
-        title_fontsize=23,
+        handlelength=2.0,
+        handleheight=1.6,
+        handletextpad=0.5,
+        columnspacing=1.0,
+        fontsize=24,
+        title_fontsize=26,
     )
     if title:
         ax.set_title(title, fontsize=30)
     ax.set_axis_off()
     plt.tight_layout()
-    plt.savefig(output, dpi=200, bbox_inches="tight")
+    plt.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 

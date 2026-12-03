@@ -27,6 +27,9 @@ for dir in "$OLD" "$NEW"; do
     (cd "$dir" && latexmk -pdf -interaction=nonstopmode -silent sn-article.tex >/dev/null 2>&1 || true)
 done
 
+# Moved figures and tables would show up as deleted and re-added text; compare them at their old positions.
+python3 "$HERE/match_float_order.py" "$OLD/sn-article.tex" "$NEW/sn-article.tex"
+
 # Tables are compared as whole blocks; diffing inside tabular breaks when columns change.
 latexdiff --flatten -t UNDERLINE -s COLOR --math-markup=coarse \
     --config="PICTUREENV=(?:picture|DIFnomarkup|tabular)[\w\d*@]*" \
