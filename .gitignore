@@ -31,6 +31,7 @@
 !/spectral/overleaf/sn-article.pdf
 !/spectral/overleaf/sn-article-diff.pdf
 !/spectral/overleaf/sn-article-diff-revision.pdf
+!/spectral/overleaf/sn-article-tgis-v1.pdf
 
 # Ignore generated images by default.
 *.png
