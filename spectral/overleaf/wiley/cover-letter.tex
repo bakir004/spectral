@@ -1,0 +1,44 @@
+% Cover letter for the Transactions in GIS submission.
+\documentclass[11pt]{letter}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[a4paper,margin=2cm,top=1.8cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlength{\parskip}{0.45em}
+
+\signature{Bakir \v{C}injarevi\'c\\
+Master's student\\
+Faculty of Electrical Engineering, University of Sarajevo\\
+\href{mailto:bcinjarevi1@etf.unsa.ba}{bcinjarevi1@etf.unsa.ba}\\
+ORCID: 0009-0001-9108-7134}
+
+\address{Bakir \v{C}injarevi\'c\\
+Department of Computing and Informatics\\
+Faculty of Electrical Engineering, University of Sarajevo\\
+Zmaja od Bosne bb, 71000 Sarajevo\\
+Bosnia and Herzegovina}
+
+\date{8 December 2026}
+
+\begin{document}
+\begin{letter}{Editorial Office\\ \textit{Transactions in GIS}}
+
+\opening{Dear Editor,}
+
+We are pleased to submit the manuscript \textit{``Functional regions of New York City from taxi flows: a multi-resolution spectral clustering analysis''} by Bakir \v{C}injarevi\'c and Kenan \v{S}ehi\'c for consideration as an original research article in \textit{Transactions in GIS}.
+
+The manuscript asks whether the regions that emerge from everyday movement in a city match its administrative map. We build an activity-normalized flow graph from 3.5 million New York City yellow taxi trips in January 2025, the first month of congestion pricing in Manhattan. We then partition the city's taxi zones with normalized spectral clustering at several resolutions. A four-cluster partition, favoured by modularity, eigengap, and silhouette diagnostics, agrees closely but not exactly with the borough map (adjusted Rand index 0.79). Finer resolutions reveal a Midtown business core, a JFK airport catchment, and a southern Brooklyn region, each validated against land-use or trip data. We test the partitions against the $k$-means initialization, the activity threshold, the time of day, a second month, a gravity-model correction for distance, and January 2024, one year before congestion pricing. The coarse structure is stable across all of these. The finer cross-river structure between Manhattan and Brooklyn changed between the two years.
+
+We believe the paper fits the journal's interest in spatiotemporal analysis and geocomputation, and it builds directly on work published in \textit{Transactions in GIS} on spatial interaction communities and flow clustering. Its contribution lies less in a new algorithm than in a transparent, reproducible workflow: explicit control of spatial resolution, validation of individual regions against external data, baselines including Louvain and a purely geographic partition, and systematic robustness checks. All data are public, and the code that reproduces every figure and table is openly available.
+
+The manuscript developed from my bachelor's thesis at the Faculty of Electrical Engineering, University of Sarajevo, where I am now a master's student. It has since been substantially revised and extended. The thesis has not been published in any journal or conference proceedings.
+
+We confirm that this manuscript is original, has not been published elsewhere, and is not under consideration by another journal. Both authors have approved the submitted version and agree to its submission. The authors declare no conflict of interest, and the research received no specific funding.
+
+Thank you for considering our manuscript. We look forward to hearing from you.
+
+\closing{Sincerely,}
+
+\end{letter}
+\end{document}

@@ -33,6 +33,8 @@
 !/spectral/overleaf/sn-article-diff-revision.pdf
 !/spectral/overleaf/sn-article-tgis-v1.pdf
 !/spectral/overleaf/sn-article-diff-professor2.pdf
+!/spectral/overleaf/wiley/tgis-manuscript.pdf
+!/spectral/overleaf/wiley/tgis-manuscript-nolines.pdf
 
 # Ignore generated images by default.
 *.png
@@ -110,3 +112,9 @@
 # Python caches
 __pycache__/
 *.py[cod]
+
+# Figure files of the Transactions in GIS (Wiley) version.
+!/spectral/overleaf/wiley/figures/*.png
+
+# Upload bundle for the TGIS portal (regenerable)
+/spectral/overleaf/wiley/tgis-submission.zip

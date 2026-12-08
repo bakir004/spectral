@@ -1,0 +1,515 @@
+% Transactions in GIS (Wiley) submission version.
+% Layout follows the TGIS author guidelines: 12 pt Times, double spacing,
+% title page with statements, abstract (<=150 words, no citations), 5-6 keywords,
+% APA author-date references, then tables (one per page), figure legends, and figures.
+% Figures are also supplied as separate files in figures/ (FigNN-<panel>.png).
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}% Times
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage[labelfont=bf,labelsep=period]{caption}
+\usepackage[natbibapa]{apacite}% APA author-date citations and reference list
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\botrule}{\bottomrule}% table fragments were written for sn-jnl
+% APA 7 DOIs as https://doi.org/... links (no space after the prefix)
+\renewcommand{\doiprefix}{https://doi.org/}
+\renewenvironment{APACrefDOI}{\doiprefix\ignorespaces}{}
+% APA 7: works with three or more authors are cited as "First et al." from the first citation.
+% apacite follows APA 6 (all authors on first citation); \shortcites marks every key as already cited.
+\AtBeginDocument{\shortcites{fiedler1973algebraic,shi2000normalized,ng2002spectral,luxburg2007tutorial,nyctlc2025triprecords,nyctlc2025taxizones,nycpluto2026,nysla2026licenses,chung1997spectral,newman2006modularity,blondel2008fast,fortunato2010community,ratti2010redrawing,sobolevsky2013delineating,thiemann2010structure,expert2011uncovering,liu2015revealing,zhong2014detecting,gao2013discovering,louail2015uncovering,ferreira2013visual,xie2021revealing,li2023exploring,zhu2014mapping,yuan2012discovering,cranshaw2012livehoods,zheng2014urban,hubert1985comparing,strehl2002cluster,mta2025congestion}}
+
+% Cluster colors of the map figures, for the shared legend of the threshold-sensitivity figure.
+\definecolor{clusterA}{HTML}{EB6F92}\definecolor{clusterB}{HTML}{F6C177}\definecolor{clusterC}{HTML}{EA9A97}
+\definecolor{clusterD}{HTML}{31748F}\definecolor{clusterE}{HTML}{9CCFD8}\definecolor{clusterF}{HTML}{C4A7E7}
+\definecolor{belowthreshold}{HTML}{DDDDDD}
+\newcommand{\swatch}[1]{\fcolorbox{gray}{#1}{\rule{0pt}{0.55em}\rule{0.55em}{0pt}}}
+\newcommand{\clusterlegend}[1]{{\small Spectral cluster:\enspace
+  \swatch{clusterA}~0\enspace \swatch{clusterB}~1\enspace \swatch{clusterC}~2\enspace \swatch{clusterD}~3%
+  \ifnum#1>4\enspace \swatch{clusterE}~4\fi\ifnum#1>5\enspace \swatch{clusterF}~5\fi
+  \enspace\quad \swatch{belowthreshold}~below threshold}}
+
+\begin{document}
+
+%% ---------------------------------------------------------------- Title page
+\begin{titlepage}
+\begin{center}
+{\Large\bfseries Functional regions of New York City from taxi flows: a multi-resolution spectral clustering analysis\par}
+\vspace{1.5em}
+{\large Bakir \v{C}injarevi\'c$^{1}$ \quad Kenan \v{S}ehi\'c$^{1}$\par}
+\vspace{1em}
+$^{1}$Department of Computing and Informatics, Faculty of Electrical Engineering, University of Sarajevo, Sarajevo, Bosnia and Herzegovina
+\end{center}
+
+\vspace{1em}
+\begin{singlespace}
+\noindent\textbf{Running title:} Functional regions from taxi flows
+
+\medskip
+\noindent\textbf{Correspondence:} Bakir \v{C}injarevi\'c, Department of Computing and Informatics, Faculty of Electrical Engineering, University of Sarajevo, Zmaja od Bosne bb, 71000 Sarajevo, Bosnia and Herzegovina. Email: \href{mailto:bcinjarevi1@etf.unsa.ba}{bcinjarevi1@etf.unsa.ba}
+\par\noindent ORCID: \url{https://orcid.org/0009-0001-9108-7134}
+
+\medskip
+\noindent\textbf{Author emails:} Bakir \v{C}injarevi\'c, \href{mailto:bcinjarevi1@etf.unsa.ba}{bcinjarevi1@etf.unsa.ba}; Kenan \v{S}ehi\'c, \href{mailto:ksehic@etf.unsa.ba}{ksehic@etf.unsa.ba}
+
+\medskip
+\noindent\textbf{Conflict of interest statement:} The authors declare no conflict of interest.
+
+\medskip
+\noindent\textbf{Acknowledgments:} This paper grew out of the first author's bachelor thesis. The authors thank Faris Hambo, MA, who guided the review and refinement of that work and suggested developing it into a research paper. This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\medskip
+\noindent\textbf{Data availability statement:} All data used in this study are openly available. Yellow taxi trip records for January 2024 and January and July 2025, and the taxi-zone shapefile and lookup table, are published by the New York City Taxi and Limousine Commission \citep{nyctlc2025triprecords,nyctlc2025taxizones}; the PLUTO tax-lot dataset is published by the New York City Department of City Planning \citep{nycpluto2026}. The analysis code, including scripts that reproduce every figure and table, is available at \url{https://github.com/bakir004/spectral}.
+\end{singlespace}
+\end{titlepage}
+
+\doublespacing
+% Line numbers for reviewers; tgis-manuscript-nolines.tex builds the same document without them.
+\ifdefined\NoLineNumbers\else\linenumbers\fi
+
+%% ---------------------------------------------------------------- Abstract
+\section*{Abstract}
+Cities are usually described through administrative boundaries, but everyday movement may follow different functional patterns. This paper builds an activity-normalized flow graph from 3.5 million New York City yellow taxi trips in January 2025, the first month of congestion pricing in Manhattan, and partitions its taxi zones with normalized spectral clustering at several resolutions. A four-cluster partition, favoured by modularity, eigengap, and silhouette diagnostics, agrees closely but not exactly with the borough map (adjusted Rand index 0.79). Finer partitions reveal a Midtown business core, a JFK airport catchment, and a southern Brooklyn region, each supported by land-use or trip data. The coarse structure is stable across initializations, activity thresholds, times of day, a distance correction, and a comparison with January 2024, while the finer structure is not: before congestion pricing, northern and western Brooklyn clustered with lower Manhattan across the East River, and in 2025 with central Brooklyn.
+
+\medskip
+\noindent\textbf{Keywords:} spectral clustering, graph Laplacian, urban mobility, taxi trip data, functional regions, community detection
+
+\clearpage
+%% ---------------------------------------------------------------- Main text
+\section{Introduction}\label{sec1}
+
+Cities are planned, governed, and described through administrative units such as boroughs, districts, and municipalities, but the way people move through a city does not have to follow these boundaries. Functional regions, i.e.\ groups of places that are strongly connected by everyday movement, matter for many practical decisions. Transport planners use them to define service areas and to place infrastructure such as taxi stands and transit links, demand forecasting models need spatial units within which travel behaviour is homogeneous, and the evaluation of transport policies depends on knowing which parts of the city are actually connected. A recent example is congestion pricing in Manhattan, introduced in January 2025 \citep{mta2025congestion}: a charge applied to one area can change how neighbouring areas are connected to it and to each other, and such changes are only visible if functional regions are measured from data rather than taken from the administrative map.
+
+Urban mobility can be represented as a network in which spatial zones are vertices and observed trips define weighted connections between them. A functional region then corresponds to a cluster of this network, a set of zones that are more strongly connected to each other than to the rest of the city. Studies of such interaction networks have repeatedly found that the resulting regions resemble administrative units but do not coincide with them. \citet{ratti2010redrawing} showed this at the national scale for a telecommunications network of Great Britain, and for New York City, \citet{xie2021revealing} described the community structure of taxi trips at different peak periods, while \citet{li2023exploring} found that communities in the taxi trip network only partly follow administrative boundaries.
+
+Several questions remain less explored. Most studies report a single partition, usually the one chosen by a community detection algorithm, so it is unclear how the regions change as the resolution increases. The detected regions are rarely validated against external information, such as land use, that would show whether a cluster corresponds to an identifiable urban function or is a statistical artifact. Finally, the effect of geographic distance, which can dominate the communities of spatially embedded networks \citep{expert2011uncovering}, and the stability of the regions over time are seldom tested. Without such checks it is difficult to tell which regions are robust features of the city and which depend on a particular period, method, or graph construction.
+
+This paper addresses these questions using spectral clustering on New York City yellow taxi trips from January 2025, the first month of congestion pricing, and compares the results with January 2024, one year before the charge was introduced. Spectral graph theory is a natural tool for this task because it converts the global structure of a weighted graph into eigenvalues and eigenvectors of matrices associated with the graph \citep{fiedler1973algebraic,luxburg2007tutorial}, and because the number of clusters $k$ is an explicit input that can be varied. The analysis is organized around three research questions:
+\begin{itemize}
+    \item[\textbf{RQ1.}] To what extent do functional regions derived from taxi flows agree with the administrative borough map, and at which resolution is the structure best separated?
+    \item[\textbf{RQ2.}] Do the regions that appear at finer resolutions correspond to identifiable urban functions, as confirmed by external land-use and airport data?
+    \item[\textbf{RQ3.}] How stable are the regions with respect to the method, geographic distance, the time of day and season, and the introduction of congestion pricing?
+\end{itemize}
+
+The main findings are as follows. A four-cluster partition is favoured by all diagnostics used for choosing $k$ and agrees closely but not exactly with the borough map (adjusted Rand index, ARI, of 0.79); the main departures are upper Manhattan, which is grouped with the Bronx, and the Rockaway peninsula, which is grouped with Brooklyn. Finer resolutions reveal a Midtown business core with a mean business share of 87.1\%, an airport catchment around JFK, and a residential southern Brooklyn region, all supported by external data. The coarse structure is stable across the robustness checks and is nearly unchanged between January 2024 and January 2025, while the finer partitions depend on the period: at night the Midtown cluster disappears, and before congestion pricing northern and western Brooklyn formed a single cluster with lower Manhattan across the East River.
+
+The contributions of the paper are as follows:
+\begin{itemize}
+    \item a transparent pipeline that builds an activity-normalized flow graph on official taxi zones and partitions it with normalized spectral clustering at several resolutions $k$, with $k$ chosen using modularity, eigengap, and silhouette diagnostics;
+    \item an interpretation of the resulting partitions against external information, namely administrative boroughs, land-use data, and airport ride shares;
+    \item a comparison with a modularity-based baseline, a raw-count variant, and a purely geographic partition;
+    \item robustness checks with respect to the $k$-means initialization, the activity threshold, the time of day, a second month of data, the period before congestion pricing, and the effect of geographic distance.
+\end{itemize}
+
+Section~\ref{sec:related} positions the work within the literature. Section~\ref{sec:background} recalls the spectral graph theory needed for the method, and Section~\ref{sec:data} describes the data and the graph construction. Section~\ref{sec:k-selection} discusses the choice of $k$, Section~\ref{sec:taxi-results} presents the partitions, and Section~\ref{sec:baselines} compares them with baseline methods. Section~\ref{sec:robustness} reports robustness checks, and Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss the findings, their limitations, and conclusions.
+
+\section{Related work}\label{sec:related}
+
+\textbf{Spectral clustering and community detection.} The use of Laplacian eigenvectors to partition graphs goes back to the work of \citet{fiedler1973algebraic} on algebraic connectivity, and the spectral theory of the normalized Laplacian is developed systematically by \citet{chung1997spectral}. \citet{shi2000normalized} connected the normalized cut objective to a relaxed eigenvector problem for image segmentation, while \citet{ng2002spectral} proposed the widely used variant in which row-normalized eigenvectors are clustered with $k$-means; \citet{luxburg2007tutorial} gives a unified account of these algorithms and their graph-cut and random-walk interpretations. A parallel line of work in network science detects communities by maximizing modularity, either through its own spectral formulation \citep{newman2006modularity} or through fast greedy heuristics such as the Louvain method \citep{blondel2008fast}; \citet{fortunato2010community} reviews these and many related approaches. Modularity-based methods typically choose the number of communities implicitly, whereas spectral clustering takes $k$ as an explicit input. The present paper relies on the latter property to study the same mobility graph at several resolutions.
+
+\textbf{Regional delineation from human interaction networks.} Several studies have asked whether administrative borders agree with the regions that emerge from observed human interactions. \citet{ratti2010redrawing} partitioned a nationwide telecommunications network of Great Britain and found regions that are geographically cohesive and largely consistent with administrative regions, while still revealing unexpected spatial structure. \citet{sobolevsky2013delineating} extended this type of analysis to an extensive set of countries, and \citet{thiemann2010structure} used the circulation of bank notes in the United States to identify effective borders that only partly coincide with state boundaries. \citet{expert2011uncovering} showed that spatial proximity can dominate communities in spatially embedded networks and proposed a null model that removes the effect of distance. These works share the observation reported here at the city scale: interaction-based partitions resemble administrative units at a coarse level but do not reproduce them exactly.
+
+\textbf{Urban mobility networks and taxi data.} Within cities, mobility flows have been modelled as spatially embedded networks to reveal sub-regional structure. \citet{liu2015revealing} applied community detection to a taxi-trip network of Shanghai and identified a two-level hierarchical polycentric city structure. \citet{zhong2014detecting} tracked changes in urban structure over several years using public-transport smart-card data and spatial network analysis, \citet{gao2013discovering} discovered spatial interaction communities from mobile phone data, and \citet{louail2015uncovering} compared the structure of mobility networks across many cities. For New York City, \citet{ferreira2013visual} developed visual exploration tools for large-scale taxi-trip data, and \citet{xie2021revealing} studied the community structure formed by trips between taxi zones at different peak periods. \citet{li2023exploring} analysed the topology of taxi trip networks, including that of New York City, and found that the detected communities only partly coincide with administrative boundaries, which is also the main finding of the present paper. In contrast to that work, the present analysis controls the resolution explicitly through $k$, compares the partitions quantitatively with the borough map, validates individual clusters against external land-use and airport data, corrects the graph for geographic distance, and examines how the partitions change over time. Methods for clustering the flows themselves, rather than the locations they connect, have also been proposed \citep{zhu2014mapping}.
+
+\textbf{Functional regions.} A related body of work seeks regions defined by function rather than by administrative status. \citet{yuan2012discovering} combined taxi trajectories with points of interest to discover regions of different functions in a city, and the Livehoods project applied spectral clustering to location-based social media check-ins to describe the dynamic character of urban neighbourhoods \citep{cranshaw2012livehoods}. \citet{zheng2014urban} survey such techniques within the field of urban computing.
+
+\textbf{Positioning of this work.} The present paper adopts a deliberately simple and transparent pipeline: taxi trips are aggregated on the official taxi-zone graph, normalized by zone activity, and clustered with the normalized spectral method. Its emphasis is on (i) examining how one fixed mobility representation reveals structure as the resolution $k$ increases, (ii) interpreting the resulting partitions against external information such as borough labels, land-use composition, and airport ride shares, and (iii) checking how much of this structure survives changes in the method, the data window, and the treatment of distance. Compared with the closest New York study \citep{xie2021revealing}, which describes community structure at peak periods, the present analysis focuses on controlled changes of resolution, external validation of individual clusters, and explicit baselines.
+
+\section{Spectral graph theory background}\label{sec:background}
+
+Let $G=(V,E)$ be a weighted undirected graph with $n$ vertices. In the taxi application, a vertex represents a taxi zone, while an edge weight $w_{ij}\geq 0$ measures the strength of interaction between zones $i$ and $j$, for example the number or normalized intensity of trips between them. These weights form the adjacency, or similarity, matrix $W=[w_{ij}]$. The weighted degree of vertex $i$ is
+\begin{equation}
+    d_i=\sum_{j=1}^{n} w_{ij},
+\end{equation}
+and the degree matrix is the diagonal matrix $D=\operatorname{diag}(d_1,\ldots,d_n)$.
+
+The central object is the graph Laplacian. The unnormalized Laplacian is
+\begin{equation}
+    L=D-W,
+\end{equation}
+while common normalized versions are
+\begin{equation}
+    L_{\mathrm{sym}}=I-D^{-1/2}WD^{-1/2},
+    \qquad
+    L_{\mathrm{rw}}=I-D^{-1}W.
+\end{equation}
+The Laplacian measures variation of a function on the graph. If $f:V\to\mathbb{R}$ assigns a value to every zone, then
+\begin{equation}
+    f^T L f = \frac{1}{2}\sum_{i,j=1}^{n} w_{ij}\bigl(f(i)-f(j)\bigr)^2.
+\end{equation}
+Thus this quantity is small when strongly connected zones receive similar values. This is the key intuition behind spectral clustering: eigenvectors associated with the smallest nonzero eigenvalues vary slowly across strong connections and change mainly across weak connections. They therefore reveal low-conductance cuts and coherent groups in the graph.
+
+Spectral clustering turns this observation into an algorithm \citep{shi2000normalized,ng2002spectral,luxburg2007tutorial}. A similarity graph is constructed from the data and a Laplacian is formed, typically a normalized one for graphs with heterogeneous vertex degrees. The eigenvectors corresponding to the $k$ smallest eigenvalues are stacked as columns of a matrix $U\in\mathbb{R}^{n\times k}$, so that the $i$-th row of $U$ gives the coordinates of vertex $i$ in a low-dimensional spectral embedding. Vertices with strong mutual connections are mapped close together in this space, while weakly connected groups are separated. In the variant of \citet{ng2002spectral} used here, the rows of $U$ are normalized to unit length and clustered with $k$-means. The size of the gap $\lambda_{k+1}-\lambda_k$ between consecutive eigenvalues indicates how well separated a $k$-cluster structure is, and it is used below as one of the diagnostics for choosing $k$.
+
+In the taxi setting, the resulting clusters group zones that are close in the spectral representation, meaning that they are connected by similar mobility-flow patterns rather than merely by Euclidean distance. Consequently, the clusters can be interpreted as functional urban areas: airport gateways, central business and entertainment cores, residential commuting regions, or other zones with similar roles in the daily movement network.
+
+\section{Data and graph construction}\label{sec:data}
+
+The experiment was performed on New York City yellow taxi trips from January 2025, aggregated over the full day, using public trip-record and taxi-zone data from the New York City Taxi and Limousine Commission (TLC) \citep{nyctlc2025triprecords,nyctlc2025taxizones}. The January 2025 file contains 3,475,226 trips, of which 3,271,549 connect two different taxi zones and enter the graph. This month coincides with the start of congestion pricing in Manhattan: since 5 January 2025, vehicles entering the Congestion Relief Zone, which covers Manhattan south of and including 60th Street, are tolled, and taxi trips that start, end, or pass through the zone carry a per-trip charge of \$0.75 \citep{mta2025congestion}. In the January 2025 data, 64.6\% of trips carry this charge. All 2025 data used here therefore describe taxi mobility under congestion pricing, and Section~\ref{sec:congestion-pricing} compares the results with January 2024, before the charge was introduced.Taxi trips are a suitable dataset for this type of mobility analysis because they are directly measured movements with clear origin and destination points. Unlike inferred activity patterns, each ride records a concrete displacement through the city, and the trip is a requested mobility choice by a passenger. The resulting flows therefore provide an interpretable signal of how people connect different urban zones through taxi use. Each official taxi zone is treated as one vertex. For every pair of zones, the directed trip counts are first collected in a flow matrix $F$, then symmetrized as $A=F+F^T$. To reduce the dominance of zones with very large absolute traffic volume, the similarity matrix is normalized by total zone activity. This normalization emphasizes relative flow affinity between zones rather than only raw trip volume. The normalized similarity is defined as
+\begin{equation}
+    W_{ij}=\frac{A_{ij}}{\sqrt{a_i a_j}},
+\end{equation}
+where $a_i$ is the sum of pickups and dropoffs in zone $i$. Zones with fewer than 100      
+ total trips were excluded from clustering and are shown in gray. This threshold is important    
+ for the interpretation of Staten Island: most of its taxi zones fall below the threshold,       
+ likely because yellow-taxi activity  is relatively low in that part of the city. Therefore, the  
+ comparison with borough labels should be read as a comparison on active zones only, not as a    
+ complete administrative evaluation of all five boroughs.
+
+The main results keep the data window, graph construction, and clustering pipeline fixed so that changes in the maps can be attributed to the chosen resolution $k$. Specifically, all main partitions use the same January 2025 all-day yellow-taxi dataset, the same taxi-zone vertices, the same exclusion of within-zone trips from the similarity graph, the same symmetrized flow matrix $A=F+F^T$, the same activity-normalized similarity $W_{ij}=A_{ij}/\sqrt{a_i a_j}$, the same 100-trip activity threshold, the same normalized graph Laplacian, and the same row-normalized spectral embedding. The final clustering step is $k$-means with 50 initializations and random state 42. These quantities are fixed because the purpose of this section is to examine how one consistent mobility-flow representation reveals structure at different spatial resolutions. The parameter that is intentionally varied is the number of clusters $k$: increasing $k$ asks the same graph for a finer partition, allowing coarse borough-like structure, business-oriented areas, airport-oriented areas, and smaller functional regions to appear at different levels of detail. Later, the robustness section varies the $k$-means random seed, the minimum activity threshold, the time window, the month, the year, and the treatment of distance to check whether the reported patterns depend strongly on those choices.
+
+Two external data sources are used only for interpreting the clusters, not for constructing them. Land use is taken from the New York City Department of City Planning PLUTO dataset \citep{nycpluto2026}, which describes every tax lot in the city. Each lot is assigned to the taxi zone that contains it, and lot attributes are summed per zone. The \emph{business share} of a zone is its total commercial floor area (the PLUTO \texttt{comarea} field, which already includes office, retail, garage, storage, factory, and other commercial floor area) divided by its total lot area, and the \emph{residential share} is defined analogously from residential floor area. Both are capped at one. They are therefore floor-area intensities rather than fractions of the built stock: a zone of high-rise office buildings reaches the cap, while a low-density residential zone has a small business share. Airport influence is measured directly from the trip records: a trip is airport-related if its pickup or dropoff zone is JFK Airport, LaGuardia Airport, or Newark Airport.
+
+\section{Choosing the number of clusters}\label{sec:k-selection}
+
+Spectral clustering requires the number of clusters $k$ as an input. Rather than fixing a single value, this paper studies a range of resolutions, but it is still useful to know which values of $k$ the graph itself supports. Figure~\ref{fig:k-selection} and Table~\ref{tab:all-day-k-selection} report three standard diagnostics on the 230 active zones: the smallest eigenvalues of $L_{\mathrm{sym}}$, the weighted modularity $Q$ \citep{newman2006modularity} of the resulting partition on $W$, and the silhouette of the partition in the spectral embedding.
+
+Leaving aside the trivial split at $k=2$, all three diagnostics favour $k=4$, and all three weaken beyond $k=7$, in line with the overclustering seen later at $k=9$ and $k=10$. The almost equal $\lambda_6$ and $\lambda_7$ mark $k=6$ as the least well-separated of the main resolutions, which the robustness section confirms. The rest of the paper therefore treats $k=4$ as the primary resolution and $k=5$ and $k=6$ as refinements of it.
+
+\section{Taxi-zone clustering results}\label{sec:taxi-results}
+
+Figure~\ref{fig:taxi-activity-k2} shows the coarser all-day $k=2$ split next to total taxi activity. Figure~\ref{fig:taxi-k4-boroughs} then compares the all-day spectral clustering for $k=4$ with the administrative borough partition. The clustering coarsely resembles the borough structure, especially for Manhattan, Brooklyn, Queens, and the Bronx, but it still does not reproduce the administrative map exactly. This is expected: the graph was built from taxi flows. The purpose is not to recover boroughs, but to identify mobility-based functional regions.
+
+Table~\ref{tab:all-day-k2-cluster-traffic} reports the corresponding traffic volumes for the two-cluster split. The Manhattan cluster (C1), although smaller in number of zones (65 against 165), carries most of the traffic, mostly within itself: its 2,943,498 intracluster trips make up about 85\% of all trips in the table. The larger cluster C0 has fewer trips within itself (186,310) than it exchanges with C1 in both directions (315,835).
+
+For the $k=4$ partition, agreement with administrative borough labels was measured using the ARI \citep{hubert1985comparing} and Normalized Mutual Information (NMI) \citep{strehl2002cluster} on the active zones that lie within the five boroughs. This excludes one of the 230 active zones, Newark Airport, which is a TLC taxi zone but lies in New Jersey; the TLC lookup records without a defined borough have no zone polygon and do not enter the graph. On the remaining 229 zones the agreement is high but not exact, with ARI $=0.7857$ and NMI $=0.7984$. The same 229 zones are used for all borough comparisons below. This should not be viewed as a failure of the method: the spectral construction is not intended to reproduce administrative boundaries, but to expose functional areas induced by mobility. A zone belongs to a cluster because its taxi-flow relationships are similar to those of other zones in the same cluster, so deviations from borough boundaries indicate places where the functional structure of urban movement differs from the official administrative partition.
+
+When comparing different values of $k$, the results should not be read as a strict hierarchy in which each new cluster is necessarily a subset of a cluster from the previous value of $k$. Each partition is computed independently from the full taxi-flow graph for that chosen value of $k$. Therefore, moving from $k=4$ to $k=5$ or higher should be interpreted as reclustering the entire dataset at a finer resolution, not as recursively splitting one previously existing cluster.
+
+The next refinement, shown in Figure~\ref{fig:business-area}, separates an additional cluster in Manhattan. Comparing the $k=5$ partition with the business-share map suggests that this split is motivated by the business-oriented part of Manhattan: the new mobility region aligns with zones where commercial land use and taxi demand are concentrated, rather than simply following an administrative boundary. Table~\ref{tab:all-day-k5-business-support} supports this interpretation: the Midtown-centered cluster (C4, 42 zones) has the highest mean business share, 87.1\%, a median at the cap of 100\%, and the largest total commercial floor area among the $k=5$ clusters.
+
+Figure~\ref{fig:airport-shares} shows the next refinement together with direct JFK and LaGuardia influence maps. The $k=6$ partition separates airport-oriented zones of influence: zones with strong JFK-related ride shares and zones with strong LaGuardia-related ride shares appear as distinct mobility regions, which suggests that the clustering captures airport access patterns in addition to borough-scale structure and the Manhattan business core. Whether these regions are organised around the airports is tested next.
+
+Table~\ref{tab:all-day-k6-airport-cluster-shares} tests this interpretation quantitatively. The clusters containing JFK and LaGuardia, C0 and C3 respectively, have the two highest airport-related ride shares, with 82.8\% and 62.4\% of rides touching those clusters connected to an airport endpoint. These values are partly high by definition, because every ride touching an airport zone is airport-related. The right-hand columns of the table therefore remove the airport zones from their clusters. For the JFK cluster, the share of the remaining zones is 36.4\%, more than four times the city-wide share of 8.4\% and the highest of all clusters, and almost all of it is JFK traffic. The zones grouped with JFK are thus themselves strongly oriented towards the airport, which makes this cluster an airport catchment in the functional sense. The evidence for LaGuardia is weaker. Without the airport zone, its cluster still has an above-average airport share of 24.9\%, and its LaGuardia share of 9.5\% is the highest of any cluster. However, the total share is only slightly higher than the 22.0\% of the Brooklyn cluster C5, which contains no airport, and more of it comes from JFK trips than from LaGuardia trips. The LaGuardia cluster is therefore better described as a northern and central Queens region that contains the airport than as a catchment organised around it.
+
+The higher-resolution partitions in Figure~\ref{fig:allday-k7-k8} introduce smaller functional regions, but the interpretation becomes more local and less clear than in the coarser results. At $k=7$, a southern Brooklyn region emerges as a separate cluster, plausibly reflecting its more residential character and different taxi-flow profile from the denser northwestern Brooklyn and Manhattan-facing areas. Table~\ref{tab:all-day-k7-south-brooklyn-support} supports this reading: the 21 zones of the cluster have a mean residential share of 71.4\%, and only a quarter of the trips touching the cluster are linked to Manhattan, while a further 28.0\% connect it to the northwestern Brooklyn cluster. At $k=8$, Manhattan is further refined, with a 13-zone region around Midtown and the Upper East Side appearing separately. One possible explanation is a distinct residential profile of the Upper East Side, but this has not been tested against external data here, so the cluster is reported without a functional interpretation.
+
+Figure~\ref{fig:allday-k9-k10} shows the still finer $k=9$ and $k=10$ partitions. At this scale the clustering starts to look like overclustering for the purposes of this paper: the additional regions become harder to interpret as clear, stable functional areas. They may still reveal more detailed local mobility substructures under closer inspection, but that level of interpretation is outside the scope of the present analysis.
+
+\section{Comparison with baseline methods}\label{sec:baselines}
+
+To place the spectral partitions in context, they were compared with three alternative partitions of the same 230 active zones. The first applies the same spectral pipeline to the raw symmetrized counts $A$ instead of the activity-normalized $W$, isolating the effect of the normalization. The second is the Louvain method \citep{blondel2008fast} applied to $W$; since Louvain does not take $k$ as an input, its resolution parameter was tuned on a grid to return exactly $k$ communities. The third is a purely geographic baseline that ignores the trips and runs $k$-means on the projected zone centroids. Each partition is scored on $W$ by modularity $Q$ and normalized cut, and by ARI and NMI against borough labels and against the spectral partition. Table~\ref{tab:all-day-method-comparison} reports the results.
+
+Three observations follow. First, every flow-based method is clearly better than geography alone. Geographic $k$-means has the lowest modularity and the highest normalized cut at every $k$, and its agreement with the spectral partition is only moderate (ARI 0.55--0.62). The mobility graph therefore carries structure that is not simply spatial proximity, a point examined further in Section~\ref{sec:robustness}. Second, the activity normalization matters most at the primary resolution: at $k=4$ the raw-count variant is worse on every measure, with modularity 0.399 against 0.434 and borough ARI 0.567 against 0.786, presumably because the very busy Manhattan zones dominate the unnormalized graph. Third, Louvain and spectral clustering produce partitions of similar quality and broadly similar shape (mutual ARI 0.72--0.85). Louvain obtains slightly higher modularity, which is expected since it optimizes this quantity directly, and its partitions follow borough boundaries more closely. Without any tuning, Louvain at its default resolution also returns four communities, which independently supports $k=4$ as the natural coarse scale of the graph. The advantage of the spectral approach in this study is therefore not a better objective value. It is the explicit control of resolution through $k$, the deterministic embedding, and the eigenvalue diagnostics that accompany it, which together support the multi-resolution analysis of Section~\ref{sec:taxi-results}.
+
+\section{Robustness}\label{sec:robustness}
+
+\subsection{Random initialization}
+
+The spectral embedding is deterministic once the graph and $k$ are fixed; only the final $k$-means step depends on random initialization. Repeating the all-day clustering with 100 random seeds for each $k$ from 4 to 10 gave identical partitions (pairwise ARI and NMI of 1.000) for every $k$ except 6 and 10, where the lowest pairwise ARI is still 0.991 and 0.976. This is expected when the rows of the spectral embedding form well-separated groups, and the small deviation at $k=6$ is consistent with the small eigengap $\lambda_7-\lambda_6$ noted in Section~\ref{sec:k-selection}. The reported partitions therefore do not depend on the $k$-means random state.
+
+\subsection{Activity threshold}
+
+A second robustness check varies the activity threshold used to decide which taxi zones are included in the clustering. This sensitivity check is reported for $k=4$ through $k=6$, because these are the main resolutions used for substantive interpretation: the borough-scale structure, the Manhattan business refinement, and the airport-oriented split. Higher values of $k$ mainly introduce finer local refinements, so the threshold analysis is limited to the resolutions most directly connected to the main comparisons in the paper. Figure~\ref{fig:min-activity} shows the resulting partitions for thresholds of 20, 50, 100, and 500 rides. Table~\ref{tab:all-day-min-activity-robustness} compares each of these thresholds, and 200 rides, with the reference threshold of 100 rides, using only the zones active under both thresholds. Besides ARI and NMI, it reports the share of \emph{matched zones}: the clusters of the two partitions are paired one-to-one by optimal (Hungarian) matching of their overlaps, and a zone counts as matched if it lies in the paired cluster. The same measure is used in the later robustness checks. Therefore, the 100-ride row is always equal to 1.0000 by construction, since it is the baseline against which the other thresholds are matched.
+
+The lower matched-zone values for the smallest thresholds should be interpreted in this context. When many low-activity zones are added to the graph, they change the spectral geometry of the embedding rather than merely adding a few peripheral observations. In particular, for some low-threshold runs the Manhattan refinement that appears at the reference threshold does not separate in the same way. Another visible example is the $k=6$, 50-ride threshold case, where the Queens airport-oriented split is not recovered in the same form. These changes affect the best cluster correspondences and produce larger apparent drift in the ARI, NMI, and matched-zone scores.
+
+The threshold-sensitivity results show that increasing the threshold above 100 leaves the main partitions largely unchanged on the common active zones, especially for $k=4$ and $k=5$. Lower thresholds introduce additional low-activity zones and therefore produce more variation, most visibly for $k=6$. This suggests that the chosen threshold removes sparse zones that can otherwise make finer partitions less stable.
+
+\subsection{Time of day and season}
+
+The main partitions aggregate a full month of trips over all hours. To check whether they describe a persistent structure or only an average of different regimes, the unchanged pipeline was re-run on four subsets of the January trips and on a second month. The subsets are weekday mornings (06:00--10:00), weekday evenings (16:00--20:00), nights (22:00--04:00, all days), and weekends, and the second month is July 2025, chosen to contrast winter with summer. Each subset uses its own 100-trip activity threshold and is compared with the January all-day partition on the zones active in both. Table~\ref{tab:temporal-seasonal-stability} reports the agreement, and Figure~\ref{fig:temporal-seasonal} shows the $k=5$ maps.
+
+The coarse $k=4$ structure is persistent. Its agreement with the reference stays between ARI 0.83 and 0.97 in all five subsets, and it is reproduced almost exactly on weekends and in July. The finer resolutions are more sensitive, and the differences are informative rather than random. On weekday mornings, weekday evenings, and weekends the $k=5$ Manhattan business split is preserved (ARI 0.83--0.96). At night it disappears: all 60 active Manhattan zones form a single cluster, and a new cluster appears that joins northern and western Brooklyn (e.g., Williamsburg, Greenpoint, Park Slope) with western Queens (e.g., Astoria, Long Island City) and LaGuardia Airport (ARI 0.53). This is consistent with a change from commuting-oriented to leisure-oriented trips. In July, six Staten Island zones pass the activity threshold and form a cluster together with four neighbouring Brooklyn zones, so the remaining clusters must cover Manhattan with fewer distinctions. The finer partitions should therefore be read as describing the period they were computed for, while the four-cluster structure appears to be a stable feature of the city's taxi mobility.
+
+\subsection{Before and after congestion pricing}\label{sec:congestion-pricing}
+
+Because congestion pricing started in the first week of January 2025 (Section~\ref{sec:data}), the main partitions could reflect a temporary or policy-specific state of taxi mobility. To check this, the unchanged pipeline was re-run on the January 2024 yellow-taxi trips, recorded one year before the charge was introduced. The January 2024 data contain 2,964,606 trips, of which 2,780,844 connect two different zones, and 225 zones pass the activity threshold. All of them are also active in January 2025, so the comparison covers 225 common zones. Table~\ref{tab:congestion-pricing-comparison} reports the agreement with the January 2025 partitions, and Figure~\ref{fig:congestion-pricing} compares the $k=7$ maps.
+
+The coarse structure is unaffected. At $k=4$ and $k=5$, 96.4\% and 95.6\% of zones keep their cluster (ARI 0.91 and 0.90), and the 42-zone Midtown business cluster at $k=5$ (C4) keeps 40 of its zones. The two zones it does not keep are Midtown Center and Midtown East, which in 2024 are grouped with the rest of Manhattan. The finer partitions differ more (ARI 0.67 at $k=6$ and 0.60 at $k=7$), and the difference is concentrated in one place. In January 2024, the zones of northern and western Brooklyn, such as Williamsburg, Greenpoint, DUMBO, Brooklyn Heights, Downtown Brooklyn, and Park Slope, are grouped with lower Manhattan, from the Financial District to Chelsea and Union Square, into a single cluster across the East River. In January 2025, the same Brooklyn zones are grouped with central and eastern Brooklyn instead, and lower Manhattan joins Midtown. The trip data agree with this change. Between the two months, the total activity of these twenty Brooklyn zones grew by 40\%, but the share of their trips that connect them with lower Manhattan fell from 29.9\% to 26.8\%, and the share that stays within Brooklyn almost doubled, from 12.3\% to 23.8\%. A move away from short taxi trips into the tolled zone is consistent with the per-trip charge. However, the two months are a year apart and differ in other respects, such as overall taxi demand, so the comparison cannot attribute the change to congestion pricing alone. It shows that the borough-scale and business-district structure does not depend on the policy, while the finer cross-river structure may.
+
+\subsection{Effect of geographic distance}
+
+Trips are more frequent between nearby zones, so a flow-based partition could in principle reflect little more than spatial proximity \citep{expert2011uncovering}. Section~\ref{sec:baselines} already showed that a purely geographic partition agrees only moderately with the spectral one. As a more direct test, a gravity-type model
+\begin{equation}
+    \log A_{ij} = c + \log a_i + \log a_j - \gamma \log d_{ij}
+\end{equation}
+was fitted to the active zone pairs with positive flow, where $d_{ij}$ is the distance between zone centroids. The fitted distance-decay exponent is $\gamma=0.95$; the log-log fit explains only 12\% of the variance once zone activities are accounted for. The fitted decay was then divided out of the affinity, $W'_{ij}=W_{ij}\,(d_{ij}/\tilde d)^{\gamma}$ with $\tilde d$ the median distance, and the unchanged spectral pipeline was applied to $W'$.
+
+Table~\ref{tab:all-day-distance-corrected} and Figure~\ref{fig:distance-corrected} show that the coarse structure survives the correction. At $k=4$, 90.4\% of zones keep their cluster (ARI 0.77). Of the 22 zones that change, eight are upper Manhattan zones such as Central Harlem, Washington Heights, and Inwood, which move from the Bronx cluster to the Manhattan cluster. Their grouping with the Bronx in the original partition is therefore partly an effect of proximity. Most other changes occur along the boundary between Brooklyn and Queens, and a few eastern Brooklyn and southeastern Queens zones, such as Brownsville, East New York, and Laurelton, join the Bronx cluster. This makes that cluster spatially non-contiguous, a typical consequence of removing distance from the affinity. At $k=5$ and $k=6$ the agreement is lower (ARI 0.69 and 0.58), as expected for the finer and less stable resolutions. Agreement with borough labels is of the same order before and after the correction. Distance therefore shapes the partitions, but it does not explain them: most of the borough-scale structure remains once the distance effect is removed.
+
+\section{Discussion}\label{sec:discussion}
+
+The results place New York City in line with earlier findings at the national scale. \citet{ratti2010redrawing} and \citet{sobolevsky2013delineating} found that regions derived from communication networks are geographically cohesive and largely, but not completely, consistent with administrative units. The same holds here within a single city. The four-cluster partition agrees with the borough map at ARI 0.79, it is supported by every diagnostic used for choosing $k$, it is reproduced by an independent modularity-based method, and it persists across times of day, seasons, the period before congestion pricing, and a correction for distance. Boroughs, in other words, are not only administrative units but also correspond to real divisions in how taxi passengers move. The places where the partition departs from them show where mobility and administration diverge. At $k=4$, upper Manhattan from Central Harlem to Inwood is grouped with the Bronx rather than with the rest of Manhattan, and the Rockaway peninsula, administratively part of Queens, is grouped with Brooklyn. The distance-deflated analysis suggests that the first of these deviations reflects proximity as much as distinct travel behaviour, which illustrates why such deviations should be interpreted together with a check of this kind.
+
+At finer resolutions, the clusters become more specific and more dependent on the period studied. The Midtown business core and the JFK catchment match external land-use and trip-purpose evidence, which supports reading them as functional regions rather than statistical artifacts. Their sensitivity to the time window is itself a finding.
+
+The clearest example is the night-time partition (Section~\ref{sec:robustness}, Figure~\ref{fig:temporal-seasonal}). Between 22:00 and 04:00, the Midtown business cluster disappears and all 60 active Manhattan zones form a single cluster, so the business split is a daytime phenomenon. At the same time, a new cluster of 46 zones appears that crosses the boundary between Brooklyn and Queens. It joins northern and western Brooklyn, including Williamsburg, Greenpoint, and Park Slope, with western Queens, including Astoria and Long Island City, and LaGuardia Airport. Several of these neighbourhoods are known for their nightlife, and the cluster is consistent with a shift from commuting trips into and out of Manhattan towards trips between residential and leisure areas outside it, together with late arrivals at LaGuardia. The administrative boundary between the two boroughs, which the daytime partitions largely respect, plays almost no role in this night-time region. This agrees with the observation of \citet{xie2021revealing} that New York taxi communities differ between peak periods, and it suggests that functional regions are best thought of as time-dependent, as in the Livehoods project \citep{cranshaw2012livehoods}.
+
+Methodologically, the comparison with Louvain shows that the choice between spectral and modularity-based clustering matters less than the construction of the graph. Normalizing flows by zone activity had a larger effect on the results than replacing the clustering algorithm. Spectral clustering is nevertheless well suited to an exploratory analysis of this kind: the number of clusters is an explicit input, the embedding is deterministic, and the eigenvalues give a direct indication of which resolutions are well separated. For practical applications such as planning taxi-stand locations, defining service areas, or choosing spatial units for demand forecasting, the stable four-cluster structure is a natural choice, while the finer and time-specific partitions are better suited to describing particular functions such as airport access or daytime business travel.
+
+\section{Limitations}\label{sec:limitations}
+
+The results should be interpreted as functional regions of yellow-taxi mobility, not as a complete model of all movement in New York City. Yellow taxi data overrepresents trips made by taxi users and is especially dense in Manhattan, airports, tourist areas, and business districts, while it underrepresents walking, cycling, private-car, subway, bus, and ride-hailing mobility. Including for-hire vehicle records, which cover ride-hailing services and are published by the same agency, would substantially extend the coverage of the outer boroughs. All 2025 data were collected after congestion pricing was introduced in Manhattan. The comparison with January 2024 shows that the coarse partitions do not depend on it, but it cannot separate the effect of the charge from other changes between the two years, which would require a longer series of months before and after its introduction. The temporal analysis covers three months and four time windows. It shows that the coarse structure is stable but the finer partitions are not, so a longer study covering weather, holidays, and special events would be needed before the finer regions can be treated as permanent. Finally, the land-use measures are floor-area intensities aggregated to taxi zones, which are coarse spatial units, and the distance correction relies on a simple gravity model that explains only part of the variation in flows. These limitations do not invalidate the clustering results, but they define their scope: the clusters describe patterns in observed yellow-taxi flows during the studied periods.
+
+\section{Conclusion}\label{sec:conclusion}
+
+This paper used normalized spectral clustering on an activity-normalized taxi-flow graph to explore neighbourhoods, districts, and other functional regions of New York City from observed mobility behaviour. A four-cluster resolution is supported by the eigenvalue, modularity, and silhouette diagnostics, resembles the borough map, and is stable across initializations, activity thresholds, times of day, seasons, the introduction of congestion pricing, a distance correction, and a change of clustering algorithm. Finer resolutions reveal a Midtown business core, an airport catchment around JFK, and a southern Brooklyn region, which are supported by land-use and trip data but depend more on the period studied. These functional regions do not have to conform exactly to administrative boundaries, and this mismatch is not a defect of the method but one of its main purposes. If a geographical area shares a movement pattern with a cluster to which it does not administratively belong, then for mobility-oriented analysis it can be treated as part of that functional cluster. In this sense, ride-based clustering provides a data-driven complement to official maps: it identifies how parts of the city behave in practice, not only how they are formally named or governed. Future work could extend the analysis to ride-hailing data, longer time spans, and spatial null models built into the clustering objective itself.
+
+%% ---------------------------------------------------------------- References
+\clearpage
+\bibliographystyle{apacite}
+\bibliography{references}
+
+%% ---------------------------------------------------------------- Tables
+\clearpage
+\nolinenumbers
+\input{tables/tab_all_day_k_selection.tex}
+\clearpage
+\input{tables/tab_all_day_k2_cluster_traffic.tex}
+\clearpage
+\input{tables/tab_all_day_k5_business_cluster_support.tex}
+\clearpage
+\input{tables/tab_all_day_k6_airport_cluster_shares.tex}
+\clearpage
+\input{tables/tab_all_day_k7_south_brooklyn_support.tex}
+\clearpage
+\input{tables/tab_all_day_method_comparison.tex}
+\clearpage
+\input{tables/tab_all_day_min_activity_robustness.tex}
+\clearpage
+\input{tables/tab_temporal_seasonal_stability.tex}
+\clearpage
+\input{tables/tab_congestion_pricing_comparison.tex}
+\clearpage
+\input{tables/tab_all_day_distance_corrected.tex}
+
+%% ---------------------------------------------------------------- Figure legends
+\clearpage
+\section*{Figure legends}
+\noindent\textbf{Figure~1.} Diagnostics for choosing $k$ on the all-day graph. (a) The 15 smallest eigenvalues of the normalized Laplacian. (b) Modularity of the spectral partition, evaluated on $W$. (c) Silhouette of the partition in the row-normalized spectral embedding. The shaded band marks the resolutions $k=4$--$6$ used for the main interpretation. Leaving aside the trivial split at $k=2$, all three diagnostics favour $k=4$: modularity peaks there, the gap after $\lambda_4$ is large, and the silhouette has a local maximum. The very small step from $\lambda_6$ to $\lambda_7$ in (a) indicates that the $k=6$ partition is the least well separated of the main resolutions.
+
+\noindent\textbf{Figure~2.} Taxi activity and the coarsest spectral split. Left: total pickups and dropoffs per taxi zone in January 2025, on a logarithmic color scale. Right: the $k=2$ spectral partition; gray zones have fewer than 100 trips and are not clustered. Cluster 1 consists of 63 of the 66 active Manhattan zones together with Newark Airport and one Brooklyn zone, so the first split separates the very active Manhattan core from the rest of the city.
+
+\noindent\textbf{Figure~3.} Comparison between mobility-based spectral clustering and the administrative borough split. The two maps are similar at a coarse scale, but they are not identical. This difference is central to the paper's argument: taxi-flow clustering is not meant to reproduce predefined boroughs, but to expose functional regions induced by observed movement. Gray zones on the left fall below the 100-trip activity threshold. The most visible differences are upper Manhattan, which is grouped with the Bronx (cluster 2), and the Rockaway peninsula, which is grouped with Brooklyn (cluster 1).
+
+\noindent\textbf{Figure~4.} The $k=5$ partition and commercial land use. Left: the all-day $k=5$ spectral partition; gray zones fall below the activity threshold. Right: business share of each taxi zone, defined as commercial floor area divided by lot area and capped at one (Section~\ref{sec:data}); the gray zone has no PLUTO lots. The new Manhattan cluster at $k=5$ (cluster 4, 42 zones) covers Midtown and lower Manhattan together with northwestern Brooklyn and coincides with the zones of highest business share; cluster 2 (29 zones) contains the rest of Manhattan, from the Upper East and Upper West Sides to Inwood.
+
+\noindent\textbf{Figure~5.} Airport orientation and the $k=6$ partition. Top: for each zone, the share of its JFK- and LaGuardia-related trips that involve JFK (left) or LaGuardia (right); gray zones have fewer than 100 such trips. Bottom: the all-day $k=6$ spectral partition, in which cluster 0 contains JFK and cluster 3 contains LaGuardia. The JFK-oriented zones of southeastern Queens and southern Brooklyn largely coincide with cluster 0; Table~\ref{tab:all-day-k6-airport-cluster-shares} quantifies how strongly each cluster is oriented towards the airports.
+
+\noindent\textbf{Figure~6.} Higher-resolution all-day partitions for $k=7$ (left) and $k=8$ (right); gray zones fall below the activity threshold. At $k=7$, southern Brooklyn separates as cluster 5 (Table~\ref{tab:all-day-k7-south-brooklyn-support}). At $k=8$, a 13-zone cluster around Midtown and the Upper East Side (cluster 7) separates within Manhattan. Colors are assigned independently for each $k$, so equal colors in the two maps do not denote the same region.
+
+\noindent\textbf{Figure~7.} Very high-resolution all-day partitions for $k=9$ (left) and $k=10$ (right); gray zones fall below the activity threshold. The additional clusters are small and harder to interpret as distinct functional regions, which is why the paper treats these resolutions as overclustering. Colors are assigned independently for each $k$.
+
+\noindent\textbf{Figure~8.} Sensitivity of the main partitions to the minimum-activity threshold. Rows show $k=4$, 5, and 6; columns show thresholds of 20, 50, 100, and 500 rides. Gray zones fall below the threshold and are not clustered, and the colors in each row are matched to the 100-ride reference partition. Raising the threshold above 100 rides barely changes the partitions; the 200-ride maps, which are equally close to the reference, are omitted. Lowering it lets Staten Island zones enter the graph. At $k=4$ they join the Brooklyn cluster. At $k=5$ they form their own cluster, so the Midtown business cluster no longer separates from the rest of Manhattan. At $k=6$, the least stable resolution, a Staten Island cluster replaces the JFK cluster at 50 rides. Agreement scores for all five thresholds are given in Table~\ref{tab:all-day-min-activity-robustness}.
+
+\noindent\textbf{Figure~9.} Spectral partitions with $k=5$ for different trip subsets. Colors are matched to the January all-day reference partition (top left); gray zones fall below the activity threshold within the subset. The partition is nearly unchanged on weekday mornings and evenings and on weekends. At night, the Midtown cluster disappears and its color marks a new cluster of northern Brooklyn, western Queens, and LaGuardia Airport. In July, Staten Island zones pass the threshold and form a cluster with neighbouring Brooklyn zones.
+
+\noindent\textbf{Figure~10.} All-day $k=7$ partitions one year before (left) and during the first month of congestion pricing (right). Colors of the January 2024 partition are matched to the January 2025 partition. In 2024, lower Manhattan and northern and western Brooklyn form one cluster across the East River (pink); in 2025, the same Brooklyn zones form a cluster with central Brooklyn, and lower Manhattan joins the Midtown cluster (light blue).
+
+\noindent\textbf{Figure~11.} The $k=4$ partition on the original affinity $W$ (left) and on the distance-deflated affinity $W'$ (right). Colors of the right map are matched to the left one; gray zones fall below the activity threshold. With distance removed, upper Manhattan moves from the Bronx cluster (cluster 2) to the Manhattan cluster (cluster 3), and a few eastern Brooklyn and southeastern Queens zones join the Bronx cluster, but most zones keep their cluster (90.4\%).
+
+%% ---------------------------------------------------------------- Figures
+% For review the figures are also placed here, one per page. Separate files are in figures/.
+\clearpage
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Fig01-all_day_k_selection.png}
+    \caption{Diagnostics for choosing $k$ on the all-day graph. (a) The 15 smallest eigenvalues of the normalized Laplacian. (b) Modularity of the spectral partition, evaluated on $W$. (c) Silhouette of the partition in the row-normalized spectral embedding. The shaded band marks the resolutions $k=4$--$6$ used for the main interpretation. Leaving aside the trivial split at $k=2$, all three diagnostics favour $k=4$: modularity peaks there, the gap after $\lambda_4$ is large, and the silhouette has a local maximum. The very small step from $\lambda_6$ to $\lambda_7$ in (a) indicates that the $k=6$ partition is the least well separated of the main resolutions.}
+    \label{fig:k-selection}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig02-taxi_pickup_dropoff_activity_log_heatmap.png}
+        \\ Pickup and dropoff activity
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig02-taxi_flow_clusters_all_day_k2_min100.png}
+        \\ Spectral clustering, $k=2$
+    \end{minipage}
+    \caption{Taxi activity and the coarsest spectral split. Left: total pickups and dropoffs per taxi zone in January 2025, on a logarithmic color scale. Right: the $k=2$ spectral partition; gray zones have fewer than 100 trips and are not clustered. Cluster 1 consists of 63 of the 66 active Manhattan zones together with Newark Airport and one Brooklyn zone, so the first split separates the very active Manhattan core from the rest of the city.}
+    \label{fig:taxi-activity-k2}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig03-taxi_flow_clusters_all_day_k4_min100.png}
+        \\ Spectral clustering, $k=4$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig03-nyc_boroughs_rose_pine.png}
+        \\ Administrative boroughs
+    \end{minipage}
+    \caption{Comparison between mobility-based spectral clustering and the administrative borough split. The two maps are similar at a coarse scale, but they are not identical. This difference is central to the paper's argument: taxi-flow clustering is not meant to reproduce predefined boroughs, but to expose functional regions induced by observed movement. Gray zones on the left fall below the 100-trip activity threshold. The most visible differences are upper Manhattan, which is grouped with the Bronx (cluster 2), and the Rockaway peninsula, which is grouped with Brooklyn (cluster 1).}
+    \label{fig:taxi-k4-boroughs}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig04-taxi_flow_clusters_all_day_k5_min100.png}
+        \\ Spectral clustering, $k=5$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig04-business_share_heatmap.png}
+        \\ Business share
+    \end{minipage}
+    \caption{The $k=5$ partition and commercial land use. Left: the all-day $k=5$ spectral partition; gray zones fall below the activity threshold. Right: business share of each taxi zone, defined as commercial floor area divided by lot area and capped at one (Section~\ref{sec:data}); the gray zone has no PLUTO lots. The new Manhattan cluster at $k=5$ (cluster 4, 42 zones) covers Midtown and lower Manhattan together with northwestern Brooklyn and coincides with the zones of highest business share; cluster 2 (29 zones) contains the rest of Manhattan, from the Upper East and Upper West Sides to Inwood.}
+    \label{fig:business-area}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig05-all_day_jfk_share_of_airport_rides_by_zone.png}
+        \\ JFK share
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig05-all_day_lga_share_of_airport_rides_by_zone.png}
+        \\ LaGuardia share
+    \end{minipage}
+
+    \vspace{0.5em}
+
+    \includegraphics[width=0.66\textwidth]{figures/Fig05-taxi_flow_clusters_all_day_k6_min100.png}
+    \\ Spectral clustering, $k=6$
+    \caption{Airport orientation and the $k=6$ partition. Top: for each zone, the share of its JFK- and LaGuardia-related trips that involve JFK (left) or LaGuardia (right); gray zones have fewer than 100 such trips. Bottom: the all-day $k=6$ spectral partition, in which cluster 0 contains JFK and cluster 3 contains LaGuardia. The JFK-oriented zones of southeastern Queens and southern Brooklyn largely coincide with cluster 0; Table~\ref{tab:all-day-k6-airport-cluster-shares} quantifies how strongly each cluster is oriented towards the airports.}
+    \label{fig:airport-shares}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig06-taxi_flow_clusters_all_day_k7_min100.png}
+        \\ Spectral clustering, $k=7$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig06-taxi_flow_clusters_all_day_k8_min100.png}
+        \\ Spectral clustering, $k=8$
+    \end{minipage}
+    \caption{Higher-resolution all-day partitions for $k=7$ (left) and $k=8$ (right); gray zones fall below the activity threshold. At $k=7$, southern Brooklyn separates as cluster 5 (Table~\ref{tab:all-day-k7-south-brooklyn-support}). At $k=8$, a 13-zone cluster around Midtown and the Upper East Side (cluster 7) separates within Manhattan. Colors are assigned independently for each $k$, so equal colors in the two maps do not denote the same region.}
+    \label{fig:allday-k7-k8}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig07-taxi_flow_clusters_all_day_k9_min100.png}
+        \\ Spectral clustering, $k=9$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig07-taxi_flow_clusters_all_day_k10_min100.png}
+        \\ Spectral clustering, $k=10$
+    \end{minipage}
+    \caption{Very high-resolution all-day partitions for $k=9$ (left) and $k=10$ (right); gray zones fall below the activity threshold. The additional clusters are small and harder to interpret as distinct functional regions, which is why the paper treats these resolutions as overclustering. Colors are assigned independently for each $k$.}
+    \label{fig:allday-k9-k10}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \makebox[1.2em]{}\hfill
+    \makebox[0.235\textwidth]{\footnotesize 20 rides}\hfill
+    \makebox[0.235\textwidth]{\footnotesize 50 rides}\hfill
+    \makebox[0.235\textwidth]{\footnotesize 100 rides (reference)}\hfill
+    \makebox[0.235\textwidth]{\footnotesize 500 rides}\par\vspace{0.2em}
+    \makebox[1.2em]{\rotatebox{90}{$k=4$}}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min20_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min50_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min100_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min500_sensitivity.png}\end{minipage}\par\vspace{0.3em}
+    \makebox[1.2em]{\rotatebox{90}{$k=5$}}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min20_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min50_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min100_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min500_sensitivity.png}\end{minipage}\par\vspace{0.3em}
+    \makebox[1.2em]{\rotatebox{90}{$k=6$}}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min20_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min50_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min100_sensitivity.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min500_sensitivity.png}\end{minipage}\par\vspace{0.5em}
+    \clusterlegend{6}
+    \caption{Sensitivity of the main partitions to the minimum-activity threshold. Rows show $k=4$, 5, and 6; columns show thresholds of 20, 50, 100, and 500 rides. Gray zones fall below the threshold and are not clustered, and the colors in each row are matched to the 100-ride reference partition. Raising the threshold above 100 rides barely changes the partitions; the 200-ride maps, which are equally close to the reference, are omitted. Lowering it lets Staten Island zones enter the graph. At $k=4$ they join the Brooklyn cluster. At $k=5$ they form their own cluster, so the Midtown business cluster no longer separates from the rest of Manhattan. At $k=6$, the least stable resolution, a Staten Island cluster replaces the JFK cluster at 50 rides. Agreement scores for all five thresholds are given in Table~\ref{tab:all-day-min-activity-robustness}.}
+    \label{fig:min-activity}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_all_day_k5_min100.png}\\ {\footnotesize January, all day (reference)}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_weekday_morning_k5_min100.png}\\ {\footnotesize Weekday morning}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_weekday_evening_k5_min100.png}\\ {\footnotesize Weekday evening}\end{minipage}
+
+    \vspace{0.6em}
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_night_k5_min100.png}\\ {\footnotesize Night}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_weekend_k5_min100.png}\\ {\footnotesize Weekend}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_july_all_day_k5_min100.png}\\ {\footnotesize July 2025, all day}\end{minipage}
+    \caption{Spectral partitions with $k=5$ for different trip subsets. Colors are matched to the January all-day reference partition (top left); gray zones fall below the activity threshold within the subset. The partition is nearly unchanged on weekday mornings and evenings and on weekends. At night, the Midtown cluster disappears and its color marks a new cluster of northern Brooklyn, western Queens, and LaGuardia Airport. In July, Staten Island zones pass the threshold and form a cluster with neighbouring Brooklyn zones.}
+    \label{fig:temporal-seasonal}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig10-taxi_flow_clusters_january_2024_k7_min100.png}
+        \\ January 2024, $k=7$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig10-taxi_flow_clusters_all_day_k7_min100.png}
+        \\ January 2025, $k=7$
+    \end{minipage}
+    \caption{All-day $k=7$ partitions one year before (left) and during the first month of congestion pricing (right). Colors of the January 2024 partition are matched to the January 2025 partition. In 2024, lower Manhattan and northern and western Brooklyn form one cluster across the East River (pink); in 2025, the same Brooklyn zones form a cluster with central Brooklyn, and lower Manhattan joins the Midtown cluster (light blue).}
+    \label{fig:congestion-pricing}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig11-taxi_flow_clusters_all_day_k4_min100.png}
+        \\ Original graph $W$, $k=4$
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/Fig11-taxi_flow_clusters_all_day_k4_distance_corrected.png}
+        \\ Distance-deflated graph $W'$, $k=4$
+    \end{minipage}
+    \caption{The $k=4$ partition on the original affinity $W$ (left) and on the distance-deflated affinity $W'$ (right). Colors of the right map are matched to the left one; gray zones fall below the activity threshold. With distance removed, upper Manhattan moves from the Bronx cluster (cluster 2) to the Manhattan cluster (cluster 3), and a few eastern Brooklyn and southeastern Queens zones join the Bronx cluster, but most zones keep their cluster (90.4\%).}
+    \label{fig:distance-corrected}
+\end{figure}
+
+
+\end{document}

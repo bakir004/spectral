@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\caption{Temporal and seasonal stability of the spectral partitions. Each subset of trips is clustered with the unchanged pipeline (100-trip activity threshold within the subset) and compared with the January 2025 all-day partition for the same $k$ on zones active in both. Matched zones is defined as in Table~\ref{tab:all-day-min-activity-robustness}.}\label{tab:temporal-seasonal-stability}%
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Trip subset & Trips & Active & $k$ & ARI & NMI & Matched \\
+\midrule
+Jan., weekday morning (06--10) & 379,020 & 202 & 4 & 0.907 & 0.914 & 96.5\% \\
+ & &  & 5 & 0.834 & 0.848 & 93.6\% \\
+ & &  & 6 & 0.823 & 0.850 & 92.1\% \\
+\midrule
+Jan., weekday evening (16--20) & 740,679 & 187 & 4 & 0.901 & 0.894 & 95.7\% \\
+ & &  & 5 & 0.842 & 0.854 & 93.6\% \\
+ & &  & 6 & 0.787 & 0.824 & 90.4\% \\
+\midrule
+Jan., night (22--04) & 549,332 & 204 & 4 & 0.834 & 0.831 & 93.1\% \\
+ & &  & 5 & 0.529 & 0.700 & 63.2\% \\
+ & &  & 6 & 0.606 & 0.736 & 79.4\% \\
+\midrule
+Jan., weekend, all day & 878,992 & 215 & 4 & 0.973 & 0.970 & 99.1\% \\
+ & &  & 5 & 0.963 & 0.961 & 98.6\% \\
+ & &  & 6 & 0.829 & 0.859 & 92.6\% \\
+\midrule
+July 2025, all day & 3,898,956 & 241 & 4 & 0.928 & 0.919 & 97.4\% \\
+ & &  & 5 & 0.734 & 0.766 & 80.9\% \\
+ & &  & 6 & 0.640 & 0.741 & 71.3\% \\
+\botrule
+\end{tabular}
+\end{table}
