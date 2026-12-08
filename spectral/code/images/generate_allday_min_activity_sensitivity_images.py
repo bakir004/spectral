@@ -150,7 +150,7 @@ def save_one(n_clusters, min_activity, labels, active_mask, zones_base, location
     label_df.to_csv(labels_path, index=False)
 
     zones = zones_base.merge(label_df, on="LocationID", how="left")
-    image_path = output_dir / f"taxi_flow_clusters_all_day_k{n_clusters}_min{min_activity}.png"
+    image_path = output_dir / f"taxi_flow_clusters_all_day_k{n_clusters}_min{min_activity}_sensitivity.png"
     plot_clusters(zones, image_path, n_clusters)
 
     print(f"k={n_clusters}, min_activity={min_activity}: active={int(active_mask.sum())}; saved {image_path}")

@@ -82,7 +82,11 @@ def write_latex_table(results: pd.DataFrame) -> None:
         r"$k$ & Min activity & Common zones & ARI & NMI & Matched zones \\",
         r"\midrule",
     ]
+    previous_k = None
     for row in results.itertuples(index=False):
+        if previous_k is not None and row.k != previous_k:
+            lines.append(r"\midrule")
+        previous_k = row.k
         lines.append(
             f"{row.k} & {row.min_activity} & {row.common_active_zones} & "
             f"{row.ari_vs_min100:.4f} & {row.nmi_vs_min100:.4f} & "

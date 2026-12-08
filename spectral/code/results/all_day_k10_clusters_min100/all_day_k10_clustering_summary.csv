@@ -1,2 +1,0 @@
-window,k,min_activity,trips,valid_interzone_trips,active_zones,filtered_zones,ari_vs_borough_active_zones,nmi_vs_borough_active_zones,cluster_zone_counts
-all_day,10,100,3475226,3271549,230,33,0.4953675080098558,0.7149216165081775,"{0: 25, 1: 34, 2: 40, 3: 28, 4: 17, 5: 17, 6: 23, 7: 18, 8: 15, 9: 13}"

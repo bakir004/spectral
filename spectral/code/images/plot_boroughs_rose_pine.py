@@ -8,7 +8,7 @@ from matplotlib.patches import Patch
 BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
-OUTPUT = BASE_DIR / "nyc_boroughs_rose_pine.png"
+OUTPUT = BASE_DIR / "code" / "results" / "boroughs" / "nyc_boroughs_rose_pine.png"
 
 BOROUGH_COLORS = {
     "Manhattan": "#eb6f92",      # dark rose / love
@@ -56,6 +56,7 @@ def main():
     )
     ax.set_axis_off()
     plt.tight_layout()
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(OUTPUT, dpi=300, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
     print(f"Saved: {OUTPUT}")

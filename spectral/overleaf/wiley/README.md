@@ -7,6 +7,11 @@ Manuscript prepared following the TGIS author guidelines.
 - `references.bib`: bibliography in APA 7 author-date style (apacite), with DOIs and without issue numbers, as TGIS asks.
 - `tables/`: table fragments. They are typeset one per page after the reference list.
 - `figures/`: figure files, named `FigNN-<panel>.png`. Upload them as separate figure files at revision. Multi-panel figures have one file per panel.
+- `cover-letter/`: cover letter for the submission portal.
+
+`tables/` and `figures/` are written by `code/run_all.sh`; do not edit them by hand.
+
+Upload bundle for the portal (main manuscript as one archive): zip `tgis-manuscript.tex`, `tgis-manuscript.pdf`, its `.bbl` (`tectonic -X compile --keep-intermediates`), `references.bib`, `tables/`, and `figures/`.
 
 Document order: title page (running title, authors, affiliations, emails, conflict of interest, acknowledgments, data availability), abstract and keywords, main text, references, tables, figure legends, figures.
 
