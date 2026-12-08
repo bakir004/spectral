@@ -24,7 +24,11 @@ spectral/
 
 ## Data
 
-All inputs are public. Place them in `spectral/data/`:
+All inputs are public. The whole data folder can be downloaded from Google Drive:
+
+https://drive.google.com/drive/folders/1j7f6mE_eB-ofWsE8Pb69IJc0hbwjHt7B?usp=sharing
+
+Place its contents in `spectral/data/`:
 
 ```text
 spectral/data/
