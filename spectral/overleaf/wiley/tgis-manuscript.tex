@@ -2,7 +2,7 @@
 % Layout follows the TGIS author guidelines: 12 pt Times, double spacing,
 % title page with statements, abstract (<=150 words, no citations), 5-6 keywords,
 % APA author-date references, then tables (one per page), figure legends, and figures.
-% Figures are also supplied as separate files in figures/ (FigNN-<panel>.png).
+% Figures are also supplied as separate files in figures/ (figNN<panel>_<name>.png, as in ../images/).
 \documentclass[12pt]{article}
 
 \usepackage[T1]{fontenc}
@@ -264,25 +264,25 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
 %% ---------------------------------------------------------------- Tables
 \clearpage
 \nolinenumbers
-\input{tables/tab_all_day_k_selection.tex}
+\input{tables/tab01_k_selection.tex}
 \clearpage
-\input{tables/tab_all_day_k2_cluster_traffic.tex}
+\input{tables/tab02_k2_cluster_traffic.tex}
 \clearpage
-\input{tables/tab_all_day_k5_business_cluster_support.tex}
+\input{tables/tab03_k5_business_share.tex}
 \clearpage
-\input{tables/tab_all_day_k6_airport_cluster_shares.tex}
+\input{tables/tab04_k6_airport_shares.tex}
 \clearpage
-\input{tables/tab_all_day_k7_south_brooklyn_support.tex}
+\input{tables/tab05_k7_south_brooklyn.tex}
 \clearpage
-\input{tables/tab_all_day_method_comparison.tex}
+\input{tables/tab06_method_comparison.tex}
 \clearpage
-\input{tables/tab_all_day_min_activity_robustness.tex}
+\input{tables/tab07_activity_threshold.tex}
 \clearpage
-\input{tables/tab_temporal_seasonal_stability.tex}
+\input{tables/tab08_time_of_day_and_season.tex}
 \clearpage
-\input{tables/tab_congestion_pricing_comparison.tex}
+\input{tables/tab09_before_congestion_pricing.tex}
 \clearpage
-\input{tables/tab_all_day_distance_corrected.tex}
+\input{tables/tab10_distance_correction.tex}
 
 %% ---------------------------------------------------------------- Figure legends
 \clearpage
@@ -314,7 +314,7 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
 \clearpage
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth]{figures/Fig01-all_day_k_selection.png}
+    \includegraphics[width=\textwidth]{figures/fig01_k_selection.png}
     \caption{Diagnostics for choosing $k$ on the all-day graph. (a) The 15 smallest eigenvalues of the normalized Laplacian. (b) Modularity of the spectral partition, evaluated on $W$. (c) Silhouette of the partition in the row-normalized spectral embedding. The shaded band marks the resolutions $k=4$--$6$ used for the main interpretation. Leaving aside the trivial split at $k=2$, all three diagnostics favour $k=4$: modularity peaks there, the gap after $\lambda_4$ is large, and the silhouette has a local maximum. The very small step from $\lambda_6$ to $\lambda_7$ in (a) indicates that the $k=6$ partition is the least well separated of the main resolutions.}
     \label{fig:k-selection}
 \end{figure}
@@ -324,13 +324,13 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig02-taxi_pickup_dropoff_activity_log_heatmap.png}
+        \includegraphics[width=\textwidth]{figures/fig02a_activity.png}
         \\ Pickup and dropoff activity
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig02-taxi_flow_clusters_all_day_k2_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig02b_clusters_k2.png}
         \\ Spectral clustering, $k=2$
     \end{minipage}
     \caption{Taxi activity and the coarsest spectral split. Left: total pickups and dropoffs per taxi zone in January 2025, on a logarithmic color scale. Right: the $k=2$ spectral partition; gray zones have fewer than 100 trips and are not clustered. Cluster 1 consists of 63 of the 66 active Manhattan zones together with Newark Airport and one Brooklyn zone, so the first split separates the very active Manhattan core from the rest of the city.}
@@ -342,13 +342,13 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig03-taxi_flow_clusters_all_day_k4_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig03a_clusters_k4.png}
         \\ Spectral clustering, $k=4$
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig03-nyc_boroughs_rose_pine.png}
+        \includegraphics[width=\textwidth]{figures/fig03b_boroughs.png}
         \\ Administrative boroughs
     \end{minipage}
     \caption{Comparison between mobility-based spectral clustering and the administrative borough split. The two maps are similar at a coarse scale, but they are not identical. This difference is central to the paper's argument: taxi-flow clustering is not meant to reproduce predefined boroughs, but to expose functional regions induced by observed movement. Gray zones on the left fall below the 100-trip activity threshold. The most visible differences are upper Manhattan, which is grouped with the Bronx (cluster 2), and the Rockaway peninsula, which is grouped with Brooklyn (cluster 1).}
@@ -360,13 +360,13 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig04-taxi_flow_clusters_all_day_k5_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig04a_clusters_k5.png}
         \\ Spectral clustering, $k=5$
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig04-business_share_heatmap.png}
+        \includegraphics[width=\textwidth]{figures/fig04b_business_share.png}
         \\ Business share
     \end{minipage}
     \caption{The $k=5$ partition and commercial land use. Left: the all-day $k=5$ spectral partition; gray zones fall below the activity threshold. Right: business share of each taxi zone, defined as commercial floor area divided by lot area and capped at one (Section~\ref{sec:data}); the gray zone has no PLUTO lots. The new Manhattan cluster at $k=5$ (cluster 4, 42 zones) covers Midtown and lower Manhattan together with northwestern Brooklyn and coincides with the zones of highest business share; cluster 2 (29 zones) contains the rest of Manhattan, from the Upper East and Upper West Sides to Inwood.}
@@ -378,19 +378,19 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig05-all_day_jfk_share_of_airport_rides_by_zone.png}
+        \includegraphics[width=\textwidth]{figures/fig05a_jfk_share.png}
         \\ JFK share
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig05-all_day_lga_share_of_airport_rides_by_zone.png}
+        \includegraphics[width=\textwidth]{figures/fig05b_lga_share.png}
         \\ LaGuardia share
     \end{minipage}
 
     \vspace{0.5em}
 
-    \includegraphics[width=0.66\textwidth]{figures/Fig05-taxi_flow_clusters_all_day_k6_min100.png}
+    \includegraphics[width=0.66\textwidth]{figures/fig05c_clusters_k6.png}
     \\ Spectral clustering, $k=6$
     \caption{Airport orientation and the $k=6$ partition. Top: for each zone, the share of its JFK- and LaGuardia-related trips that involve JFK (left) or LaGuardia (right); gray zones have fewer than 100 such trips. Bottom: the all-day $k=6$ spectral partition, in which cluster 0 contains JFK and cluster 3 contains LaGuardia. The JFK-oriented zones of southeastern Queens and southern Brooklyn largely coincide with cluster 0; Table~\ref{tab:all-day-k6-airport-cluster-shares} quantifies how strongly each cluster is oriented towards the airports.}
     \label{fig:airport-shares}
@@ -401,13 +401,13 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig06-taxi_flow_clusters_all_day_k7_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig06a_clusters_k7.png}
         \\ Spectral clustering, $k=7$
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig06-taxi_flow_clusters_all_day_k8_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig06b_clusters_k8.png}
         \\ Spectral clustering, $k=8$
     \end{minipage}
     \caption{Higher-resolution all-day partitions for $k=7$ (left) and $k=8$ (right); gray zones fall below the activity threshold. At $k=7$, southern Brooklyn separates as cluster 5 (Table~\ref{tab:all-day-k7-south-brooklyn-support}). At $k=8$, a 13-zone cluster around Midtown and the Upper East Side (cluster 7) separates within Manhattan. Colors are assigned independently for each $k$, so equal colors in the two maps do not denote the same region.}
@@ -419,13 +419,13 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig07-taxi_flow_clusters_all_day_k9_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig07a_clusters_k9.png}
         \\ Spectral clustering, $k=9$
     \end{minipage}
     \hfill
     \begin{minipage}{0.48\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig07-taxi_flow_clusters_all_day_k10_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig07b_clusters_k10.png}
         \\ Spectral clustering, $k=10$
     \end{minipage}
     \caption{Very high-resolution all-day partitions for $k=9$ (left) and $k=10$ (right); gray zones fall below the activity threshold. The additional clusters are small and harder to interpret as distinct functional regions, which is why the paper treats these resolutions as overclustering. Colors are assigned independently for each $k$.}
@@ -441,20 +441,20 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \makebox[0.235\textwidth]{\footnotesize 100 rides (reference)}\hfill
     \makebox[0.235\textwidth]{\footnotesize 500 rides}\par\vspace{0.2em}
     \makebox[1.2em]{\rotatebox{90}{$k=4$}}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min20_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min50_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min100_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k4_min500_sensitivity.png}\end{minipage}\par\vspace{0.3em}
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min20.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min50.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min100.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min500.png}\end{minipage}\par\vspace{0.3em}
     \makebox[1.2em]{\rotatebox{90}{$k=5$}}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min20_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min50_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min100_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k5_min500_sensitivity.png}\end{minipage}\par\vspace{0.3em}
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min20.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min50.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min100.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min500.png}\end{minipage}\par\vspace{0.3em}
     \makebox[1.2em]{\rotatebox{90}{$k=6$}}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min20_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min50_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min100_sensitivity.png}\end{minipage}\hfill
-    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/Fig08-taxi_flow_clusters_all_day_k6_min500_sensitivity.png}\end{minipage}\par\vspace{0.5em}
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min20.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min50.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min100.png}\end{minipage}\hfill
+    \begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min500.png}\end{minipage}\par\vspace{0.5em}
     \clusterlegend{6}
     \caption{Sensitivity of the main partitions to the minimum-activity threshold. Rows show $k=4$, 5, and 6; columns show thresholds of 20, 50, 100, and 500 rides. Gray zones fall below the threshold and are not clustered, and the colors in each row are matched to the 100-ride reference partition. Raising the threshold above 100 rides barely changes the partitions; the 200-ride maps, which are equally close to the reference, are omitted. Lowering it lets Staten Island zones enter the graph. At $k=4$ they join the Brooklyn cluster. At $k=5$ they form their own cluster, so the Midtown business cluster no longer separates from the rest of Manhattan. At $k=6$, the least stable resolution, a Staten Island cluster replaces the JFK cluster at 50 rides. Agreement scores for all five thresholds are given in Table~\ref{tab:all-day-min-activity-robustness}.}
     \label{fig:min-activity}
@@ -463,14 +463,14 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
 \clearpage
 \begin{figure}[p]
     \centering
-    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_all_day_k5_min100.png}\\ {\footnotesize January, all day (reference)}\end{minipage}\hfill
-    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_weekday_morning_k5_min100.png}\\ {\footnotesize Weekday morning}\end{minipage}\hfill
-    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_weekday_evening_k5_min100.png}\\ {\footnotesize Weekday evening}\end{minipage}
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09a_january_all_day.png}\\ {\footnotesize January, all day (reference)}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09b_weekday_morning.png}\\ {\footnotesize Weekday morning}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09c_weekday_evening.png}\\ {\footnotesize Weekday evening}\end{minipage}
 
     \vspace{0.6em}
-    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_night_k5_min100.png}\\ {\footnotesize Night}\end{minipage}\hfill
-    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_weekend_k5_min100.png}\\ {\footnotesize Weekend}\end{minipage}\hfill
-    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/Fig09-taxi_flow_clusters_july_all_day_k5_min100.png}\\ {\footnotesize July 2025, all day}\end{minipage}
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09d_night.png}\\ {\footnotesize Night}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09e_weekend.png}\\ {\footnotesize Weekend}\end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09f_july.png}\\ {\footnotesize July 2025, all day}\end{minipage}
     \caption{Spectral partitions with $k=5$ for different trip subsets. Colors are matched to the January all-day reference partition (top left); gray zones fall below the activity threshold within the subset. The partition is nearly unchanged on weekday mornings and evenings and on weekends. At night, the Midtown cluster disappears and its color marks a new cluster of northern Brooklyn, western Queens, and LaGuardia Airport. In July, Staten Island zones pass the threshold and form a cluster with neighbouring Brooklyn zones.}
     \label{fig:temporal-seasonal}
 \end{figure}
@@ -480,13 +480,13 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig10-taxi_flow_clusters_january_2024_k7_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig10a_january_2024_k7.png}
         \\ January 2024, $k=7$
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig10-taxi_flow_clusters_all_day_k7_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig10b_january_2025_k7.png}
         \\ January 2025, $k=7$
     \end{minipage}
     \caption{All-day $k=7$ partitions one year before (left) and during the first month of congestion pricing (right). Colors of the January 2024 partition are matched to the January 2025 partition. In 2024, lower Manhattan and northern and western Brooklyn form one cluster across the East River (pink); in 2025, the same Brooklyn zones form a cluster with central Brooklyn, and lower Manhattan joins the Midtown cluster (light blue).}
@@ -498,13 +498,13 @@ This paper used normalized spectral clustering on an activity-normalized taxi-fl
     \centering
     \begin{minipage}{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig11-taxi_flow_clusters_all_day_k4_min100.png}
+        \includegraphics[width=\textwidth]{figures/fig11a_original_k4.png}
         \\ Original graph $W$, $k=4$
     \end{minipage}
     \hfill
     \begin{minipage}{0.45\textwidth}
         \centering
-        \includegraphics[width=\textwidth]{figures/Fig11-taxi_flow_clusters_all_day_k4_distance_corrected.png}
+        \includegraphics[width=\textwidth]{figures/fig11b_distance_corrected_k4.png}
         \\ Distance-deflated graph $W'$, $k=4$
     \end{minipage}
     \caption{The $k=4$ partition on the original affinity $W$ (left) and on the distance-deflated affinity $W'$ (right). Colors of the right map are matched to the left one; gray zones fall below the activity threshold. With distance removed, upper Manhattan moves from the Bronx cluster (cluster 2) to the Manhattan cluster (cluster 3), and a few eastern Brooklyn and southeastern Queens zones join the Bronx cluster, but most zones keep their cluster (90.4\%).}

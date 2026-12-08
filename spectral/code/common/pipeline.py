@@ -1,15 +1,13 @@
-"""Shared spectral clustering pipeline for the extended analyses.
+"""Shared graph construction and spectral clustering.
 
-Same graph construction and normalized-Laplacian clustering as
-code/images/generate_allday_cluster_images.py, factored out so that the
-comparison, k-selection, time-window, distance-correction and second-month
-scripts all use identical code.
+All figure, table, and number scripts use these functions, so every result in the
+paper comes from the same pipeline: activity-normalized flow graph, 100-trip activity
+threshold, normalized Laplacian, row-normalized eigenvectors, k-means.
 """
 
 from pathlib import Path
 
 import geopandas as gpd
-import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 import numpy as np
@@ -17,10 +15,11 @@ import pandas as pd
 from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import KMeans
 
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
-RESULTS_DIR = BASE_DIR / "code" / "results"
-TABLES_OUTPUT_DIR = BASE_DIR / "code" / "tables" / "outputs"
+RESULTS_DIR = BASE_DIR / "code" / "results"          # intermediate outputs (gitignored)
+IMAGES_DIR = BASE_DIR / "overleaf" / "images"        # figure panels used by the paper
+TABLES_DIR = BASE_DIR / "overleaf" / "tables"        # table fragments used by the paper
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
 ZONE_LOOKUP = DATA_DIR / "taxi_zone_lookup.csv"
 
@@ -37,6 +36,17 @@ COLORS = [
 
 def trips_path(month: str = "2025-01") -> Path:
     return DATA_DIR / f"yellow_tripdata_{month}.parquet"
+
+
+def load_zones_raw():
+    """Taxi zones as stored in the shapefile (a few zones span several rows) and their sorted IDs.
+
+    The all-day cluster maps, the activity map, and the airport maps were drawn from this
+    undissolved version; the clustering itself does not depend on it.
+    """
+    zones = gpd.read_file(ZONES_SHP).to_crs(epsg=4326)
+    location_ids = sorted(zones["LocationID"].astype(int).tolist())
+    return zones, location_ids
 
 
 def load_zones():
@@ -105,6 +115,15 @@ def full_labels(active_mask: np.ndarray, active_labels: np.ndarray) -> np.ndarra
     labels = np.full(len(active_mask), -1, dtype=int)
     labels[active_mask] = active_labels
     return labels
+
+
+def all_day_labels(n_clusters: int, min_activity: int = MIN_ACTIVITY) -> pd.DataFrame:
+    """All-day January 2025 partition: one row per zone with cluster (-1 below threshold) and activity."""
+    _, location_ids = load_zones()
+    _, activity, W = normalized_shared_flow(flow_matrix(load_trips(), location_ids))
+    active = activity >= min_activity
+    labels = full_labels(active, spectral_cluster(W[np.ix_(active, active)], n_clusters))
+    return pd.DataFrame({"LocationID": location_ids, "cluster": labels, "activity": activity})
 
 
 def modularity(W: np.ndarray, labels: np.ndarray) -> float:

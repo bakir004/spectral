@@ -1,11 +1,11 @@
-"""Random-seed robustness table for all-day spectral clustering.
+"""Random-seed robustness of the all-day partitions (Section "Random initialization").
 
 This script uses the same all-day taxi-flow graph and normalized-Laplacian
-spectral clustering pipeline as code/images/generate_allday_cluster_images.py.
+spectral clustering pipeline as the rest of the paper.
 It varies only the random seed used by the final k-means step, then compares the
 resulting partitions with pairwise ARI and NMI.
 
-Outputs are written to code/tables/outputs/.
+Prints the pairwise ARI/NMI quoted in the text; also writes them to code/results/numbers/.
 """
 
 from argparse import ArgumentParser
@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 DATA_DIR = BASE_DIR / "data"
 TRIPS_PARQUET = DATA_DIR / "yellow_tripdata_2025-01.parquet"
 ZONES_SHP = DATA_DIR / "taxi_zones" / "taxi_zones.shp"
-OUTPUT_DIR = Path(__file__).resolve().parent / "outputs"
+OUTPUT_DIR = BASE_DIR / "code" / "results" / "numbers"
 OUTPUT_CSV = OUTPUT_DIR / "all_day_random_seed_robustness.csv"
 OUTPUT_TEX = OUTPUT_DIR / "tab_all_day_random_seed_robustness.tex"
 
@@ -32,7 +32,7 @@ KMEANS_N_INIT = 50
 
 
 def build_normalized_shared_flow(trips: pd.DataFrame, location_ids: list[int]):
-    """Build the same normalized shared-flow affinity matrix as the image script."""
+    """Build the same normalized shared-flow affinity matrix as the other scripts."""
     id_to_idx = {loc_id: idx for idx, loc_id in enumerate(location_ids)}
     n = len(location_ids)
 
@@ -148,7 +148,7 @@ def main() -> None:
     k_values = sorted(args.k)
 
     print("Loading taxi zone IDs...")
-    # Use pyogrio/fiona through geopandas only to match the image script's source of zone IDs.
+    # Use pyogrio/fiona through geopandas only as in the other scripts.
     import geopandas as gpd
     zones_base = gpd.read_file(ZONES_SHP)
     location_ids = sorted(zones_base["LocationID"].astype(int).tolist())

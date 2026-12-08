@@ -6,7 +6,7 @@ Manuscript prepared following the TGIS author guidelines.
 - `tgis-manuscript-nolines.tex` / `tgis-manuscript-nolines.pdf`: the same document without line numbers. The `.tex` file only sets a flag and inputs `tgis-manuscript.tex`.
 - `references.bib`: bibliography in APA 7 author-date style (apacite), with DOIs and without issue numbers, as TGIS asks.
 - `tables/`: table fragments. They are typeset one per page after the reference list.
-- `figures/`: figure files, named `FigNN-<panel>.png`. Upload them as separate figure files at revision. Multi-panel figures have one file per panel.
+- `figures/`: figure files, named like the paper's `images/` (`fig04a_clusters_k5.png` is Figure 4, panel a). Upload them as separate figure files at revision.
 - `cover-letter/`: cover letter for the submission portal.
 
 `tables/` and `figures/` are written by `code/run_all.sh`; do not edit them by hand.

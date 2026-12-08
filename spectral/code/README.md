@@ -1,41 +1,65 @@
 # Reproducibility code
 
-Run everything with `bash code/run_all.sh` from the `spectral/` folder (see the top-level README for data and setup). The scripts can also be run one by one in the order used by `run_all.sh`; later scripts read outputs of earlier ones from `results/`.
+`bash code/run_all.sh` (from the `spectral/` folder) regenerates every figure, table, and number of the paper from the raw data. See the top-level README for data and setup.
 
-`pipeline.py` holds the shared graph construction (activity-normalized flow graph, 100-trip activity threshold) and normalized spectral clustering (row-normalized eigenvectors, k-means with 50 initializations, random state 42).
+The code mirrors the paper: one script per figure, one per table, and one per group of numbers quoted in the text. Each script can also be run on its own, e.g. `python code/figures/fig04_k5_and_business_share.py`.
+
+```text
+code/
+  figures/figNN_*.py   ->  overleaf/images/figNN<panel>_<name>.png
+  tables/tabNN_*.py    ->  overleaf/tables/tabNN_<name>.tex
+  numbers/*.py         ->  numbers quoted in the text (printed)
+  common/              shared code used by all scripts
+  paper_diff/          marked-up PDF of the paper against an earlier version
+```
 
 ## Figures
 
-| Paper | Script | Output in `results/` |
+| Figure | Script | Panels in `overleaf/images/` |
 |---|---|---|
-| Fig. 1 k-selection diagnostics, Table 1 | `images/plot_k_selection.py` | `k_selection/` |
-| Fig. 2 left, activity heatmap | `images/plot_taxi_activity_log_heatmap.py` | `taxi_activity_analysis/` |
-| Fig. 2 right, 3 left, 4 left, 5 bottom, 6, 7 (k = 2...10 maps) | `images/generate_allday_cluster_images.py` | `all_day_k*_clusters_min100/` |
-| Fig. 3 right, borough map | `images/plot_boroughs_rose_pine.py` | `boroughs/` |
-| Fig. 4 right, business share | `images/plot_pluto_landuse.py` | `pluto_landuse_analysis/` |
-| Fig. 5 top, JFK and LaGuardia shares | `images/analyze_allday_k7_airport_ratios_all_zones.py`, then `images/plot_allday_airport_volume_dependence_dominance.py` | `all_day_k7_clusters_min100/` |
-| Fig. 8 activity-threshold maps | `images/generate_allday_min_activity_sensitivity_images.py` | `all_day_k*_clusters_min*/…_sensitivity.png` |
-| Fig. 9 time-of-day and July maps, Table 8 | `images/generate_temporal_seasonal_clusters.py` | `temporal_seasonal/` |
-| Fig. 10 January 2024 map, Table 9 | `tables/table_congestion_pricing_comparison.py` | `congestion_pricing/` |
-| Fig. 11 distance-corrected map, Table 10 | `tables/table_all_day_distance_corrected.py` | `distance_corrected/` |
+| 1 | `fig01_k_selection.py` | `fig01_k_selection` |
+| 2 | `fig02_activity_and_k2.py` | `fig02a_activity`, `fig02b_clusters_k2` |
+| 3 | `fig03_k4_and_boroughs.py` | `fig03a_clusters_k4`, `fig03b_boroughs` |
+| 4 | `fig04_k5_and_business_share.py` | `fig04a_clusters_k5`, `fig04b_business_share` |
+| 5 | `fig05_airports_and_k6.py` | `fig05a_jfk_share`, `fig05b_lga_share`, `fig05c_clusters_k6` |
+| 6 | `fig06_clusters_k7_k8.py` | `fig06a_clusters_k7`, `fig06b_clusters_k8` |
+| 7 | `fig07_clusters_k9_k10.py` | `fig07a_clusters_k9`, `fig07b_clusters_k10` |
+| 8 | `fig08_activity_threshold.py` | `fig08_k{4,5,6}_min{20,50,100,500}` |
+| 9 | `fig09_time_of_day_and_season.py` | `fig09a_january_all_day` … `fig09f_july` |
+| 10 | `fig10_before_congestion_pricing.py` | `fig10a_january_2024_k7`, `fig10b_january_2025_k7` |
+| 11 | `fig11_distance_correction.py` | `fig11a_original_k4`, `fig11b_distance_corrected_k4` |
 
-## Tables and in-text numbers
+## Tables
 
-Table scripts write CSV and LaTeX to `tables/outputs/`; `run_all.sh` copies the LaTeX into `overleaf/tables/`.
-
-| Paper | Script |
+| Table | Script and output in `overleaf/tables/` |
 |---|---|
-| Table 2, k = 2 cluster traffic | `tables/table_all_day_k2_cluster_traffic.py` |
-| ARI/NMI of the k = 4 partition against boroughs | `tables/calculate_all_day_k4_borough_ari_nmi.py` |
-| Table 3, business share of the k = 5 clusters | `tables/table_all_day_k5_business_cluster_support.py` |
-| Table 4, airport ride shares of the k = 6 clusters | `tables/table_all_day_k6_airport_cluster_shares.py` |
-| Table 5, southern Brooklyn k = 7 cluster | `tables/table_all_day_k7_south_brooklyn_support.py` |
-| Table 6, comparison with baselines | `tables/table_all_day_method_comparison.py` |
-| Table 7, activity-threshold robustness | `tables/table_all_day_min_activity_robustness.py` |
-| Random-seed robustness (reported in the text) | `tables/table_all_day_random_seed_robustness.py` |
-| Share of January 2025 trips charged the congestion fee | printed by `tables/table_congestion_pricing_comparison.py` |
-| Distance-decay exponent and fit | printed by `tables/table_all_day_distance_corrected.py` |
-| Cross-river Brooklyn zones, 2024 vs 2025 (activity growth, shares) | `tables/numbers_congestion_pricing_brooklyn.py` |
+| 1 | `tab01_k_selection` |
+| 2 | `tab02_k2_cluster_traffic` |
+| 3 | `tab03_k5_business_share` |
+| 4 | `tab04_k6_airport_shares` |
+| 5 | `tab05_k7_south_brooklyn` |
+| 6 | `tab06_method_comparison` |
+| 7 | `tab07_activity_threshold` |
+| 8 | `tab08_time_of_day_and_season` |
+| 9 | `tab09_before_congestion_pricing` |
+| 10 | `tab10_distance_correction` (also prints the distance-decay exponent and fit quoted in the text) |
+
+## Numbers in the text
+
+| Script | Numbers |
+|---|---|
+| `numbers/data_summary.py` | trips, inter-zone trips, and active zones per month; share of trips charged the congestion fee |
+| `numbers/borough_agreement_k4.py` | ARI and NMI of the k = 4 partition against the borough map |
+| `numbers/random_seed_robustness.py` | pairwise ARI/NMI over 100 k-means seeds |
+| `numbers/cross_river_brooklyn.py` | activity growth and trip shares of the cross-river Brooklyn zones, 2024 vs 2025 |
+
+## Shared code (`common/`)
+
+- `pipeline.py`: data loading, flow graph, activity normalization, spectral clustering, scores, generic cluster map, LaTeX table writer.
+- `maps.py`: the all-day cluster maps and the colorbar maps.
+- `analyses.py`: analyses used by both a figure and a table (k selection, time of day, January 2024, distance correction).
+- `landuse.py`: PLUTO land use per taxi zone (cached in `code/results/`).
+- `airports.py`: JFK and LaGuardia rides per taxi zone.
 
 ## Paper diff
 

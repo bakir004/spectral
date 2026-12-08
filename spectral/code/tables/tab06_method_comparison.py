@@ -1,4 +1,4 @@
-"""Compare the spectral partition with baseline partitions of the same zones.
+"""Table 6: comparison of the spectral partition with baseline partitions of the same zones.
 
 Methods (all on the 230 zones passing the 100-trip activity threshold):
   - Spectral (W):   the paper's pipeline on the activity-normalized graph W.
@@ -8,6 +8,7 @@ Methods (all on the 230 zones passing the 100-trip activity threshold):
 
 Each partition is scored by modularity Q and normalized cut on W, and by
 ARI/NMI against borough labels and against the spectral (W) partition.
+Writes overleaf/tables/tab06_method_comparison.tex.
 """
 
 import sys
@@ -20,11 +21,10 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import pipeline as p  # noqa: E402
+from common import pipeline as p  # noqa: E402
 
 K_VALUES = [4, 5, 6]
-OUTPUT_CSV = p.TABLES_OUTPUT_DIR / "table_all_day_method_comparison.csv"
-OUTPUT_TEX = p.TABLES_OUTPUT_DIR / "tab_all_day_method_comparison.tex"
+OUTPUT_TEX = p.TABLES_DIR / "tab06_method_comparison.tex"
 
 
 def louvain_labels(W: np.ndarray, resolution: float) -> np.ndarray:
@@ -59,7 +59,7 @@ def score(name, k, labels, W, boroughs, reference):
 
 
 def main():
-    p.TABLES_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    p.TABLES_DIR.mkdir(parents=True, exist_ok=True)
     zones, location_ids = p.load_zones()
     A, activity, W = p.normalized_shared_flow(p.flow_matrix(p.load_trips(), location_ids))
     active = activity >= p.MIN_ACTIVITY
@@ -86,7 +86,6 @@ def main():
     rows.append(score("Louvain on $W$, resolution 1", k_default, louvain_default, W_active, boroughs, p.spectral_cluster(W_active, k_default)) | {"resolution": 1.0})
 
     table = pd.DataFrame(rows)
-    table.to_csv(OUTPUT_CSV, index=False)
     print(table.to_string(index=False))
 
     tex_rows = []
@@ -109,7 +108,7 @@ def main():
         tex_rows,
         size="scriptsize",
     )
-    print(f"Saved: {OUTPUT_CSV}\nSaved: {OUTPUT_TEX}")
+    print(f"Saved: {OUTPUT_TEX}")
 
 
 if __name__ == "__main__":

@@ -9,15 +9,16 @@ Every figure, table, and number in the paper can be regenerated from the public 
 ```text
 spectral/
   code/
-    pipeline.py      # graph construction and spectral clustering shared by the scripts
-    images/          # one script per figure (some also write a table)
-    tables/          # one script per table, plus in-text numbers
-    run_all.sh       # runs everything in order and copies outputs into overleaf/
+    figures/         # one script per figure:  figNN_*.py -> overleaf/images/figNN*.png
+    tables/          # one script per table:   tabNN_*.py -> overleaf/tables/tabNN_*.tex
+    numbers/         # numbers quoted in the text
+    common/          # shared graph construction, spectral clustering, and map drawing
+    run_all.sh       # runs everything and compiles the manuscripts
     requirements.txt
   data/              # raw input data (not in git, see below)
   overleaf/
     sn-article.tex   # paper (Springer Nature template), compiled to sn-article.pdf
-    images/ tables/  # figures and tables used by the paper, written by run_all.sh
+    images/ tables/  # figures and tables used by the paper, written by the code
     wiley/           # Transactions in GIS (Wiley) submission version and cover letter
 ```
 
@@ -47,6 +48,6 @@ python3 -m venv .venv && .venv/bin/pip install -r code/requirements.txt
 PYTHON=.venv/bin/python bash code/run_all.sh
 ```
 
-`run_all.sh` writes intermediate outputs to `code/results/` and `code/tables/outputs/` (both gitignored), copies the paper's figures and tables into `overleaf/images/`, `overleaf/tables/`, and `overleaf/wiley/`, and compiles the manuscripts if [tectonic](https://tectonic-typesetting.github.io) is installed. Otherwise, upload `spectral/overleaf/` to Overleaf. The whole run takes a few minutes.
+`run_all.sh` writes every figure to `overleaf/images/` and every table to `overleaf/tables/` under the names the manuscripts use, prints the numbers quoted in the text, copies the figures and tables into `overleaf/wiley/`, and compiles the manuscripts if [tectonic](https://tectonic-typesetting.github.io) is installed. Otherwise, upload `spectral/overleaf/` to Overleaf. The whole run takes a few minutes. See `spectral/code/README.md` for which script produces which figure, table, and number.
 
 Tested with Python 3.12 and the versions pinned in `code/requirements.txt`.
