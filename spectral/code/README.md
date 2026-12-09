@@ -1,8 +1,8 @@
 # Reproducibility code
 
-`bash code/run_all.sh` (from the `spectral/` folder) regenerates every figure, table, and number of the paper from the raw data. See the top-level README for data and setup.
+Scripts that regenerate every figure, table, and number of the paper from the raw data. The data must first be placed in `spectral/data/` (see `data/README.md`). Dependencies are pinned in `requirements.txt`; `run_all.sh` runs all scripts in order.
 
-The code mirrors the paper: one script per figure, one per table, and one per group of numbers quoted in the text. Each script can also be run on its own, e.g. `python code/figures/fig04_k5_and_business_share.py`.
+The code mirrors the paper: one script per figure, one per table, and one per group of numbers quoted in the text. Each script can also be run on its own.
 
 ```text
 code/
@@ -10,7 +10,7 @@ code/
   tables/tabNN_*.py    ->  overleaf/tables/tabNN_<name>.tex
   numbers/*.py         ->  numbers quoted in the text (printed)
   common/              shared code used by all scripts
-  paper_diff/          marked-up PDF of the paper against an earlier version
+  paper_diff/          script for a marked-up diff of the manuscript against an earlier version
 ```
 
 ## Figures
@@ -60,7 +60,3 @@ code/
 - `analyses.py`: analyses used by both a figure and a table (k selection, time of day, January 2024, distance correction).
 - `landuse.py`: PLUTO land use per taxi zone (cached in `code/results/`).
 - `airports.py`: JFK and LaGuardia rides per taxi zone.
-
-## Paper diff
-
-`paper_diff/make_diff.sh <git-ref> <output.pdf>` builds a marked-up PDF of `overleaf/sn-article.tex` against an earlier version (needs `latexdiff` and `latexmk`). TGIS asks for such a marked version at revision.

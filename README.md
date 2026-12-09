@@ -1,57 +1,55 @@
-# Functional regions of New York City from taxi flows
+# Functional regions of New York City from taxi flows: a multi-resolution spectral clustering analysis
 
-Code and manuscript for *Functional regions of New York City from taxi flows: a multi-resolution spectral clustering analysis* (Bakir Činjarević, Kenan Šehić).
+Code and manuscript for the paper submitted to *Transactions in GIS* (Wiley).
 
-Every figure, table, and number in the paper can be regenerated from the public raw data with one script.
+**Authors**
 
-## Layout
+- Bakir Činjarević (corresponding author), bcinjarevi1@etf.unsa.ba, ORCID [0009-0001-9108-7134](https://orcid.org/0009-0001-9108-7134)
+- Kenan Šehić, ksehic@etf.unsa.ba
+
+Department of Computing and Informatics, Faculty of Electrical Engineering, University of Sarajevo, Sarajevo, Bosnia and Herzegovina
+
+## Abstract
+
+Cities are usually described through administrative boundaries, but everyday movement may follow different functional patterns. This paper builds an activity-normalized flow graph from 3.5 million New York City yellow taxi trips in January 2025, the first month of congestion pricing in Manhattan, and partitions its taxi zones with normalized spectral clustering at several resolutions. A four-cluster partition, favoured by modularity, eigengap, and silhouette diagnostics, agrees closely but not exactly with the borough map (adjusted Rand index 0.79). Finer partitions reveal a Midtown business core, a JFK airport catchment, and a southern Brooklyn region, each supported by land-use or trip data. The coarse structure is stable across initializations, activity thresholds, times of day, a distance correction, and a comparison with January 2024, while the finer structure is not: before congestion pricing, northern and western Brooklyn clustered with lower Manhattan across the East River, and in 2025 with central Brooklyn.
+
+**Keywords:** spectral clustering, graph Laplacian, urban mobility, taxi trip data, functional regions, community detection
+
+## Repository layout
 
 ```text
 spectral/
   code/
-    figures/         # one script per figure:  figNN_*.py -> overleaf/images/figNN*.png
-    tables/          # one script per table:   tabNN_*.py -> overleaf/tables/tabNN_*.tex
-    numbers/         # numbers quoted in the text
-    common/          # shared graph construction, spectral clustering, and map drawing
-    run_all.sh       # runs everything and compiles the manuscripts
-    requirements.txt
-  data/              # raw input data (not in git, see below)
+    figures/         one script per figure:  figNN_*.py -> overleaf/images/figNN*.png
+    tables/          one script per table:   tabNN_*.py -> overleaf/tables/tabNN_*.tex
+    numbers/         numbers quoted in the text
+    common/          shared graph construction, spectral clustering, and map drawing
+    run_all.sh       runs all scripts in order
+    requirements.txt pinned Python dependencies (tested with Python 3.12)
+  data/              raw input data, not included (see data/README.md)
   overleaf/
-    sn-article.tex   # paper (Springer Nature template), compiled to sn-article.pdf
-    images/ tables/  # figures and tables used by the paper, written by the code
-    wiley/           # Transactions in GIS (Wiley) submission version and cover letter
+    sn-article.tex   manuscript source
+    images/ tables/  figures and tables of the paper, written by the code
+    wiley/           Transactions in GIS version of the manuscript
 ```
 
 ## Data
 
-All inputs are public. The whole data folder can be downloaded from Google Drive:
+The data is not included in this repository. All inputs are public and are published by the New York City Taxi and Limousine Commission (trip records, taxi-zone shapefile and lookup table) and the New York City Department of City Planning (PLUTO). See [`spectral/data/README.md`](spectral/data/README.md) for the list of files, where to download them, and where to put them.
 
-https://drive.google.com/drive/folders/1j7f6mE_eB-ofWsE8Pb69IJc0hbwjHt7B?usp=sharing
+## Code
 
-Place its contents in `spectral/data/` (see `spectral/data/README.md` for a step-by-step guide):
+Every figure, table, and number in the paper is produced by a script in `spectral/code/`. Scripts are numbered like the figures and tables they produce, and `run_all.sh` runs all of them. See [`spectral/code/README.md`](spectral/code/README.md) for which script produces which figure, table, and number.
 
-```text
-spectral/data/
-  yellow_tripdata_2025-01.parquet   # main analysis
-  yellow_tripdata_2025-07.parquet   # seasonal check
-  yellow_tripdata_2024-01.parquet   # before congestion pricing
-  taxi_zone_lookup.csv
-  taxi_zones/taxi_zones.shp (+ .shx .dbf .prj .cpg)
-  nyc_pluto_26v1_csv/pluto_26v1.csv
+## Citation
+
+The paper is under review. Until it is published, please cite it as:
+
+```bibtex
+@unpublished{cinjarevic_sehic_taxi_regions,
+  author = {\v{C}injarevi\'{c}, Bakir and \v{S}ehi\'{c}, Kenan},
+  title  = {Functional regions of {New York City} from taxi flows: a multi-resolution spectral clustering analysis},
+  note   = {Submitted to Transactions in GIS},
+  year   = {2026}
+}
 ```
-
-- Trip records, taxi-zone shapefile, and lookup table: NYC Taxi and Limousine Commission, https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page. The monthly files can also be fetched directly, e.g. `https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2025-01.parquet`.
-- PLUTO 26v1: NYC Department of City Planning, https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page.
-
-## Reproducing the paper
-
-From the `spectral/` folder:
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r code/requirements.txt
-PYTHON=.venv/bin/python bash code/run_all.sh
-```
-
-`run_all.sh` writes every figure to `overleaf/images/` and every table to `overleaf/tables/` under the names the manuscripts use, prints the numbers quoted in the text, copies the figures and tables into `overleaf/wiley/`, and compiles the manuscripts if [tectonic](https://tectonic-typesetting.github.io) is installed. Otherwise, upload `spectral/overleaf/` to Overleaf. The whole run takes a few minutes. See `spectral/code/README.md` for which script produces which figure, table, and number.
-
-Tested with Python 3.12 and the versions pinned in `code/requirements.txt`.
