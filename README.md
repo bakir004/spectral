@@ -53,3 +53,7 @@ The paper is under review. Until it is published, please cite it as:
   year   = {2026}
 }
 ```
+
+## License
+
+Released under the [MIT License](LICENSE).
