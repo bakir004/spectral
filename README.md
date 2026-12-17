@@ -1,6 +1,6 @@
-# Functional regions of New York City from taxi flows: a multi-resolution spectral clustering analysis
+# Functional regions of New York City before and during congestion pricing: spectral clustering of taxi flows
 
-Code and manuscript for the paper submitted to *Transactions in GIS* (Wiley).
+Code and manuscript for the paper submitted to the *International Journal of Modern Physics C* (World Scientific).
 
 **Authors**
 
@@ -11,9 +11,9 @@ Department of Computing and Informatics, Faculty of Electrical Engineering, Univ
 
 ## Abstract
 
-Cities are usually described through administrative boundaries, but everyday movement may follow different functional patterns. This paper builds an activity-normalized flow graph from 3.5 million New York City yellow taxi trips in January 2025, the first month of congestion pricing in Manhattan, and partitions its taxi zones with normalized spectral clustering at several resolutions. A four-cluster partition, favoured by modularity, eigengap, and silhouette diagnostics, agrees closely but not exactly with the borough map (adjusted Rand index 0.79). Finer partitions reveal a Midtown business core, a JFK airport catchment, and a southern Brooklyn region, each supported by land-use or trip data. The coarse structure is stable across initializations, activity thresholds, times of day, a distance correction, and a comparison with January 2024, while the finer structure is not: before congestion pricing, northern and western Brooklyn clustered with lower Manhattan across the East River, and in 2025 with central Brooklyn.
+Regions derived from human mobility are known to resemble administrative units, also for New York City taxi trips. We take this as a starting point and ask which parts of the regional structure change with policy and with the time of day, and whether the structure survives once geographic distance is removed. Taxi zones are partitioned by normalized spectral clustering of an activity-normalized flow graph of 3.3 million yellow-taxi trips in January 2025, the first month of congestion pricing in Manhattan, and the result is compared with January 2024. In 2024, northern and western Brooklyn formed one region with lower Manhattan across the East River. In 2025, the same zones joined central Brooklyn, as their share of trips to lower Manhattan fell from 29.9% to 26.8% and their share of trips within Brooklyn nearly doubled. At night, the Midtown business region disappears and a region joining northern Brooklyn, western Queens, and LaGuardia Airport forms across the borough boundary. After a fitted gravity-type distance decay is divided out of the flows, 90.4% of zones keep their four-region assignment, whose agreement with the borough map is high but not exact (adjusted Rand index 0.79).
 
-**Keywords:** spectral clustering, graph Laplacian, urban mobility, taxi trip data, functional regions, community detection
+**Keywords:** spectral clustering; urban mobility networks; functional regions; congestion pricing; taxi trips
 
 ## Repository layout
 
@@ -24,6 +24,7 @@ spectral/
     tables/          one script per table:   tabNN_*.py -> overleaf/tables/tabNN_*.tex
     numbers/         numbers quoted in the text
     common/          shared graph construction, spectral clustering, and map drawing
+    ijmpc_tables.py  tables in the layout of the IJMPC class
     run_all.sh       runs all scripts in order
     requirements.txt pinned Python dependencies (tested with Python 3.12)
   data/              raw input data, not included (see data/README.md)
@@ -31,6 +32,7 @@ spectral/
     sn-article.tex   manuscript source
     images/ tables/  figures and tables of the paper, written by the code
     wiley/           Transactions in GIS version of the manuscript
+    ijmpc/           International Journal of Modern Physics C version of the manuscript
 ```
 
 ## Data
@@ -48,8 +50,8 @@ The paper is under review. Until it is published, please cite it as:
 ```bibtex
 @unpublished{cinjarevic_sehic_taxi_regions,
   author = {\v{C}injarevi\'{c}, Bakir and \v{S}ehi\'{c}, Kenan},
-  title  = {Functional regions of {New York City} from taxi flows: a multi-resolution spectral clustering analysis},
-  note   = {Submitted to Transactions in GIS},
+  title  = {Functional regions of {New York City} before and during congestion pricing: spectral clustering of taxi flows},
+  note   = {Submitted to International Journal of Modern Physics C},
   year   = {2026}
 }
 ```

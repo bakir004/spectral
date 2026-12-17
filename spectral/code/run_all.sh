@@ -8,7 +8,8 @@
 #   code/figures/figNN_*.py  ->  overleaf/images/figNN*.png      (one script per figure)
 #   code/tables/tabNN_*.py   ->  overleaf/tables/tabNN_*.tex     (one script per table)
 #   code/numbers/*.py        ->  numbers quoted in the text, printed to the log
-# The Wiley version (overleaf/wiley/) gets copies of the same files under the same names.
+# The Wiley (overleaf/wiley/) and IJMPC (overleaf/ijmpc/) versions get copies of the same files;
+# for IJMPC, code/ijmpc_tables.py rewrites the tables into the ws-ijmpc class layout.
 # If tectonic is installed, both manuscripts are compiled at the end.
 set -euo pipefail
 
@@ -34,9 +35,16 @@ rm -f overleaf/wiley/figures/*.png overleaf/wiley/tables/*.tex
 cp overleaf/images/*.png overleaf/wiley/figures/
 cp overleaf/tables/*.tex overleaf/wiley/tables/
 
+# IJMPC version: same figure files; tables rewritten for the ws-ijmpc class.
+mkdir -p overleaf/ijmpc/figures
+rm -f overleaf/ijmpc/figures/*.png
+cp overleaf/images/*.png overleaf/ijmpc/figures/
+run code/ijmpc_tables.py
+
 if command -v tectonic >/dev/null; then
   echo; echo "=== Compiling manuscripts"
   (cd overleaf && tectonic -X compile sn-article.tex)
   (cd overleaf/wiley && tectonic -X compile tgis-manuscript.tex && tectonic -X compile tgis-manuscript-nolines.tex)
+  (cd overleaf/ijmpc && tectonic -X compile ijmpc-manuscript.tex)
 fi
 echo; echo "Done."

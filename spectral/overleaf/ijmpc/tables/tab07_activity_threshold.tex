@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\tbl{Sensitivity of all-day clustering to the minimum-activity threshold. Each threshold is compared with the reference threshold of 100 rides on zones active under both thresholds. Matched zones is the share of these zones that are assigned to the corresponding reference cluster after the clusters of the two partitions are paired one-to-one by optimal (Hungarian) matching.}
+{\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & Min activity & Common zones & ARI & NMI & Matched zones \\
+\midrule
+4 & 20 & 230 & 0.8133 & 0.8365 & 92.6\% \\
+4 & 50 & 230 & 0.9277 & 0.9369 & 97.4\% \\
+4 & 100 & 230 & 1.0000 & 1.0000 & 100.0\% \\
+4 & 200 & 223 & 1.0000 & 1.0000 & 100.0\% \\
+4 & 500 & 206 & 1.0000 & 1.0000 & 100.0\% \\
+\midrule
+5 & 20 & 230 & 0.7116 & 0.7377 & 80.4\% \\
+5 & 50 & 230 & 0.7553 & 0.7734 & 82.2\% \\
+5 & 100 & 230 & 1.0000 & 1.0000 & 100.0\% \\
+5 & 200 & 223 & 0.9671 & 0.9592 & 98.7\% \\
+5 & 500 & 206 & 0.9903 & 0.9861 & 99.5\% \\
+\midrule
+6 & 20 & 230 & 0.5411 & 0.6814 & 60.4\% \\
+6 & 50 & 230 & 0.7208 & 0.8118 & 80.4\% \\
+6 & 100 & 230 & 1.0000 & 1.0000 & 100.0\% \\
+6 & 200 & 223 & 0.9430 & 0.9494 & 97.8\% \\
+6 & 500 & 206 & 0.8900 & 0.9026 & 95.1\% \\
+\botrule
+\end{tabular}}\label{tab:all-day-min-activity-robustness}
+\end{table}

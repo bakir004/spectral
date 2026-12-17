@@ -9,6 +9,7 @@ code/
   figures/figNN_*.py   ->  overleaf/images/figNN<panel>_<name>.png
   tables/tabNN_*.py    ->  overleaf/tables/tabNN_<name>.tex
   numbers/*.py         ->  numbers quoted in the text (printed)
+  ijmpc_tables.py      ->  overleaf/ijmpc/tables/ (the tables in the IJMPC class layout)
   common/              shared code used by all scripts
   paper_diff/          script for a marked-up diff of the manuscript against an earlier version
 ```
