@@ -154,7 +154,7 @@ This section establishes the reference partitions against which the changes in S
 Figure~\ref{fig:k-selection} and Table~\ref{tab:all-day-k-selection} report three standard diagnostics on the 230 active zones: the smallest eigenvalues of $L_{\mathrm{sym}}$, the weighted modularity $Q$\cite{newman2006modularity} of the resulting partition on $W$, and the silhouette of the partition in the spectral embedding. Leaving aside the trivial split at $k=2$, all three diagnostics favor $k=4$, and all three weaken beyond $k=7$. The almost equal $\lambda_6$ and $\lambda_7$ mark $k=6$ as the least well-separated of the main resolutions. The paper therefore treats $k=4$ as the primary resolution and $k=5$ and $k=6$ as refinements of it.
 
 \begin{figure}[!htbp]
-\centerline{\includegraphics[width=\textwidth]{figures/fig01_k_selection.png}}
+\centerline{\includegraphics[width=\textwidth]{figures/fig01_k_selection}}
 \caption{Diagnostics for choosing $k$ on the all-day graph. (a) The 15 smallest eigenvalues of the normalized Laplacian. (b) Modularity of the spectral partition, evaluated on $W$. (c) Silhouette of the partition in the row-normalized spectral embedding. The shaded band marks the resolutions $k=4$--$6$ used for the main interpretation. Leaving aside the trivial split at $k=2$, all three diagnostics favor $k=4$. The very small step from $\lambda_6$ to $\lambda_7$ indicates that $k=6$ is the least well separated of the main resolutions.}
 \label{fig:k-selection}
 \alttext{Three line plots against the number of clusters k: the smallest Laplacian eigenvalues, modularity, and silhouette, all favoring k equal to four.}
@@ -169,10 +169,10 @@ Figure~\ref{fig:taxi-activity-k2} shows the coarsest split next to total taxi ac
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig02a_activity.png}\panel{Pickup and dropoff activity}
+\includegraphics[width=\textwidth]{figures/fig02a_activity}\panel{Pickup and dropoff activity}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig02b_clusters_k2.png}\panel{Spectral clustering, $k=2$}
+\includegraphics[width=\textwidth]{figures/fig02b_clusters_k2}\panel{Spectral clustering, $k=2$}
 \end{minipage}
 \caption{Taxi activity and the coarsest spectral split. Left: total pickups and dropoffs per taxi zone in January 2025, on a logarithmic color scale. Right: the $k=2$ spectral partition; gray zones have fewer than 100 trips and are not clustered. Cluster 1 consists of 63 of the 66 active Manhattan zones together with Newark Airport and one Brooklyn zone.}
 \label{fig:taxi-activity-k2}
@@ -186,10 +186,10 @@ Figure~\ref{fig:taxi-k4-boroughs} compares the $k=4$ partition with the boroughs
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig03a_clusters_k4.png}\panel{Spectral clustering, $k=4$}
+\includegraphics[width=\textwidth]{figures/fig03a_clusters_k4}\panel{Spectral clustering, $k=4$}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig03b_boroughs.png}\panel{Administrative boroughs}
+\includegraphics[width=\textwidth]{figures/fig03b_boroughs}\panel{Administrative boroughs}
 \end{minipage}
 \caption{The $k=4$ spectral partition and the administrative boroughs. The two maps are similar at a coarse scale but not identical. Gray zones on the left fall below the 100-trip activity threshold. The most visible differences are upper Manhattan, grouped with the Bronx (cluster 2), and the Rockaway peninsula, grouped with Brooklyn (cluster 1).}
 \label{fig:taxi-k4-boroughs}
@@ -203,10 +203,10 @@ Each partition is computed independently from the full graph for its value of $k
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig04a_clusters_k5.png}\panel{Spectral clustering, $k=5$}
+\includegraphics[width=\textwidth]{figures/fig04a_clusters_k5}\panel{Spectral clustering, $k=5$}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig04b_business_share.png}\panel{Business share}
+\includegraphics[width=\textwidth]{figures/fig04b_business_share}\panel{Business share}
 \end{minipage}
 \caption{The $k=5$ partition and commercial land use. Left: the all-day $k=5$ partition; gray zones fall below the activity threshold. Right: business share of each taxi zone (commercial floor area divided by lot area, capped at one); the gray zone has no PLUTO lots. The new Manhattan cluster (cluster 4, 42 zones) covers Midtown and lower Manhattan together with northwestern Brooklyn and coincides with the zones of highest business share.}
 \label{fig:business-area}
@@ -220,14 +220,14 @@ At $k=6$ (Fig.~\ref{fig:airport-shares}), airport-oriented regions separate. Tab
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig05a_jfk_share.png}\panel{JFK share}
+\includegraphics[width=\textwidth]{figures/fig05a_jfk_share}\panel{JFK share}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig05b_lga_share.png}\panel{LaGuardia share}
+\includegraphics[width=\textwidth]{figures/fig05b_lga_share}\panel{LaGuardia share}
 \end{minipage}
 
 \vspace{6pt}
-\includegraphics[width=0.62\textwidth]{figures/fig05c_clusters_k6.png}\panel{Spectral clustering, $k=6$}
+\includegraphics[width=0.62\textwidth]{figures/fig05c_clusters_k6}\panel{Spectral clustering, $k=6$}
 \caption{Airport orientation and the $k=6$ partition. Top: for each zone, the share of its JFK- and LaGuardia-related trips that involve JFK (left) or LaGuardia (right); gray zones have fewer than 100 such trips. Bottom: the all-day $k=6$ partition, in which cluster 0 contains JFK and cluster 3 contains LaGuardia.}
 \label{fig:airport-shares}
 \alttext{Three maps of New York City taxi zones: the JFK share and the LaGuardia share of airport trips per zone, and the six-cluster partition with clusters around each airport.}
@@ -240,10 +240,10 @@ The higher-resolution partitions in Fig.~\ref{fig:allday-k7-k8} introduce smalle
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig06a_clusters_k7.png}\panel{Spectral clustering, $k=7$}
+\includegraphics[width=\textwidth]{figures/fig06a_clusters_k7}\panel{Spectral clustering, $k=7$}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig06b_clusters_k8.png}\panel{Spectral clustering, $k=8$}
+\includegraphics[width=\textwidth]{figures/fig06b_clusters_k8}\panel{Spectral clustering, $k=8$}
 \end{minipage}
 \caption{All-day partitions for $k=7$ (left) and $k=8$ (right); gray zones fall below the activity threshold. At $k=7$, southern Brooklyn separates as cluster 5. At $k=8$, a 13-zone cluster around Midtown and the Upper East Side (cluster 7) separates within Manhattan. Colors are assigned independently for each $k$.}
 \label{fig:allday-k7-k8}
@@ -255,10 +255,10 @@ The higher-resolution partitions in Fig.~\ref{fig:allday-k7-k8} introduce smalle
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig07a_clusters_k9.png}\panel{Spectral clustering, $k=9$}
+\includegraphics[width=\textwidth]{figures/fig07a_clusters_k9}\panel{Spectral clustering, $k=9$}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig07b_clusters_k10.png}\panel{Spectral clustering, $k=10$}
+\includegraphics[width=\textwidth]{figures/fig07b_clusters_k10}\panel{Spectral clustering, $k=10$}
 \end{minipage}
 \caption{All-day partitions for $k=9$ (left) and $k=10$ (right); gray zones fall below the activity threshold. The additional clusters are small and hard to interpret as distinct functional regions. Colors are assigned independently for each $k$.}
 \label{fig:allday-k9-k10}
@@ -287,20 +287,20 @@ The activity threshold was varied for $k=4$--$6$ (Fig.~\ref{fig:min-activity} an
 \makebox[0.235\textwidth]{\scriptsize 100 rides (reference)}\hfill
 \makebox[0.235\textwidth]{\scriptsize 500 rides}\par\vspace{0.2em}
 \makebox[1.2em]{\rotatebox{90}{\scriptsize $k=4$}}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min20.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min50.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min100.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min500.png}\end{minipage}\par\vspace{0.3em}
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min20}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min50}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min100}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k4_min500}\end{minipage}\par\vspace{0.3em}
 \makebox[1.2em]{\rotatebox{90}{\scriptsize $k=5$}}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min20.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min50.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min100.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min500.png}\end{minipage}\par\vspace{0.3em}
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min20}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min50}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min100}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k5_min500}\end{minipage}\par\vspace{0.3em}
 \makebox[1.2em]{\rotatebox{90}{\scriptsize $k=6$}}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min20.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min50.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min100.png}\end{minipage}\hfill
-\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min500.png}\end{minipage}\par\vspace{0.5em}
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min20}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min50}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min100}\end{minipage}\hfill
+\begin{minipage}[c]{0.235\textwidth}\includegraphics[width=\textwidth]{figures/fig08_k6_min500}\end{minipage}\par\vspace{0.5em}
 \clusterlegend{6}
 \caption{Sensitivity of the reference partitions to the minimum-activity threshold. Rows show $k=4$, 5, and 6; columns show thresholds of 20, 50, 100, and 500 rides. Gray zones fall below the threshold, and the colors in each row are matched to the 100-ride reference. Raising the threshold barely changes the partitions; the 200-ride maps are omitted. Lowering it lets Staten Island zones enter the graph: at $k=4$ they join the Brooklyn cluster, at $k=5$ they form their own cluster so that the Midtown cluster no longer separates, and at $k=6$ a Staten Island cluster replaces the JFK cluster at 50 rides.}
 \label{fig:min-activity}
@@ -321,10 +321,10 @@ The coarse structure is unaffected. At $k=4$ and $k=5$, 96.4\% and 95.6\% of zon
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig10a_january_2024_k7.png}\panel{January 2024, $k=7$}
+\includegraphics[width=\textwidth]{figures/fig10a_january_2024_k7}\panel{January 2024, $k=7$}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig10b_january_2025_k7.png}\panel{January 2025, $k=7$}
+\includegraphics[width=\textwidth]{figures/fig10b_january_2025_k7}\panel{January 2025, $k=7$}
 \end{minipage}
 \caption{All-day $k=7$ partitions one year before (left) and during the first month of congestion pricing (right). Colors of the January 2024 partition are matched to the January 2025 partition. In 2024, lower Manhattan and northern and western Brooklyn form one region across the East River (pink); in 2025, the same Brooklyn zones form a region with central Brooklyn, and lower Manhattan joins the Midtown cluster (light blue).}
 \label{fig:congestion-pricing}
@@ -340,14 +340,14 @@ The reference partitions aggregate a full month of trips over all hours. To chec
 
 \begin{figure}[!htbp]
 \centering
-\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09a_january_all_day.png}\panel{January, all day (reference)}\end{minipage}\hfill
-\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09b_weekday_morning.png}\panel{Weekday morning}\end{minipage}\hfill
-\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09c_weekday_evening.png}\panel{Weekday evening}\end{minipage}
+\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09a_january_all_day}\panel{January, all day (reference)}\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09b_weekday_morning}\panel{Weekday morning}\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09c_weekday_evening}\panel{Weekday evening}\end{minipage}
 
 \vspace{6pt}
-\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09d_night.png}\panel{Night}\end{minipage}\hfill
-\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09e_weekend.png}\panel{Weekend}\end{minipage}\hfill
-\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09f_july.png}\panel{July 2025, all day}\end{minipage}
+\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09d_night}\panel{Night}\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09e_weekend}\panel{Weekend}\end{minipage}\hfill
+\begin{minipage}{0.32\textwidth}\centering\includegraphics[width=\textwidth]{figures/fig09f_july}\panel{July 2025, all day}\end{minipage}
 \caption{Spectral partitions with $k=5$ for different trip subsets. Colors are matched to the January all-day reference (top left); gray zones fall below the activity threshold within the subset. The partition is nearly unchanged on weekday mornings and evenings and on weekends. At night, the Midtown cluster disappears and its color marks a new region of northern Brooklyn, western Queens, and LaGuardia Airport. In July, Staten Island zones pass the threshold and form a cluster with neighboring Brooklyn zones.}
 \label{fig:temporal-seasonal}
 \alttext{Six maps of New York City taxi zones with five clusters: January all day, weekday morning, weekday evening, night, weekend, and July 2025.}
@@ -379,10 +379,10 @@ Table~\ref{tab:all-day-distance-corrected} and Fig.~\ref{fig:distance-corrected}
 \begin{figure}[!htbp]
 \centering
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig11a_original_k4.png}\panel{Original graph $W$, $k=4$}
+\includegraphics[width=\textwidth]{figures/fig11a_original_k4}\panel{Original graph $W$, $k=4$}
 \end{minipage}\hfill
 \begin{minipage}{0.48\textwidth}\centering
-\includegraphics[width=\textwidth]{figures/fig11b_distance_corrected_k4.png}\panel{Distance-deflated graph $W'$, $k=4$}
+\includegraphics[width=\textwidth]{figures/fig11b_distance_corrected_k4}\panel{Distance-deflated graph $W'$, $k=4$}
 \end{minipage}
 \caption{The $k=4$ partition on the original affinity $W$ (left) and on the distance-deflated affinity $W'$ (right). Colors of the right map are matched to the left one; gray zones fall below the activity threshold. With distance removed, upper Manhattan moves from the Bronx cluster (cluster 2) to the Manhattan cluster (cluster 3), and a few eastern Brooklyn and southeastern Queens zones join the Bronx cluster, but 90.4\% of zones keep their cluster.}
 \label{fig:distance-corrected}

@@ -8,9 +8,9 @@
 #   code/figures/figNN_*.py  ->  overleaf/images/figNN*.png      (one script per figure)
 #   code/tables/tabNN_*.py   ->  overleaf/tables/tabNN_*.tex     (one script per table)
 #   code/numbers/*.py        ->  numbers quoted in the text, printed to the log
-# The Wiley (overleaf/wiley/) and IJMPC (overleaf/ijmpc/) versions get copies of the same files;
-# for IJMPC, code/ijmpc_tables.py rewrites the tables into the ws-ijmpc class layout and
-# code/ijmpc_eps.py writes the figures as EPS files, as the journal asks.
+# The Wiley version (overleaf/wiley/) gets copies of the same files. For the IJMPC version
+# (overleaf/ijmpc/), code/ijmpc_figures.py writes the figures at 100 dpi as PNG and EPS and
+# code/ijmpc_tables.py rewrites the tables into the ws-ijmpc class layout.
 # If tectonic is installed, both manuscripts are compiled at the end.
 set -euo pipefail
 
@@ -36,12 +36,9 @@ rm -f overleaf/wiley/figures/*.png overleaf/wiley/tables/*.tex
 cp overleaf/images/*.png overleaf/wiley/figures/
 cp overleaf/tables/*.tex overleaf/wiley/tables/
 
-# IJMPC version: same figure files; tables rewritten for the ws-ijmpc class.
-mkdir -p overleaf/ijmpc/figures
-rm -f overleaf/ijmpc/figures/*.png
-cp overleaf/images/*.png overleaf/ijmpc/figures/
+# IJMPC version: figures at 100 dpi as PNG and EPS; tables rewritten for the ws-ijmpc class.
+run code/ijmpc_figures.py
 run code/ijmpc_tables.py
-run code/ijmpc_eps.py
 
 if command -v tectonic >/dev/null; then
   echo; echo "=== Compiling manuscripts"

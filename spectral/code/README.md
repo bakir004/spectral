@@ -10,7 +10,7 @@ code/
   tables/tabNN_*.py    ->  overleaf/tables/tabNN_<name>.tex
   numbers/*.py         ->  numbers quoted in the text (printed)
   ijmpc_tables.py      ->  overleaf/ijmpc/tables/ (the tables in the IJMPC class layout)
-  ijmpc_eps.py         ->  overleaf/ijmpc/figures-eps/ (the figures as EPS, for the IJMPC submission)
+  ijmpc_figures.py     ->  overleaf/ijmpc/figures/, figures-eps/ (the figures at 100 dpi as PNG and EPS, for IJMPC)
   common/              shared code used by all scripts
   paper_diff/          script for a marked-up diff of the manuscript against an earlier version
 ```
