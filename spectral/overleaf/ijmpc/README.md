@@ -6,6 +6,7 @@ The manuscript formatted for the *International Journal of Modern Physics C* (Wo
 - `ws-ijmpc.cls`, `ws-ijmpc.bst`: World Scientific document class and bibliography style (class version 15-04-2025).
 - `references.bib`: references. Same entries as `../wiley/references.bib`, with publishers added to the conference papers and URLs and DOI links moved into `note`, because `ws-ijmpc.bst` needs the former and does not print `url` or `doi` fields.
 - `figures/`: copies of the paper's figures, under the same names as in `../images/`.
+- `figures-eps/`: the same figures as EPS files, written by `code/ijmpc_eps.py`, because the journal asks for figures as PostScript files. They contain the pixels of the PNG figures on a white background, losslessly compressed.
 - `tables/`: the tables of `../tables/` rewritten by `code/ijmpc_tables.py` into the class's `\tbl{caption}{body}` form.
 - `cover-letter/`: cover letter.
 

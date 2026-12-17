@@ -9,7 +9,8 @@
 #   code/tables/tabNN_*.py   ->  overleaf/tables/tabNN_*.tex     (one script per table)
 #   code/numbers/*.py        ->  numbers quoted in the text, printed to the log
 # The Wiley (overleaf/wiley/) and IJMPC (overleaf/ijmpc/) versions get copies of the same files;
-# for IJMPC, code/ijmpc_tables.py rewrites the tables into the ws-ijmpc class layout.
+# for IJMPC, code/ijmpc_tables.py rewrites the tables into the ws-ijmpc class layout and
+# code/ijmpc_eps.py writes the figures as EPS files, as the journal asks.
 # If tectonic is installed, both manuscripts are compiled at the end.
 set -euo pipefail
 
@@ -40,6 +41,7 @@ mkdir -p overleaf/ijmpc/figures
 rm -f overleaf/ijmpc/figures/*.png
 cp overleaf/images/*.png overleaf/ijmpc/figures/
 run code/ijmpc_tables.py
+run code/ijmpc_eps.py
 
 if command -v tectonic >/dev/null; then
   echo; echo "=== Compiling manuscripts"

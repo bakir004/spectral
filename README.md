@@ -25,6 +25,7 @@ spectral/
     numbers/         numbers quoted in the text
     common/          shared graph construction, spectral clustering, and map drawing
     ijmpc_tables.py  tables in the layout of the IJMPC class
+    ijmpc_eps.py     figures as EPS files for the IJMPC submission
     run_all.sh       runs all scripts in order
     requirements.txt pinned Python dependencies (tested with Python 3.12)
   data/              raw input data, not included (see data/README.md)
