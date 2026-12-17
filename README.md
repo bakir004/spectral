@@ -1,6 +1,6 @@
 # Functional regions of New York City before and during congestion pricing: spectral clustering of taxi flows
 
-Code and manuscript for the paper submitted to the *International Journal of Modern Physics C* (World Scientific).
+Code and manuscript for the paper submitted to the *International Journal of Modern Physics C* (World Scientific) on 17 December 2026.
 
 **Authors**
 
@@ -52,7 +52,7 @@ The paper is under review. Until it is published, please cite it as:
 @unpublished{cinjarevic_sehic_taxi_regions,
   author = {\v{C}injarevi\'{c}, Bakir and \v{S}ehi\'{c}, Kenan},
   title  = {Functional regions of {New York City} before and during congestion pricing: spectral clustering of taxi flows},
-  note   = {Submitted to International Journal of Modern Physics C},
+  note   = {Submitted to International Journal of Modern Physics C, December 2026},
   year   = {2026}
 }
 ```

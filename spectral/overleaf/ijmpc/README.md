@@ -1,6 +1,6 @@
 # International Journal of Modern Physics C version
 
-The manuscript formatted for the *International Journal of Modern Physics C* (World Scientific), using the journal's LaTeX2e style files.
+The manuscript as submitted to the *International Journal of Modern Physics C* (World Scientific) on 17 December 2026, by email to the managing editor, formatted with the journal's LaTeX2e style files.
 
 - `ijmpc-manuscript.tex`, `ijmpc-manuscript.pdf`: the manuscript.
 - `ws-ijmpc.cls`, `ws-ijmpc.bst`: World Scientific document class and bibliography style (class version 15-04-2025).
